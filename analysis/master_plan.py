@@ -23,9 +23,10 @@ belt_r = valid & ~nd.binary_erosion(valid, structure=np.ones((3, 3)), iterations
 
 vill = json.load(open('data/siargao/villages_v1.geojson'))['features']
 roads = json.load(open('data/siargao/roads_main_simplified.geojson'))['features']
-lines = [(f['properties']['class'], LineString(f['geometry']['coordinates'])) for f in roads if f['properties']['class'] != 'tertiary_cross_island']
+lines = [(f['properties']['class'], LineString(f['geometry']['coordinates'])) for f in roads if f['properties']['class'] in ('primary', 'secondary')]
 cross = [LineString(f['geometry']['coordinates']) for f in roads if f['properties']['class'] == 'tertiary_cross_island']
-net = unary_union([l for _, l in lines] + cross)
+local = [LineString(f['geometry']['coordinates']) for f in roads if f['properties']['class'] == 'local_upgrade']
+net = unary_union([l for _, l in lines] + cross + local)
 airport = Polygon([[126.0136563,9.8520363],[126.0143805,9.8519068],[126.0152439,9.8562348],[126.015914,9.8561095],[126.0162231,9.8579229],[126.0155556,9.85804],[126.016894,9.8651591],[126.0159848,9.865323],[126.0136563,9.8520363]])
 
 # how much of today's main road network sits in a hazard zone (sampled at the simplified vertices' segments)
@@ -45,7 +46,7 @@ for f in vill:
     g = shape(f['geometry']); p = f['properties']
     hub = Point(p['lon'], p['lat'])
     a_, b_ = nearest_points(g, net)
-    link = LineString([hub, b_]) if g.distance(net) > 0 else None
+    link = LineString([a_, b_]) if g.distance(net) > 0 else None
     d = km(LineString([a_, b_])) if g.distance(net) > 0 else 0.0
     print(f"{f['id']} hub {p['lon']},{p['lat']}  gap to main road {d:.2f} km")
     feats.append({'type': 'Feature', 'properties': {'kind': 'village_hub', 'id': f['id'], 'residents': p['residents'],
@@ -53,6 +54,9 @@ for f in vill:
     if link is not None:
         links.append((f['id'], link, d))
         feats.append({'type': 'Feature', 'properties': {'kind': 'new_link_road', 'id': f['id'], 'gap_km': round(d, 2)}, 'geometry': mapping(link)})
+v08 = shape([f for f in vill if f['id'] == 'V08'][0]['geometry']); ne = LineString([(126.067, 9.954), (126.067, 9.955), (126.066, 9.957)])
+a_, b_ = nearest_points(v08, ne); d = km(LineString([a_, b_])); links.append(('V08w', LineString([a_, b_]), d)); print(f'V08 west link {d:.2f} km')
+feats.append({'type': 'Feature', 'properties': {'kind': 'new_link_road', 'id': 'V08 west', 'gap_km': round(d, 2)}, 'geometry': mapping(LineString([a_, b_]))})
 print('new link roads total gap km', round(sum(d for _, _, d in links), 2))
 feats.append({'type': 'Feature', 'properties': {'kind': 'airport', 'name': 'Sayak Airport (kept)', 'receipt': 'find_place c5d3407aa4a98903, read_sites efdedfc3cbf67cab'}, 'geometry': mapping(airport)})
 SURF = [('Cloud 9 (approx.)', 126.166, 9.812)]
@@ -70,6 +74,8 @@ for c, l in lines:
     x, y = l.xy; ax.plot(x, y, color=ROAD, lw=1.6 if c == 'primary' else 1.0, solid_capstyle='round', zorder=3)
 for l in cross:
     x, y = l.xy; ax.plot(x, y, color=LINK, lw=2.2, solid_capstyle='round', zorder=4)
+for l in local:
+    x, y = l.xy; ax.plot(x, y, color=LINK, lw=1.2, solid_capstyle='round', zorder=4)
 for _, l, _ in links:
     x, y = l.xy; ax.plot(x, y, color=LINK, lw=1.6, ls=(0, (3, 2)), zorder=4)
 for f in vill:
@@ -96,6 +102,7 @@ ax.legend(handles=[Patch(facecolor=VILLAGE, label='Village sites (all 108,183 re
                    Line2D([], [], marker='o', ls='', mfc='white', mec=INK, mew=1.4, label='Hub: shelter-school, clinic, battery, market'),
                    Line2D([], [], color=ROAD, lw=1.6, label="Today's main roads, kept as the island spine"),
                    Line2D([], [], color=LINK, lw=2.2, label='Existing cross-island road, upgraded to a second spine'),
+                   Line2D([], [], color=LINK, lw=1.2, label='Existing smaller roads, upgraded as second routes'),
                    Line2D([], [], color=LINK, lw=1.6, ls=(0, (3, 2)), label='New link roads'),
                    Patch(facecolor=AIR, label='Airport'),
                    Patch(facecolor=BELT, alpha=0.75, label='Coast belt: replanted, day use only'),
@@ -105,6 +112,6 @@ ax.set_aspect(1 / math.cos(math.radians(lat0))); ax.set_xlim(125.915, 126.225); 
 ax.set_xticks([]); ax.set_yticks([])
 for s in ax.spines.values(): s.set_visible(False)
 ax.set_title('Siargao master plan v1: streets, hubs, airport and coast', loc='left', fontsize=13, color=INK, fontweight='bold')
-fig.text(0.02, 0.012, 'Draft. Roads: simplified extract of primary and secondary roads. Offshore solar is not sited yet.\n'
+fig.text(0.02, 0.012, 'Draft. Roads: simplified extract of the main roads and selected smaller ones. Offshore solar is not sited yet.\n'
          'Source: PangeAI (export_features a3e37f561ab2d820, find_place c5d3407aa4a98903, read_sites efdedfc3cbf67cab, ec96b4cb49fe466a).', fontsize=6.8, color=MUTED)
 fig.tight_layout(rect=[0, 0.02, 1, 1]); fig.savefig('docs/siargao_master_plan_v1.png')

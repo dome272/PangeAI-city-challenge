@@ -5,11 +5,20 @@
 Features are in [master_plan_v1.geojson](master_plan_v1.geojson). Re-run: `python3 analysis/master_plan.py`.
 
 ## Streets
-- Today's primary and secondary roads stay as the island spine (export_features a3e37f561ab2d820). Seven of the nine villages already touch it.
-- An existing smaller (tertiary) road already crosses the island from the east coast to the central village V01 and on towards the south-west: about 15 km, of which about 4.3 km is on landslide ground and 0.2 km in the coastal flood zone. It becomes a second spine, so the centre reaches the east without driving round the island. On the simplified extract its south-west end stops about 1.5 km short of the western road; whether smaller roads already close that gap is still to be checked.
-- Two short new link roads are needed: V05 (about 1.2 km) and V08 (about 1.1 km), straight-line gaps.
-- **Roads are hardened in place, not moved inland.** On PangeAI's grid the landslide zone covers 22% of land within 300 m of the coast, 40% at 0.3 to 1 km, 64% at 1 to 2 km and 68% beyond 2 km. Inland is steeper, so inland routes would cross more landslide ground and cost forest. Hardening means drainage, anchored and replanted slopes, short viaducts over the worst slopes, and two independent routes to every village.
-- Weak point: of about 147 km of main road (simplified extract), about 72 km crosses the landslide zone, about 14 km the coastal flood zone and about 62 km runs inside the 300 m coast belt. These are our own measurements on PangeAI's 100 m grid, not tool outputs. Road hardening or inland re-routing is the next design question.
+All roads below already exist today (export_features a3e37f561ab2d820, simplified extract in roads_main_simplified.geojson). Lengths and shares are our own measurements on PangeAI's 100 m grid, not tool outputs.
+
+- **Island spine:** today's primary and secondary roads, about 147 km. About 72 km crosses the landslide zone, about 14 km the coastal flood zone and about 62 km runs inside the 300 m coast belt.
+- **Second spine:** an existing smaller road crosses the island from the east coast through the central village V01 and joins the western main road near V06. About 15 km, of which about 4 km is on landslide ground. The centre reaches the east without driving round the island.
+- **North road:** an existing smaller road runs from the north tip of V01 up to V05, where existing side roads branch to the west and east coasts.
+- **New roads:** only short access links, about 1.5 km in total: V05 (about 0.4 km) and V08 (about 0.5 km south and 0.6 km west).
+
+### Two independent routes to every village
+`analysis/road_redundancy.py` checks the simplified network: with the links above, every village has at least two routes to the island hub V01 that share no road segment (result in road_redundancy_v1.json). It is a rough check on thinned geometry, not a survey.
+
+### Hardening: decided
+- **All roads are hardened where they are, not moved inland.** The landslide zone covers 22% of land within 300 m of the coast, 40% at 0.3 to 1 km, 64% at 1 to 2 km and 68% beyond 2 km, so inland routes would cross more landslide ground and cost forest.
+- **Landslide stretches go onto canopy viaducts:** road decks on tall piers above the slope, so slides and water pass underneath and the forest stays. Piers stand on deep piles down to firm ground, are shielded on the uphill side against debris, and carry seismic bearings, because the whole island is in the shaking zone and on liquefiable soil. Construction is done from the deck forward, so only the pier footprints are cleared.
+- Elsewhere: drainage, anchored and replanted slopes.
 
 ## Hubs (critical infrastructure in the middle of each village)
 - Every village has one hub at its centre: a wind-rated shelter that is also the school, plus clinic, battery and market. Hubs sit inside sites that read_sites ec96b4cb49fe466a shows outside landslide, wildfire and flood zones.

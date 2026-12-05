@@ -1,0 +1,34 @@
+{
+ "V02": {
+  "independent_routes": 2,
+  "km_to_island_hub": 0.9
+ },
+ "V03": {
+  "independent_routes": 2,
+  "km_to_island_hub": 4.6
+ },
+ "V04": {
+  "independent_routes": 2,
+  "km_to_island_hub": 5.9
+ },
+ "V05": {
+  "independent_routes": 2,
+  "km_to_island_hub": 4.7
+ },
+ "V06": {
+  "independent_routes": 9,
+  "km_to_island_hub": 0.0
+ },
+ "V07": {
+  "independent_routes": 2,
+  "km_to_island_hub": 4.6
+ },
+ "V08": {
+  "independent_routes": 2,
+  "km_to_island_hub": 1.0
+ },
+ "V09": {
+  "independent_routes": 2,
+  "km_to_island_hub": 5.1
+ }
+}
