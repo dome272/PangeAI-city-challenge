@@ -34,3 +34,10 @@ All roads below already exist today (export_features a3e37f561ab2d820, simplifie
 
 ## Offshore solar: not sited yet
 Two test boxes in sheltered water (read_sites 429f44d67d62e89f) were rejected: both are mostly land or mangrove, and both lie inside a protected area. Rooftop solar already covers demand (solar_microgrid_v1.md), so offshore solar stays in the backlog until a reef-flat site is checked.
+
+## Typhoons (design, not a PangeAI number)
+PangeAI has no typhoon wind layer, so nothing here is a scored figure. What its data does show: all 9 village sites are outside the worst-case storm-tide flood zone and off landslide ground (read_sites ec96b4cb49fe466a), and nobody sleeps in the 300 m coast belt, so there is no coastal evacuation before landfall.
+- Each village hub is a wind-rated shelter that doubles as the school and cooling centre.
+- Homes are low, hip-roofed and tied down to their piles.
+- Microgrid cables are buried, and batteries hold one full day of demand (solar_microgrid_v1.md).
+- Offshore or floating solar stays in the backlog partly for this reason: it would need typhoon-rated anchoring.
