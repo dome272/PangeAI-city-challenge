@@ -11,6 +11,8 @@ So this design does not pretend. It does two things:
 
 Nobody sleeps within 300 m of the coast any more. The coast becomes mangrove and beach forest, and the surf stays.
 
+![Siargao before and after](docs/siargao_plan_v1.png)
+
 ## Index
 | What | Where |
 |---|---|
