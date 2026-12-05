@@ -8,3 +8,7 @@ fec0e29497ad746b,read_sites,two 1 km test tiles,response-size test only,2026-12-
 d77cf84f6cc19c27,read_sites,sites_ref=fd78a5d256fb7cc8,V02 and V08 outside_boundary=true,2026-12-02b,superseded
 201072734ffd30c2,save_shapes,villages_v1.geojson (9 sites; residents sum 108183),ref c62915ad2b5f9ced,2026-12-02b,village sites v1
 ec96b4cb49fe466a,read_sites,"sites_ref=c62915ad2b5f9ced, boundary_ref=5956b0917ff56ff2","all 9 inside boundary; zone_share 0 for landslide, wildfire, coastal and river flood at every site",2026-12-02b,village check v1
+547ee05d84068358,export_grid,"shapes_ref=5956b0917ff56ff2, cell_m=100, energy+land layers",download did not complete (browser blocked the second download); not used,2026-12-02b,not cited
+e32fc3739effef99,read_sites,"sites_ref=c62915ad2b5f9ced offset 0, 8 energy/land layers",V01-V04 solar/wind/CDD/biomass/land cover/grid distance,2026-12-02b,energy and land v1
+dbbd32207c6b18b8,read_sites,"sites_ref=c62915ad2b5f9ced offset 4, same layers",V05-V08,2026-12-02b,energy and land v1
+ec9576c8ba9e6172,read_sites,"sites_ref=c62915ad2b5f9ced offset 8, same layers",V09,2026-12-02b,energy and land v1

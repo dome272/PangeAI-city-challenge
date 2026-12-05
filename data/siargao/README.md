@@ -33,3 +33,9 @@ Re-run with `python3 analysis/safe_ground.py` (needs rasterio, scipy, shapely, m
 
 v1 residents x zone_share assumes residents spread evenly over each site.
 Open issue: v1 raises the liquefaction and heat counts, because today some residents live on cells with no liquefaction data or hot_days = 0.
+
+## Decision (2026-12-05)
+Keep v1. Liquefaction and heat counts rise, and the redesign argues them with design: light timber or bamboo homes on piled or stilt foundations and ground improvement for liquefaction, and shaded streets, canopy kept inside villages and solar-powered cooling centres for heat. No residents are placed on data-gap land to lower counts.
+
+## Energy and land
+See [energy_land_v1.md](energy_land_v1.md).
