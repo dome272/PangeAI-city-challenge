@@ -33,9 +33,21 @@ read_sites a9abf3541073640d and 65222308466c14b3, all eight points (R1 to R4, P1
 
 ## Honest limits
 
-- **Rock type is not a PangeAI layer** (list_layers e247144ad1074cb9 has no geology layer). The limestone and ophiolite
-  areas on the sketch have no cited source in this repo yet. Until a source is added, treat "in rock" as a hypothesis to be
-  proven by boreholes.
+- **Rock type is not a PangeAI layer** (list_layers e247144ad1074cb9 has no geology layer). It comes from outside data:
+  the geologic map (Figure 1) in Pacle, Arizala, Salisid and Cauba Jr. (2026), "Geologic Influences on Sinkhole
+  Morphometry in Siargao Island, Surigao del Norte, Philippines", ISPRS Annals X-5/W4-2025, 353-359,
+  [doi:10.5194/isprs-annals-X-5-W4-2025-353-2026](https://doi.org/10.5194/isprs-annals-X-5-W4-2025-353-2026), CC BY 4.0.
+  Steps: Dominic traced the map from the paper by hand and lined it up with the PangeAI grid. There is no downloadable
+  version, and the traced file is not in this repo yet.
+- Units in that paper: Siargao Limestone (porous reef limestone, over half the island, under R1 to R4), Quaternary
+  Alluvium (sand, silt, gravel), Dinagat Ophiolite (basalt and diabase), Sapao Formation (shale and sandstone, south).
+- **Sinkholes are the main risk for digging here.** The same paper counts 498 ground-checked sinkholes: 297 in Siargao
+  Limestone, 196 in alluvium, 5 in ophiolite, 0 in the Sapao Formation. Most sit on low, gentle ground (up to about 16 m
+  elevation, slopes up to about 8 degrees) and 200 to 400 m from lineaments. Our shelter spots are at 15 to 37 m on slopes
+  of 1 to 7 degrees, so they are close to that profile. The paper has no inventory data for Dapa, Del Carmen and Santa Monica.
+  These figures were read through an automated summary of the paper and should be checked against the PDF before the film.
+- Until boreholes and a void survey are done, treat "in rock" as a hypothesis. Keep shelters and their entrances at least
+  400 m from mapped lineaments, as the paper recommends buffers of 200 to 400 m.
 - Positions were read off the sketch image and are good to about 300 to 500 m (the sketch says so itself).
 - Coverage is not complete. Own measurement on the village polygons, assuming people are spread evenly inside each village:
   about 66% of residents are within 1 km of a shelter on this map, and about 26% within 1 km of a rock shelter.
