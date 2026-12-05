@@ -1,0 +1,24 @@
+{
+ "source_grid_call_id": "57c7b1a4a9f46a7e",
+ "zone_rules_call_id": "a453cb4bd9b84973",
+ "cell_km2": 0.009784709027307882,
+ "island_km2": 378.19857332350426,
+ "residents_2025": 108183.1015625,
+ "built_m2_2025": 1674311.625,
+ "residents_in_zone_today": {
+  "liquefaction": 93143.4375,
+  "landslide": 43319.6015625,
+  "wildfire": 77926.7421875,
+  "flood_coast": 5352.44140625,
+  "hot_days": 90941.0078125
+ },
+ "km2_with_liquefaction_data": 364.71524428387403,
+ "km2_liquefaction_free": 13.483329039630261,
+ "km2_liquefaction_free_with_data": 0.0,
+ "km2_safe_ls_wf_coast": 119.07990886233694,
+ "km2_buildable": 22.935357960009675,
+ "km2_heat_free": 27.416754694516687,
+ "residents_on_safe_ground_today": 11161.22265625,
+ "villages": 9,
+ "village_km2": 14.46329262308528
+}

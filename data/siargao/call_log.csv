@@ -1,0 +1,10 @@
+call_id,tool,args,result,data_version,used_for
+fadf453fe5ba136b,find_place,"name=Siargao Island, country=PH","ref 5956b0917ff56ff2, 365 km2",2026-12-02b,city boundary
+a6a427881d498520,check_city,boundary_ref=5956b0917ff56ff2,"108,183 residents; 4 hazards: liquefaction 93,143; landslide 43,320; wildfire 77,927; heat 90,941; coastal flood 5,352 (below threshold); green 35,861 ha; biomass carbon 1,678,989 t",2026-12-02b,baseline
+a453cb4bd9b84973,list_layers,group=hazard,zone rules for every hazard,2026-12-02b,safe-ground rules
+57c7b1a4a9f46a7e,export_grid,"shapes_ref=5956b0917ff56ff2, cell_m=100, 10 layers","raw/grid_100m_baseline_57c7b1a4a9f46a7e.tif (31 bands); sums match check_city exactly",2026-12-02b,safe-ground map
+fec0e29497ad746b,read_sites,two 1 km test tiles,response-size test only,2026-12-02b,not cited
+86083ce89379d75d,save_shapes,villages draft (10 sites),ref fd78a5d256fb7cc8,2026-12-02b,superseded: 2 sites crossed the boundary
+d77cf84f6cc19c27,read_sites,sites_ref=fd78a5d256fb7cc8,V02 and V08 outside_boundary=true,2026-12-02b,superseded
+201072734ffd30c2,save_shapes,villages_v1.geojson (9 sites; residents sum 108183),ref c62915ad2b5f9ced,2026-12-02b,village sites v1
+ec96b4cb49fe466a,read_sites,"sites_ref=c62915ad2b5f9ced, boundary_ref=5956b0917ff56ff2","all 9 inside boundary; zone_share 0 for landslide, wildfire, coastal and river flood at every site",2026-12-02b,village check v1
