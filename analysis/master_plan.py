@@ -23,8 +23,9 @@ belt_r = valid & ~nd.binary_erosion(valid, structure=np.ones((3, 3)), iterations
 
 vill = json.load(open('data/siargao/villages_v1.geojson'))['features']
 roads = json.load(open('data/siargao/roads_main_simplified.geojson'))['features']
-lines = [(f['properties']['class'], LineString(f['geometry']['coordinates'])) for f in roads]
-net = unary_union([l for _, l in lines])
+lines = [(f['properties']['class'], LineString(f['geometry']['coordinates'])) for f in roads if f['properties']['class'] != 'tertiary_cross_island']
+cross = [LineString(f['geometry']['coordinates']) for f in roads if f['properties']['class'] == 'tertiary_cross_island']
+net = unary_union([l for _, l in lines] + cross)
 airport = Polygon([[126.0136563,9.8520363],[126.0143805,9.8519068],[126.0152439,9.8562348],[126.015914,9.8561095],[126.0162231,9.8579229],[126.0155556,9.85804],[126.016894,9.8651591],[126.0159848,9.865323],[126.0136563,9.8520363]])
 
 # how much of today's main road network sits in a hazard zone (sampled at the simplified vertices' segments)
@@ -67,6 +68,8 @@ ax.imshow(np.where(valid, 1, np.nan), extent=ext, cmap=ListedColormap([FOREST]),
 ax.imshow(np.where(belt_r, 1, np.nan), extent=ext, cmap=ListedColormap([BELT]), interpolation='nearest', alpha=0.75)
 for c, l in lines:
     x, y = l.xy; ax.plot(x, y, color=ROAD, lw=1.6 if c == 'primary' else 1.0, solid_capstyle='round', zorder=3)
+for l in cross:
+    x, y = l.xy; ax.plot(x, y, color=LINK, lw=2.2, solid_capstyle='round', zorder=4)
 for _, l, _ in links:
     x, y = l.xy; ax.plot(x, y, color=LINK, lw=1.6, ls=(0, (3, 2)), zorder=4)
 for f in vill:
@@ -92,7 +95,8 @@ for f in vill:
 ax.legend(handles=[Patch(facecolor=VILLAGE, label='Village sites (all 108,183 residents)'),
                    Line2D([], [], marker='o', ls='', mfc='white', mec=INK, mew=1.4, label='Hub: shelter-school, clinic, battery, market'),
                    Line2D([], [], color=ROAD, lw=1.6, label="Today's main roads, kept as the island spine"),
-                   Line2D([], [], color=LINK, lw=1.6, ls=(0, (3, 2)), label='New link roads to the spine'),
+                   Line2D([], [], color=LINK, lw=2.2, label='Existing cross-island road, upgraded to a second spine'),
+                   Line2D([], [], color=LINK, lw=1.6, ls=(0, (3, 2)), label='New link roads'),
                    Patch(facecolor=AIR, label='Airport'),
                    Patch(facecolor=BELT, alpha=0.75, label='Coast belt: replanted, day use only'),
                    Line2D([], [], marker='*', ls='', ms=11, mfc='#f59e0b', mec=INK, label='Surf spot (position approximate)')],

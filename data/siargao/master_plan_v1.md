@@ -6,7 +6,9 @@ Features are in [master_plan_v1.geojson](master_plan_v1.geojson). Re-run: `pytho
 
 ## Streets
 - Today's primary and secondary roads stay as the island spine (export_features a3e37f561ab2d820). Seven of the nine villages already touch it.
-- Two short new link roads are needed: V05 (about 1.2 km) and V08 (about 1.6 km), straight-line gaps.
+- An existing smaller (tertiary) road already crosses the island from the east coast to the central village V01 and on towards the south-west: about 15 km, of which about 4.3 km is on landslide ground and 0.2 km in the coastal flood zone. It becomes a second spine, so the centre reaches the east without driving round the island. On the simplified extract its south-west end stops about 1.5 km short of the western road; whether smaller roads already close that gap is still to be checked.
+- Two short new link roads are needed: V05 (about 1.2 km) and V08 (about 1.1 km), straight-line gaps.
+- **Roads are hardened in place, not moved inland.** On PangeAI's grid the landslide zone covers 22% of land within 300 m of the coast, 40% at 0.3 to 1 km, 64% at 1 to 2 km and 68% beyond 2 km. Inland is steeper, so inland routes would cross more landslide ground and cost forest. Hardening means drainage, anchored and replanted slopes, short viaducts over the worst slopes, and two independent routes to every village.
 - Weak point: of about 147 km of main road (simplified extract), about 72 km crosses the landslide zone, about 14 km the coastal flood zone and about 62 km runs inside the 300 m coast belt. These are our own measurements on PangeAI's 100 m grid, not tool outputs. Road hardening or inland re-routing is the next design question.
 
 ## Hubs (critical infrastructure in the middle of each village)
