@@ -1,0 +1,79 @@
+{
+ "villages": {
+  "V01": {
+   "residents": 62345,
+   "hub_to_nearest_rock_shelter_km": 1.1,
+   "nearest_rock_shelter": "R2",
+   "area_share_within_1km_of_rock_shelter": 0.34,
+   "area_share_within_1km_of_any_shelter": 0.52,
+   "central_shelter": "raised reinforced shelter at hub"
+  },
+  "V02": {
+   "residents": 13559,
+   "hub_to_nearest_rock_shelter_km": 3.69,
+   "nearest_rock_shelter": "R3",
+   "area_share_within_1km_of_rock_shelter": 0.0,
+   "area_share_within_1km_of_any_shelter": 0.93,
+   "central_shelter": "raised reinforced shelter at hub"
+  },
+  "V03": {
+   "residents": 7321,
+   "hub_to_nearest_rock_shelter_km": 8.07,
+   "nearest_rock_shelter": "R2",
+   "area_share_within_1km_of_rock_shelter": 0.0,
+   "area_share_within_1km_of_any_shelter": 0.88,
+   "central_shelter": "raised reinforced shelter at hub"
+  },
+  "V04": {
+   "residents": 6448,
+   "hub_to_nearest_rock_shelter_km": 10.13,
+   "nearest_rock_shelter": "R4",
+   "area_share_within_1km_of_rock_shelter": 0.0,
+   "area_share_within_1km_of_any_shelter": 0.8,
+   "central_shelter": "raised reinforced shelter at hub"
+  },
+  "V05": {
+   "residents": 5049,
+   "hub_to_nearest_rock_shelter_km": 0.14,
+   "nearest_rock_shelter": "R1",
+   "area_share_within_1km_of_rock_shelter": 1.0,
+   "area_share_within_1km_of_any_shelter": 1.0,
+   "central_shelter": "underground in rock (hub moves to R1)"
+  },
+  "V06": {
+   "residents": 3670,
+   "hub_to_nearest_rock_shelter_km": 0.58,
+   "nearest_rock_shelter": "R4",
+   "area_share_within_1km_of_rock_shelter": 0.59,
+   "area_share_within_1km_of_any_shelter": 0.59,
+   "central_shelter": "underground in rock (hub moves to R4)"
+  },
+  "V07": {
+   "residents": 4094,
+   "hub_to_nearest_rock_shelter_km": 8.97,
+   "nearest_rock_shelter": "R2",
+   "area_share_within_1km_of_rock_shelter": 0.0,
+   "area_share_within_1km_of_any_shelter": 0.58,
+   "central_shelter": "raised reinforced shelter at hub"
+  },
+  "V08": {
+   "residents": 3085,
+   "hub_to_nearest_rock_shelter_km": 5.18,
+   "nearest_rock_shelter": "R2",
+   "area_share_within_1km_of_rock_shelter": 0.0,
+   "area_share_within_1km_of_any_shelter": 1.0,
+   "central_shelter": "raised reinforced shelter at hub"
+  },
+  "V09": {
+   "residents": 2612,
+   "hub_to_nearest_rock_shelter_km": 7.95,
+   "nearest_rock_shelter": "R4",
+   "area_share_within_1km_of_rock_shelter": 0.0,
+   "area_share_within_1km_of_any_shelter": 1.0,
+   "central_shelter": "raised reinforced shelter at hub"
+  }
+ },
+ "note": "area shares are own measurements on the v1 village polygons; residents share assumes people spread evenly inside each village",
+ "residents_share_within_1km_of_rock_shelter": 0.26,
+ "residents_share_within_1km_of_any_shelter": 0.66
+}

@@ -18,3 +18,6 @@ a3e37f561ab2d820,export_features,"shapes_ref=5956b0917ff56ff2, kind=roads","2,53
 c5d3407aa4a98903,find_place,"name=Sayak Airport, Del Carmen; country=PH","ref 36441e65ba0a5944, 0.16 km2",2026-12-02b,airport
 efdedfc3cbf67cab,read_sites,"sites_ref=36441e65ba0a5944; elevation, slope, land_cover","airport: coastal flood 0, landslide 0, wildfire zone_share 0.94, liquefaction 1; mean elevation 4.9 m",2026-12-02b,airport check
 429f44d67d62e89f,read_sites,"two floating-solar test boxes (west lagoon, central bay)","both rejected: mostly land or mangrove (water 13% and 9%), both inside a protected area",2026-12-02b,offshore solar search (no site yet)
+e247144ad1074cb9,list_layers,group=land,"8 land layers; no geology or rock-type layer",2026-12-02b,shelters (checked for a rock layer)
+a9abf3541073640d,read_sites,"8 shelter points R1-R4, P1-P4; elevation, slope, liquefaction, landslide, flood_coast, wildfire","7 of 8 read: elevation 15-37 m, slope 1-7 deg, all outside coastal flood, landslide and wildfire zones; liquefaction class high or very high at every point",2026-12-02b,shelter spot check
+65222308466c14b3,read_sites,"same call, offset=7 (P4)","P4: elevation 17 m, slope 2.2 deg, outside coastal flood, landslide and wildfire zones; liquefaction very high",2026-12-02b,shelter spot check
