@@ -1,1 +1,23 @@
-# PangeAI-city-challenge
+# Siargao, rebuilt on honest ground
+
+Entry for PangeAI's "Build Hard or Die Trying: Utopia vs the Earth". City: Siargao Island, Philippines (108,183 residents, 365 km2).
+
+## The hard truth first
+Siargao is a difficult place to make safe. PangeAI's data puts **the whole island** inside the earthquake shaking zone, and **every mapped cell** on high or very high liquefaction ground. No village site can escape either. The heat zone covers 93% of the island too.
+
+So this design does not pretend. It does two things:
+1. **Moves people out of every hazard that siting can avoid.** All 108,183 residents move inland to 9 village sites that are outside the landslide, wildfire, coastal flood and river flood zones (landslide 43,320 to 0, wildfire 77,927 to 0, coastal flood 5,352 to 0).
+2. **Builds for the hazards that siting cannot avoid.** Light timber and bamboo homes on piled foundations for liquefaction, and shade, canopy and solar-powered cooling for heat. On PangeAI's zone counts, liquefaction and heat exposure go **up** (about 93k to 104k and 91k to 105k), because the only land outside those zones today is missing data. We report that openly.
+
+Nobody sleeps within 300 m of the coast any more. The coast becomes mangrove and beach forest, and the surf stays.
+
+## Index
+| What | Where |
+|---|---|
+| Safe-ground map, village sites, hazard numbers | [data/siargao/README.md](data/siargao/README.md) |
+| Every PangeAI call_id | [data/siargao/call_log.csv](data/siargao/call_log.csv) |
+| Energy and land readings per village | [data/siargao/energy_land_v1.md](data/siargao/energy_land_v1.md) |
+| Replanting plan and green/carbon balance | [data/siargao/replanting_plan.md](data/siargao/replanting_plan.md) |
+| Analysis code | [analysis/](analysis/) |
+| 3D digital twin | to come |
+| 1-minute film | to come |

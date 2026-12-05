@@ -39,3 +39,6 @@ Keep v1. Liquefaction and heat counts rise, and the redesign argues them with de
 
 ## Energy and land
 See [energy_land_v1.md](energy_land_v1.md).
+
+## Replanting
+See [replanting_plan.md](replanting_plan.md): villages keep 70% canopy, the 300 m coast belt becomes a no-sleep living buffer, and 447 ha of vacated land is replanted.

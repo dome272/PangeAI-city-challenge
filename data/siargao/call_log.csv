@@ -12,3 +12,5 @@ ec96b4cb49fe466a,read_sites,"sites_ref=c62915ad2b5f9ced, boundary_ref=5956b0917f
 e32fc3739effef99,read_sites,"sites_ref=c62915ad2b5f9ced offset 0, 8 energy/land layers",V01-V04 solar/wind/CDD/biomass/land cover/grid distance,2026-12-02b,energy and land v1
 dbbd32207c6b18b8,read_sites,"sites_ref=c62915ad2b5f9ced offset 4, same layers",V05-V08,2026-12-02b,energy and land v1
 ec9576c8ba9e6172,read_sites,"sites_ref=c62915ad2b5f9ced offset 8, same layers",V09,2026-12-02b,energy and land v1
+2e1d3b3831cd9a65,read_sites,"sites_ref=5956b0917ff56ff2 (whole island); land_cover, biomass, tree_height, built_surface, population","area 36,455 ha; tree 86.86%, mangroves 6.86%, grassland 2.62%, cropland 2.00%, built-up 1.17%, bare 0.07%; biomass 1,678,989 Mg C",2026-12-02b,replanting plan
+4cc0f548470769ef,read_sites,"coastal_belt_300m.geojson (inline); land_cover, biomass, population, built_surface","5,049 ha; 36,164 residents; 770,376 m2 built; built-up 4.01%, grassland 1.79%, bare 0.23%, mangroves 31.7%, tree 55.9%; biomass 152,325 Mg C",2026-12-02b,coastal no-build belt
