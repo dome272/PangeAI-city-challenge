@@ -20,6 +20,7 @@ Nobody sleeps within 300 m of the coast any more. The coast becomes mangrove and
 | Every PangeAI call_id | [data/siargao/call_log.csv](data/siargao/call_log.csv) |
 | Energy and land readings per village | [data/siargao/energy_land_v1.md](data/siargao/energy_land_v1.md) |
 | Solar and battery microgrid sizing | [data/siargao/solar_microgrid_v1.md](data/siargao/solar_microgrid_v1.md) |
+| Master plan: streets, hubs, airport, coast | [data/siargao/master_plan_v1.md](data/siargao/master_plan_v1.md) |
 | Replanting plan and green/carbon balance | [data/siargao/replanting_plan.md](data/siargao/replanting_plan.md) |
 | Analysis code | [analysis/](analysis/) |
 | 3D digital twin | to come |
