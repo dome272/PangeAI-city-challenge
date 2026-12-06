@@ -19,5 +19,8 @@ sys.modules["hv"] = hv
 spec.loader.exec_module(hv)
 _page = hv.page
 hv.page = lambda *a, **k: _page(*a, **k).replace(TAG, "<script>" + GSAP + "</script>")
+if os.environ.get("HV_NO_EMPH", "1") == "1":   # all text plain white: drop the gradient emphasis everywhere
+    _words = hv.words
+    hv.words = lambda t, *a, **k: _words(t.replace("*", ""), *a, **k)
 sys.argv[0] = HV
 hv.main()
