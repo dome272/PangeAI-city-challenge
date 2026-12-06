@@ -80,3 +80,6 @@ visitors are not counted.
   linked chambers, and could be split further.
 - Underground sites stay a hypothesis until boreholes and a void survey confirm sound rock (sinkhole risk, see v2 note).
 - People would not really spread evenly; real house layouts will shift the numbers.
+
+## Warning
+How people are told to move (sensors, trigger rules, sirens on the shelters and towers) is in [warning_system_v1.md](warning_system_v1.md).

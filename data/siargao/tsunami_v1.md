@@ -67,3 +67,6 @@ village sites are mostly forest, so real ground is lower than these values, poss
 
 - A site-level tsunami model for the east coast, or the official PHIVOLCS hazard map, would replace the single Dapa result.
 - Ground elevation without trees would tighten the numbers.
+
+## Warning
+How people are told to move (sensors, trigger rules, sirens on the shelters and towers) is in [warning_system_v1.md](warning_system_v1.md).
