@@ -129,6 +129,7 @@ Tones and colours are own design. The tsunami wail is drilled monthly.
 
 ## For the 3D twin
 
+- Everything in one file: [warning_system_v1.json](warning_system_v1.json) (located points with their host structure, sensor groups that are not located yet, the tables above with a source per row, village names), built by [analysis/warning_system_pack.py](../../analysis/warning_system_pack.py).
 - Sirens: `warning_sirens_v1.geojson` (`mount` says shelter, day-use coast tower or village refuge tower; the last group is the proposed extension).
 - Warning centre at the V01 hub, mirror at shelter R1; radio mast above V01 (position not fixed).
 - Sensors: wait for Dominic's GeoJSON. Suggested beat from his design: east-side sensors pulse, a red ring spreads from each siren, walkway lights stream towards the towers.
@@ -136,7 +137,7 @@ Tones and colours are own design. The tsunami wail is drilled monthly.
 ## Open
 
 - Sensor, street-pole and mast coordinates are not in the repo; once they are, check them with PangeAI read_sites and log the call.
-- Dominic's document says the slope stations use SRTM-based terrain. The twin uses Copernicus GLO-30 (the same model as PangeAI's elevation layer), so the 16 degree rule should be re-run on that.
+- Dominic's document says the slope stations use SRTM-based terrain. The twin uses Copernicus GLO-30 (the same model as PangeAI's elevation layer), so the 16 degree rule should be re-run on that. The 16 degree rule is a slope rule of its own; it is not PangeAI's landslide zone, which the twin shows.
 - Siren sound range, the quake-alert seconds and all own thresholds need an engineer's check.
 - Sirens on the refuge towers are a proposal awaiting Dominic's decision.
 

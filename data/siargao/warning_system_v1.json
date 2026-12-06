@@ -1,0 +1,895 @@
+{
+ "note": "Early warning system v1. Design by Dominic (2026-12-06), see warning_system_v1.md. Nothing here is a PangeAI output.",
+ "village_names": {
+  "V01": "Cookie",
+  "V02": "Marshmallow",
+  "V03": "Waffle",
+  "V04": "Pudding",
+  "V05": "Gummibär",
+  "V06": "Donut",
+  "V07": "Lollipop",
+  "V08": "Cupcake",
+  "V09": "Pretzel"
+ },
+ "points": [
+  {
+   "id": "S-R1",
+   "kind": "siren",
+   "lon": 126.0531,
+   "lat": 10.00082,
+   "host": "R1",
+   "mount": "shelter",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-R2",
+   "kind": "siren",
+   "lon": 126.03093,
+   "lat": 9.92779,
+   "host": "R2",
+   "mount": "shelter",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-R3",
+   "kind": "siren",
+   "lon": 126.00774,
+   "lat": 9.89875,
+   "host": "R3",
+   "mount": "shelter",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-R4",
+   "kind": "siren",
+   "lon": 126.02189,
+   "lat": 9.88716,
+   "host": "R4",
+   "mount": "shelter",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-H-V01",
+   "kind": "siren",
+   "lon": 126.03283,
+   "lat": 9.91803,
+   "host": "H-V01",
+   "mount": "shelter",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-H-V02",
+   "kind": "siren",
+   "lon": 125.97604,
+   "lat": 9.88745,
+   "host": "H-V02",
+   "mount": "shelter",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-H-V03",
+   "kind": "siren",
+   "lon": 126.09965,
+   "lat": 9.90168,
+   "host": "H-V03",
+   "mount": "shelter",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-H-V04",
+   "kind": "siren",
+   "lon": 126.11344,
+   "lat": 9.87475,
+   "host": "H-V04",
+   "mount": "shelter",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-H-V07",
+   "kind": "siren",
+   "lon": 126.11079,
+   "lat": 9.91043,
+   "host": "H-V07",
+   "mount": "shelter",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-H-V08",
+   "kind": "siren",
+   "lon": 126.07273,
+   "lat": 9.94952,
+   "host": "H-V08",
+   "mount": "shelter",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-H-V09",
+   "kind": "siren",
+   "lon": 126.09378,
+   "lat": 9.87787,
+   "host": "H-V09",
+   "mount": "shelter",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-N01",
+   "kind": "siren",
+   "lon": 126.05115151000925,
+   "lat": 9.935816200003963,
+   "host": "N01",
+   "mount": "shelter",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-N02",
+   "kind": "siren",
+   "lon": 126.02420205148567,
+   "lat": 9.90347684977566,
+   "host": "N02",
+   "mount": "shelter",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-N03",
+   "kind": "siren",
+   "lon": 126.0071340610874,
+   "lat": 9.88371391352503,
+   "host": "N03",
+   "mount": "shelter",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-N04",
+   "kind": "siren",
+   "lon": 126.10325379648819,
+   "lat": 9.918748209605692,
+   "host": "N04",
+   "mount": "shelter",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-N05",
+   "kind": "siren",
+   "lon": 126.06013466285044,
+   "lat": 9.936714515288081,
+   "host": "N05",
+   "mount": "shelter",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-N06",
+   "kind": "siren",
+   "lon": 126.04127004188393,
+   "lat": 9.931324623583365,
+   "host": "N06",
+   "mount": "shelter",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-N07",
+   "kind": "siren",
+   "lon": 126.04486330302042,
+   "lat": 9.948392613981635,
+   "host": "N07",
+   "mount": "shelter",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-N08",
+   "kind": "siren",
+   "lon": 126.0394734113157,
+   "lat": 9.911561687332735,
+   "host": "N08",
+   "mount": "shelter",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-N10",
+   "kind": "siren",
+   "lon": 126.11223694932939,
+   "lat": 9.886408859377388,
+   "host": "N10",
+   "mount": "shelter",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-N12",
+   "kind": "siren",
+   "lon": 125.9747947108591,
+   "lat": 9.896290327502703,
+   "host": "N12",
+   "mount": "shelter",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-N14",
+   "kind": "siren",
+   "lon": 125.97838797199557,
+   "lat": 9.88371391352503,
+   "host": "N14",
+   "mount": "shelter",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-D01",
+   "kind": "siren",
+   "lon": 126.16703,
+   "lat": 9.81005,
+   "host": "D01",
+   "mount": "day-use coast tower",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-D02",
+   "kind": "siren",
+   "lon": 126.15625,
+   "lat": 9.7831,
+   "host": "D02",
+   "mount": "day-use coast tower",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-D03",
+   "kind": "siren",
+   "lon": 126.05205,
+   "lat": 9.75705,
+   "host": "D03",
+   "mount": "day-use coast tower",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-D04",
+   "kind": "siren",
+   "lon": 125.9712,
+   "lat": 9.87024,
+   "host": "D04",
+   "mount": "day-use coast tower",
+   "status": "in Dominic's design",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T01",
+   "kind": "siren",
+   "lon": 126.10864,
+   "lat": 9.91785,
+   "host": "T01",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T02",
+   "kind": "siren",
+   "lon": 126.11044,
+   "lat": 9.88102,
+   "host": "T02",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T03",
+   "kind": "siren",
+   "lon": 125.97929,
+   "lat": 9.8936,
+   "host": "T03",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T04",
+   "kind": "siren",
+   "lon": 125.9721,
+   "lat": 9.89,
+   "host": "T04",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T05",
+   "kind": "siren",
+   "lon": 126.00354,
+   "lat": 9.8891,
+   "host": "T05",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T06",
+   "kind": "siren",
+   "lon": 125.9712,
+   "lat": 9.88282,
+   "host": "T06",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T07",
+   "kind": "siren",
+   "lon": 126.01522,
+   "lat": 9.89719,
+   "host": "T07",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T08",
+   "kind": "siren",
+   "lon": 126.08619,
+   "lat": 9.87832,
+   "host": "T08",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T09",
+   "kind": "siren",
+   "lon": 126.11134,
+   "lat": 9.87024,
+   "host": "T09",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T10",
+   "kind": "siren",
+   "lon": 126.01432,
+   "lat": 9.88102,
+   "host": "T10",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T11",
+   "kind": "siren",
+   "lon": 125.99905,
+   "lat": 9.90438,
+   "host": "T11",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T12",
+   "kind": "siren",
+   "lon": 126.06373,
+   "lat": 9.93222,
+   "host": "T12",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T13",
+   "kind": "siren",
+   "lon": 125.99725,
+   "lat": 9.91156,
+   "host": "T13",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T14",
+   "kind": "siren",
+   "lon": 126.11493,
+   "lat": 9.88012,
+   "host": "T14",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T15",
+   "kind": "siren",
+   "lon": 126.10954,
+   "lat": 9.92324,
+   "host": "T15",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T16",
+   "kind": "siren",
+   "lon": 125.98198,
+   "lat": 9.88012,
+   "host": "T16",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T17",
+   "kind": "siren",
+   "lon": 126.07541,
+   "lat": 9.95468,
+   "host": "T17",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T18",
+   "kind": "siren",
+   "lon": 126.00893,
+   "lat": 9.8927,
+   "host": "T18",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T19",
+   "kind": "siren",
+   "lon": 126.10595,
+   "lat": 9.88282,
+   "host": "T19",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T20",
+   "kind": "siren",
+   "lon": 125.98108,
+   "lat": 9.89809,
+   "host": "T20",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T21",
+   "kind": "siren",
+   "lon": 125.98018,
+   "lat": 9.88731,
+   "host": "T21",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T22",
+   "kind": "siren",
+   "lon": 126.07541,
+   "lat": 9.94839,
+   "host": "T22",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T23",
+   "kind": "siren",
+   "lon": 126.01881,
+   "lat": 9.90348,
+   "host": "T23",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T24",
+   "kind": "siren",
+   "lon": 125.9739,
+   "lat": 9.89449,
+   "host": "T24",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T25",
+   "kind": "siren",
+   "lon": 126.10864,
+   "lat": 9.91605,
+   "host": "T25",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T26",
+   "kind": "siren",
+   "lon": 126.09068,
+   "lat": 9.87832,
+   "host": "T26",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T27",
+   "kind": "siren",
+   "lon": 126.01702,
+   "lat": 9.88012,
+   "host": "T27",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T28",
+   "kind": "siren",
+   "lon": 126.11044,
+   "lat": 9.90797,
+   "host": "T28",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "S-T29",
+   "kind": "siren",
+   "lon": 126.08619,
+   "lat": 9.88192,
+   "host": "T29",
+   "mount": "village refuge tower",
+   "status": "proposed extension, not yet agreed",
+   "rule": "siren with voice and 360 degree light on an existing plan structure"
+  },
+  {
+   "id": "WC",
+   "kind": "control_centre",
+   "lon": 126.03283,
+   "lat": 9.91803,
+   "host": "hub V01",
+   "rule": "in the island hub next to grid control and hospital"
+  },
+  {
+   "id": "WC-backup",
+   "kind": "backup_centre",
+   "lon": 126.0531,
+   "lat": 10.00082,
+   "host": "R1",
+   "rule": "mirror copy in the V05 underground shelter"
+  },
+  {
+   "id": "AWS-V01",
+   "kind": "weather_station",
+   "lon": 126.03283,
+   "lat": 9.91803,
+   "host": "hub V01",
+   "rule": "weather station at the village hub"
+  },
+  {
+   "id": "AWS-V02",
+   "kind": "weather_station",
+   "lon": 125.97604,
+   "lat": 9.88745,
+   "host": "hub V02",
+   "rule": "weather station at the village hub"
+  },
+  {
+   "id": "AWS-V04",
+   "kind": "weather_station",
+   "lon": 126.11344,
+   "lat": 9.87475,
+   "host": "hub V04",
+   "rule": "weather station at the village hub"
+  },
+  {
+   "id": "AWS-V08",
+   "kind": "weather_station",
+   "lon": 126.07273,
+   "lat": 9.94952,
+   "host": "hub V08",
+   "rule": "weather station at the village hub"
+  },
+  {
+   "id": "AWS-V05",
+   "kind": "weather_station",
+   "lon": 126.0531,
+   "lat": 10.00082,
+   "host": "R1",
+   "rule": "weather station at the V05 hub, which sits on shelter R1"
+  },
+  {
+   "id": "AWS-D03",
+   "kind": "weather_station",
+   "lon": 126.05205,
+   "lat": 9.75705,
+   "host": "D03",
+   "rule": "weather station at Dapa old town (drawn at the day-use tower)"
+  },
+  {
+   "id": "AWS-D02",
+   "kind": "weather_station",
+   "lon": 126.15625,
+   "lat": 9.7831,
+   "host": "D02",
+   "rule": "weather station at General Luna old town (drawn at the day-use tower)"
+  }
+ ],
+ "not_yet_located": [
+  {
+   "kind": "seismic",
+   "count": 6,
+   "rule": "easternmost inland point outside the coast belt at five latitudes facing the trench, plus one reference at the V01 hub"
+  },
+  {
+   "kind": "tide_gauge",
+   "count": 6,
+   "rule": "shore at Dapa, General Luna, Del Carmen, and three Pacific-facing points off V07, V04 and the north tip"
+  },
+  {
+   "kind": "slope_station",
+   "count": 14,
+   "rule": "nearest ground steeper than 16 degrees within 1.5 km of each village, up to 2 per village; none near V02 and V04. Dominic's document ran this on SRTM-based terrain; to be re-run on Copernicus GLO-30. It is a slope rule, not PangeAI's landslide zone"
+  },
+  {
+   "kind": "smoke_camera",
+   "count": 5,
+   "rule": "five highest points at least 6 km apart"
+  },
+  {
+   "kind": "siren",
+   "count": 3,
+   "rule": "street poles filling gaps in V01, V06 and V09"
+  },
+  {
+   "kind": "radio_mast",
+   "count": 1,
+   "rule": "above the V01 hub"
+  }
+ ],
+ "pangeai_receipts": {
+  "siren hosts, shelters and village towers: outside coastal flood, river flood, landslide and wildfire zones": "shelter_hazard_check_v1.csv (read_sites 4e41c9a0d0f8d6bf, 24ff3e29285eac03, 4926457496d7c83c, f62846deab503b73, bfbed2e446e06c34)",
+  "day-use towers D01-D04: outside flood and landslide zones, inside wildfire zone": "read_sites b9cda6697c1ddf39",
+  "sensor sites": "none yet (not located)"
+ },
+ "siren_reach": {
+  "reach_km_assumed": 1.0,
+  "village_sample_points": 5857,
+  "sirens_on_shelters": 22,
+  "sirens_on_day_use_towers": 4,
+  "street_poles_not_yet_located": 3,
+  "base_26_sirens": {
+   "village_land_within_reach_pct": 97.4,
+   "farthest_village_point_km": 1.87
+  },
+  "with_29_village_towers_55_sirens": {
+   "village_land_within_reach_pct": 99.4,
+   "farthest_village_point_km": 1.34
+  }
+ },
+ "lead_times": [
+  {
+   "hazard": "Trench earthquake",
+   "first_warning": "own seismic stations",
+   "lead_time": "0 to about 10 s",
+   "go_to": "drop, cover, hold",
+   "source": "own estimate"
+  },
+  {
+   "hazard": "Local tsunami",
+   "first_warning": "own shaking trigger, tide gauges, PHIVOLCS",
+   "lead_time": "2 to 15 min",
+   "go_to": "refuge towers, refuge decks, high ground; never underground",
+   "source": "PHIVOLCS via GMA News",
+   "url": "https://www.gmanetwork.com/news/topstories/nation/954321/phivolcs-only-2-to-15-minutes-to-evacuate-if-magnitude-8-7-quake-hits-ph-trench/story/"
+  },
+  {
+   "hazard": "Distant tsunami",
+   "first_warning": "PHIVOLCS",
+   "lead_time": "hours",
+   "go_to": "same as local tsunami",
+   "source": "own estimate"
+  },
+  {
+   "hazard": "Typhoon wind",
+   "first_warning": "PAGASA wind signals",
+   "lead_time": "36 h (Signal 1) to 12 h (Signals 4 and 5)",
+   "go_to": "underground and raised shelters",
+   "source": "PAGASA",
+   "url": "https://pagasa.dost.gov.ph/learning-tools/tropical-cyclone-wind-signal"
+  },
+  {
+   "hazard": "Storm surge",
+   "first_warning": "PAGASA surge warnings, own tide gauges",
+   "lead_time": "hours to a day",
+   "go_to": "out of the coast belt and low ground",
+   "source": "own estimate"
+  },
+  {
+   "hazard": "Landslide, flash flood",
+   "first_warning": "PAGASA rainfall warnings, own slope stations",
+   "lead_time": "about 1 to 6 h",
+   "go_to": "away from slopes and streams, to the hub",
+   "source": "own estimate"
+  },
+  {
+   "hazard": "Extreme heat",
+   "first_warning": "PAGASA heat index, own weather stations",
+   "lead_time": "about 1 day",
+   "go_to": "cool rooms in the shelters",
+   "source": "own estimate"
+  },
+  {
+   "hazard": "Wildfire",
+   "first_warning": "own ridge cameras",
+   "lead_time": "minutes to hours",
+   "go_to": "upwind, away from the fire line",
+   "source": "own estimate"
+  }
+ ],
+ "thresholds": [
+  {
+   "hazard": "Typhoon wind",
+   "yellow": "Signal 1: 39 to 61 km/h within 36 h",
+   "orange": "Signal 2: 62 to 88 km/h within 24 h",
+   "red": "Signal 3 or higher: 89 km/h or more within 18 h; doors lock at Signal 4",
+   "source": "PAGASA wind signals; colour mapping own",
+   "url": "https://pagasa.dost.gov.ph/learning-tools/tropical-cyclone-wind-signal"
+  },
+  {
+   "hazard": "Storm surge",
+   "yellow": "0.5 to 1 m",
+   "orange": "1.1 to 3 m",
+   "red": "over 3 m",
+   "source": "PAGASA via Manila Bulletin",
+   "url": "https://mb.com.ph/2025/11/07/what-pagasas-storm-surge-warnings-mean-for-coastal-areas"
+  },
+  {
+   "hazard": "Rain, landslide, flash flood",
+   "yellow": "7.5 to 15 mm in 1 h, or slope station at 70% of its curve (own)",
+   "orange": "15 to 30 mm in 1 h, or curve crossed",
+   "red": "30 mm or more in 1 h, or curve crossed with saturated soil or tilt",
+   "source": "PAGASA via Cebu Daily News; curve I = 6.46 D^-0.28 from Nolasco-Javier and Kumar 2018",
+   "url": "https://cebudailynews.inquirer.net/546122/explainer-what-do-color-coded-rainfall-warnings-mean",
+   "url_curve": "https://doi.org/10.1007/s11069-017-3081-2"
+  },
+  {
+   "hazard": "Local tsunami",
+   "yellow": null,
+   "orange": null,
+   "red": "shaking 20 s or longer, offshore estimate M6.5 or more, 0.5 m sea-level change, or PHIVOLCS warning",
+   "source": "own estimate"
+  },
+  {
+   "hazard": "Distant tsunami",
+   "yellow": "PHIVOLCS information, no threat",
+   "orange": "PHIVOLCS advisory, beaches closed",
+   "red": "PHIVOLCS warning",
+   "source": "own mapping of PHIVOLCS bulletin types"
+  },
+  {
+   "hazard": "Earthquake",
+   "yellow": null,
+   "orange": null,
+   "red": "two stations detect a P wave and estimated village shaking is strong",
+   "source": "own estimate"
+  },
+  {
+   "hazard": "Heat",
+   "yellow": "heat index 33 to 41 C",
+   "orange": "42 to 51 C",
+   "red": "52 C or more",
+   "source": "PAGASA via GMA News",
+   "url": "https://www.gmanetwork.com/news/weather/content/981464/explainer-how-hot-is-too-hot-understanding-the-heat-index/story"
+  },
+  {
+   "hazard": "Wildfire",
+   "yellow": "14 dry days with under 5 mm rain",
+   "orange": "smoke flagged by a camera",
+   "red": "fire confirmed within 2 km of a village",
+   "source": "own estimate"
+  }
+ ],
+ "siren_tones": [
+  {
+   "hazard": "Earthquake",
+   "tone": "three short rapid beeps",
+   "light": "flashing white",
+   "voice": "Earthquake. Drop, cover, hold.",
+   "source": "own estimate"
+  },
+  {
+   "hazard": "Tsunami",
+   "tone": "long rising and falling wail, 3 min",
+   "light": "flashing red",
+   "voice": "Tsunami. Leave the coast. Walk uphill now.",
+   "source": "own estimate"
+  },
+  {
+   "hazard": "Typhoon and surge",
+   "tone": "steady tone, 1 min, hourly",
+   "light": "amber, then red",
+   "voice": "Storm mode. Go to your shelter by [time].",
+   "source": "own estimate"
+  },
+  {
+   "hazard": "Landslide and flood",
+   "tone": "two-tone alternating",
+   "light": "blue",
+   "voice": "Landslide risk. Move away from slopes and streams.",
+   "source": "own estimate"
+  },
+  {
+   "hazard": "Heat",
+   "tone": "single chime",
+   "light": "orange",
+   "voice": "Heat danger. Cool rooms are open.",
+   "source": "own estimate"
+  },
+  {
+   "hazard": "Wildfire",
+   "tone": "pulsed horn",
+   "light": "purple",
+   "voice": "Fire near [village]. Follow the lights upwind.",
+   "source": "own estimate"
+  },
+  {
+   "hazard": "All clear",
+   "tone": "one long steady tone",
+   "light": "green",
+   "voice": "All clear for [hazard].",
+   "source": "own estimate"
+  }
+ ],
+ "local_tsunami_timeline_s": [
+  [
+   0,
+   "rupture, assumed about 80 km offshore"
+  ],
+  [
+   13,
+   "P wave at east-side stations"
+  ],
+  [
+   16,
+   "quake tone, grid trips"
+  ],
+  [
+   20,
+   "tsunami wail if offshore estimate is M6.5 or more"
+  ],
+  [
+   45,
+   "tsunami wail from 20 s of shaking at a siren (fallback)"
+  ],
+  [
+   120,
+   "tide gauges confirm or cancel (1 to 2 min)"
+  ],
+  [
+   900,
+   "first wave possible from 2 min, latest 15 min (PHIVOLCS range)"
+  ]
+ ],
+ "timeline_source": "own estimate"
+}
