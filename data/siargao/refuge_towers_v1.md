@@ -73,5 +73,5 @@ Surface elevation is the PangeAI value at the point. It includes trees, so real 
 | T29 | V09 | 126.08619, 9.88192 | 628 | 8 | 0.9 | 14 |
 | D01 | Cloud 9 (day use) | 126.16703, 9.81005 | visitors, not counted | 11 | 0.2 | 11 |
 | D02 | General Luna (day use) | 126.15625, 9.7831 | visitors, not counted | 7 | 0.3 | 15 |
-| D03 | Dapa (day use) | 126.05205, 9.75705 | visitors, not counted | 4 | 0.3 | 18 |
-| D04 | Del Carmen (day use) | 125.9712, 9.87024 | visitors, not counted | 15 | 0.3 | 8 |
+| D03 | Dapa (day use) | 126.05205, 9.75705 | visitors, not counted | 4 | 0.4 | 18 |
+| D04 | Del Carmen (day use) | 125.9712, 9.87024 | visitors, not counted | 15 | 0.4 | 8 |
