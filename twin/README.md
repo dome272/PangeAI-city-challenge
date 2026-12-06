@@ -26,6 +26,7 @@ Firefox or Safari). The page loads about 11 MB.
 | The `i` next to a hazard | The zone rule and data source, quoted from PangeAI `list_layers`, and the buildings in the zone |
 | **residents / buildings** above the hazard list | Count residents or building footprint in each zone, today against the redesign |
 | Map layer **Warning system** | The island's own alarm: 38 sensors, 55 sirens, the warning centre and the walkway lights. Each pin opens a card |
+| Map layer **Bike paths, e-bikes, charging** | The bike path beside every plan road (lifted with the road on the viaducts), bike lanes in the villages, and 17 stations with free e-bikes and chargers. Each station opens a card |
 | **Tsunami alarm drill** (in the warning system's legend) | The alarm second by second: stations pick up the quake, sirens sound, walkway lights run to the nearest refuge |
 | Click a village, shelter, tower, road, the coast belt, the airport or any ground | A card with what the plan says about it, each number with its receipt |
 | **Receipts** | Every PangeAI call the plan and the twin made, searchable. A click on a call_id chip jumps to its row |
@@ -33,7 +34,7 @@ Firefox or Safari). The page loads about 11 MB.
 | **Fly-through, 3 min** | The guided flight described below. A click or Esc hands the controls back |
 
 Address-bar options: `?s=plan` opens on the redesign, `?h=all` (or `?h=slide,fire`) switches hazards on,
-`?l=vill,belt,reach,warn,boat` switches map layers on, `?u=built` counts buildings instead of residents, `?drill=1` opens on
+`?l=vill,belt,reach,warn,move,boat` switches map layers on, `?u=built` counts buildings instead of residents, `?drill=1` opens on
 the alarm drill, `?tour=0` starts the fly-through (`?tour=92` starts it at second 92), `?q=low` draws less for slow
 machines, `?ex=2` exaggerates heights (default is true scale), `?view=x,y,z,tx,ty,tz` opens on a camera position.
 
@@ -61,6 +62,9 @@ Real data:
 - **Hazards, residents, buildings per cell**: PangeAI `export_grid 57c7b1a4a9f46a7e`, 100 m.
 - **The plan**: village sites, residents, hubs, 25 shelters, 33 refuge towers and the deck area each village tower
   needs, roads to keep, the 300 m coast belt, and residents and building footprint in each hazard zone.
+- **Farms**: the farm land next to each village and one raised farm mound per village, from
+  [farms_v1.md](../data/siargao/farms_v1.md). Where they are, the mound heights and top sizes are the plan's; the mound
+  points and farm land were checked with PangeAI `read_sites`. Click a mound for its card.
 - **The early warning system**: the island's own design from
   [warning_system_v1.md](../data/siargao/warning_system_v1.md), not a PangeAI output. The twin reads its 96 points,
   placement rules, lead times, trigger levels and alarm timeline from the plan's files. The sensor points carry the
@@ -75,8 +79,12 @@ Illustration (also listed under **Sources** in the twin):
 - The warning system's device shapes, the exact spot of a device on its host building, the rings of the alarm drill
   (siren rings travel at the speed of sound and fade at the 1 km reach the plan assumes), the walkway lights and the
   way along the drawn lanes that their pulses run, and the speed of the drill.
+- The side of the road the bike path runs on, its width, and the shape of the mobility stations with the bikes and
+  chargers drawn at them. Where paths run and stations stand follows the rules in
+  [mobility_v1.md](../data/siargao/mobility_v1.md).
 - Deck height, pier spacing and ramps of the canopy viaducts. Which stretches are lifted is not illustration: a road
   is lifted wherever its 100 m cell has any landslide share in the PangeAI grid.
+- On the farm mounds: barn, solar roof, water tank, seed beds, ramp and animals, and the crop rows on the farm land.
 - Today's buildings are one storey high, because the footprint data has no heights.
 - The sea floor. There is no depth data in the toolkit, so it is a gentle drawn slope.
 - Tree shapes and sizes.
@@ -126,6 +134,7 @@ Stills from the fly-through:
 | `js/today.js` | Today's buildings |
 | `js/village.js`, `geom.js` | Homes, lanes, hubs, shelters, refuge towers |
 | `js/roads.js` | Today's roads, the plan network and the canopy viaducts |
+| `js/farm.js` | Farm land and the raised farm mounds (animal refuges with a solar roof), with their cards |
 | `js/boats.js` | Electric bancas, the mainland e-ferry and the four solar docks (reads `data/bancas.json`) |
 | `js/warn.js`, `alarmfx.js` | The early warning system: sensors, sirens, pins, walkway lights, the alarm drill and its rings |
 | `js/world.js` | Puts it together, and the today / redesign switch |

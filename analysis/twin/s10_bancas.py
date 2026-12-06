@@ -5,7 +5,7 @@ Numbers are copied, not changed. What this step adds is drawing only (illustrati
 along the bearing given in the plan, how far it reaches out, the lanes the boats shuttle along on screen, and the
 on-screen ferry route to the edge of the scene. All of them are checked to lie on water in the twin's height map.
 The call log rows behind the numbers are carried along so the receipts drawer can show them.
-Run after s07: python3 analysis/twin/s08_bancas.py
+Run after s07: python3 analysis/twin/s10_bancas.py
 """
 import csv, json, math, os, re
 import numpy as np

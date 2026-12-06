@@ -72,6 +72,7 @@ export function initUI(app) {
     { id: 'cover', name: 'Land cover, 10 m', u: 'uCover' },
     { id: 'reach', name: 'Tsunami refuge within a 400 m walk' },
     { id: 'warn', name: 'Warning system: sensors, sirens, lights' },
+    { id: 'move', name: 'Bike paths, e-bikes, charging' },
     { id: 'boat', name: 'Electric bancas and solar docks' },
     { id: 'geo', name: 'Rock type, for shelter siting only', u: 'uGeoMix' },
   ];
@@ -144,6 +145,7 @@ export function initUI(app) {
     if (state.layers.has('reach') && !reach) buildReach();
     if (reach) reach.visible = state.layers.has('reach') && state.scenario === 'plan';
     app.warn.setOn(state.layers.has('warn') && state.scenario === 'plan');
+    app.mobility.setOn(state.layers.has('move') && state.scenario === 'plan');
     app.boats.setOn(state.layers.has('boat') && state.scenario === 'plan');
     for (const b of $('scenario').children) b.classList.toggle('on', b.dataset.s === state.scenario);
     legend();
@@ -155,7 +157,10 @@ export function initUI(app) {
   ui.querySelectorAll('.hz input').forEach((el) => el.addEventListener('change', () => app.setHazard(el.closest('.hz').dataset.h, el.checked)));
   ui.querySelectorAll('.ly input').forEach((el) => el.addEventListener('change', () => {
     const id = el.closest('.ly').dataset.l;
-    if (id === 'warn' && el.checked) warnOn(); else if (id === 'boat' && el.checked) boatOn(); else app.setLayer(id, el.checked);        // the warning system belongs to the redesign
+    if (id === 'warn' && el.checked) warnOn();        // the warning system and the bike network belong to the redesign
+    else if (id === 'move' && el.checked) { state.layers.add('move'); if (state.scenario !== 'plan') app.setScenario('plan'); else sync(); }
+    else if (id === 'boat' && el.checked) boatOn();
+    else app.setLayer(id, el.checked);
   }));
   function boatOn() { state.layers.add('boat'); if (state.scenario !== 'plan') app.setScenario('plan'); else sync(); }        // boats belong to the redesign too
   function warnOn() { state.layers.add('warn'); if (state.scenario !== 'plan') app.setScenario('plan'); else sync(); }
@@ -218,9 +223,12 @@ export function initUI(app) {
     if (state.layers.has('reach')) parts.push(`<div class="lg"><b>Tsunami refuge within a 400 m walk</b><div class="swatches"><span><i style="background:#fbbf24"></i>refuge tower</span><span><i style="background:#f87171"></i>raised shelter</span></div>
       <p>${F.tower_walk_rule} ${own('data/siargao/refuge_towers_v1.md', 'own rule')} PangeAI has no tsunami layer ${RULES}; the wave heights behind the rule (Mw 8.5: ${F.tsunami_mw85_m}, Mw 9.0: ${F.tsunami_mw90_m} on the modelled coast) are from Heidarzadeh et al. 2025 ${outside('doi:10.1016/j.oceaneng.2025.120985', 'https://doi.org/10.1016/j.oceaneng.2025.120985')}, read through a summary.</p></div>`);
     if (state.layers.has('belt')) parts.push(`<div class="lg"><b>Coast belt, 300 m</b><p>${fact('Coastal belt (300 m)')}</p></div>`);
+    if (state.layers.has('move')) { const m = MOB.summary, k = m.stations_by_kind; parts.push(`<div class="lg"><b>Bike paths, free e-bikes, charging</b><div class="swatches"><span><i style="background:#34d399"></i>bike path beside the plan roads</span><span><i style="background:#a7f3d0"></i>bike lane in a village</span></div>
+      <p>${num(m.bike_path_km, 1)} km of bike path, ${num(m.bike_path_lifted_km, 1)} km of it lifted with the road onto the viaducts ${MOWN}. ${num(m.village_spine_km, 1)} km of bike lanes in the villages, from each hub to every shelter and tower ${DRAW}. ${m.stations} stations: ${k.hub} at the village hubs, ${k.gate} where a village spine meets the road, ${k.airport} at the airport, ${k.coast} at the day-use coast ${MDES}. Click a station.</p></div>`); }
     $('legend').innerHTML = parts.join('');
     $('legend').classList.toggle('on', parts.length > 0);
   }
+  const MOB = app.data.mobility, MDOC = 'data/siargao/mobility_v1.md', MOWN = own('analysis/twin/s08_mobility.py', 'own measurement'), MDES = own(MDOC, 'own design');
   const fact = (name) => { const f = T.replant_facts.find((x) => x.fact === name); return f ? `${f.value} ${chips(f.receipt)}` : ''; };
   $('legend').addEventListener('click', (e) => {
     const t = e.target.closest('[data-act]');
@@ -286,6 +294,7 @@ export function initUI(app) {
           { k: 'Warning system', v: `${W.sensors_total} sensors, ${W.counts.siren} sirens, a warning centre with a mirror copy. <a href="#" data-act="warn">Show it</a>`, src: WOWN },
           { k: 'Plan roads', v: `${num(net.km, 1)} km, of which ${num(net.km_viaduct, 1)} km lifted over the landslide zone`, src: own('analysis/twin/s03_roads.py', 'own measurement') + pg('export_features', 'a3e37f561ab2d820') + GRID },
           { k: 'Power', v: `${T.microgrid_total.solar_mwp} MWp rooftop solar, ${T.microgrid_total.battery_mwh} MWh batteries, one microgrid per village`, src: own('data/siargao/solar_microgrid_v1.md') },
+          { k: 'Sand heat stores', v: `${T.sand_total.silos} silos, ${T.sand_total.heat_mwh} MWh of heat at the village hubs, alongside the batteries`, src: own('data/siargao/sand_battery_v1.md', 'own sizing') },
           { k: 'Replanting', v: `${F.replant_ha} ha of vacated land; green land ${F.green_net}`, src: own('data/siargao/replanting_plan.md') },
         ],
         notes: ['!Siargao is hard to make safe: the whole island is in the earthquake zone and nearly all mapped land is liquefaction ground. On PangeAI\'s counts, liquefaction and heat exposure go up in this plan. We show that instead of hiding it.',
@@ -325,6 +334,7 @@ export function initUI(app) {
         { k: 'Solar yield', v: `${p.energy.pvout} kWh per kWp a day`, src: E },
         { k: 'Rooftop solar', v: `${p.microgrid.solar_mwp} MWp needed, roofs fit ${p.microgrid.roof_mwp} MWp`, src: M },
         { k: 'Battery', v: `${p.microgrid.battery_mwh} MWh, ${p.microgrid.battery_mw} MW`, src: M },
+        { k: 'Sand heat store', v: `${p.sand.silos} silo${p.sand.silos === '1' ? '' : 's'}, ${p.sand.heat_mwh} MWh of heat from spare solar, full in about ${p.sand.days_to_fill} days. Heat for drying copra and crops, the kitchen and hot water; in a typhoon, up to ${p.sand.power_after_battery_mwh_max} MWh of power once the battery is empty (best case)`, src: own('data/siargao/sand_battery_v1.md', 'own sizing') },
         { k: 'Nearest substation', v: /^[\d.]+$/.test(p.energy.substation_km) ? `${p.energy.substation_km} km away` : p.energy.substation_km, src: E },
         { head: 'Safety net' },
         { k: 'Shelters', v: v.shelters.map((s) => `<a href="#" data-pick="${s.id}">${s.id}</a>`).join(', '), src: own('data/siargao/shelters_v3.md') },
@@ -388,6 +398,24 @@ export function initUI(app) {
         { k: 'Plan document', v: `Spine ${F.spine_km}; ${F.spine_landslide_km.toLowerCase()} crosses the landslide zone; new links ${F.new_roads_km}`, src: own('data/siargao/master_plan_v1.md', 'plan estimate on simplified lines') },
       ],
       notes: ['Deck height, pier spacing and ramps are an illustration. The measured lengths differ a little from the plan document because the twin uses the detailed road lines.'] });
+  }
+
+  function showStation(p) {
+    const s = p.data, v = s.village && MOB.villages.find((q) => q.id === s.village), vil = v && VIL.find((q) => q.id === v.id);
+    const zs = Object.entries(s.zones).filter(([, x]) => x > 0).map(([k]) => k), out = ['coastal flood', 'landslide', 'wildfire'].filter((k) => !(s.zones[k] > 0));
+    const rows = [
+      { k: 'Offers', v: cap(s.offers.join(', ')) + '. Free to use', src: MDES },
+      { k: 'Why here', v: cap(s.why), src: MDES },
+      { k: 'Hazard zones here', v: `${zs.length ? `<span class="warn">inside: ${zs.join(', ')}</span>. ` : ''}${out.length ? `<span class="ok">outside: ${out.join(', ')}</span>` : ''}`, src: GRID },
+      { k: 'Power', v: 'From the village microgrid: rooftop solar and batteries. The canopy carries its own solar panels', src: own('data/siargao/solar_microgrid_v1.md', 'plan microgrid') },
+    ];
+    if (v) {
+      rows.push({ k: 'Nearest village by bike', v: `${MOB.villages.find((q) => q.id === v.nearest_village.id).name}, ${num(v.nearest_village.ride_km, 1)} km along the bike paths`, src: MOWN });
+      if (v.id !== 'V01') rows.push({ k: 'To the island hub (Village 01)', v: `${num(v.ride_to_island_hub_km, 1)} km`, src: MOWN });
+      rows.push({ k: 'Bike lane in the village', v: `${num(v.spine_km, 2)} km, from the hub to ${v.spine_reaches.filter((x) => x !== 'road').length} shelters and towers and out to the road`, src: DRAW });
+    }
+    card({ kicker: 'Mobility station', title: vil ? `${vil.name}${s.kind === 'gate' ? ', at the road' : ', hub'}` : s.why.split(',')[0], sub: s.kind === 'coast' ? 'Day use only. Bikes and chargers are taken up to the village before a storm.' : '',
+      rows, notes: ['The number of bikes and chargers drawn and the shape of the station are an illustration; the plan does not size them yet.'] });
   }
 
   function showBelt() {
@@ -519,8 +547,10 @@ export function initUI(app) {
     if (p.kind === 'shelter') { showShelter(p); mark(p.x, p.y, p.z, p.r + 8); }
     else if (p.kind === 'sensor') { showSensor(p); mark(p.x, p.y, p.z, Math.max(p.r, 5) + 5); }
     else if (p.kind === 'tower' || p.kind === 'daytower') { showTower(p); mark(p.x, p.y, p.z, 14); }
+    else if (p.kind === 'farm') { app.farms.show(p, { card, chips, own, outside, DRAW, num }); mark(p.x, p.top, p.z, p.r); }
     else if (p.kind === 'dock' || p.kind === 'ferry') { selected = p; card(app.boats.card(p, BH)); mark(p.x, Math.max(Y(p.x, p.z), 0), p.z, p.r); }
     else if (p.kind === 'hub' || p.kind === 'village') { showVillage(p.id); const v = VIL.find((q) => q.id === p.id); mark(v.hub.x, Y(v.hub.x, v.hub.z), v.hub.z, v.hub.r + 6); p = { ...p, x: v.hub.x, z: v.hub.z, y: Y(v.hub.x, v.hub.z), r: 260 }; }
+    else if (p.kind === 'station') { showStation(p); mark(p.x, p.y, p.z, p.r + 6); }
     else if (p.kind === 'road') { showRoad(p.hit); mark(p.x, Y(p.x, p.z), p.z, 22); }
     else if (p.kind === 'belt') { showBelt(); mark(p.x, Math.max(Y(p.x, p.z), 0), p.z, 40); }
     else if (p.kind === 'airport') { showAirport(); marker.visible = false; }
@@ -676,10 +706,13 @@ export function initUI(app) {
       <li>The warning system's device shapes, the exact spot of a device on its host building, the rings of the alarm drill (siren rings travel at the speed of sound and fade at the assumed reach), the walkway lights and the way along the drawn lanes that their pulses run, and the speed of the drill.</li>
       <li>${num(T.homes.homes_total)} homes is the count in the plan's house standard (a design proposal), shared between the villages by residents. It is not a PangeAI number.</li>
       <li>Viaduct deck height, pier spacing and ramps. Which stretches are lifted follows the landslide rule.</li>
+      <li>The side of the road the bike path runs on and its width, the bike lanes' place on the drawn village lanes, and the shape of the mobility stations with the bikes and chargers drawn at them. Where the paths run and the stations stand follows the rules in <a href="${REPO}data/siargao/mobility_v1.md" target="_blank" rel="noopener">mobility_v1.md</a>.</li>
+      <li>On the farm mounds: barn, solar roof, water tank, seed beds, ramp and animals, and the crop rows on the farm land. Where the farm land and the mounds are, the mound heights and top sizes are the plan's (farms_v1.md).</li>
       <li>Tree shapes and sizes, roof colours, the sea floor.</li></ul>
     <h3>Outside sources</h3><ul>
       <li>Rock types: Pacle, Arizala, Salisid, Cauba Jr. 2026, ISPRS Annals X-5/W4-2025, 353-359, doi:10.5194/isprs-annals-X-5-W4-2025-353-2026, CC BY 4.0, Fig. 1 traced by hand. Used for shelter siting only.</li>
-      <li>Tsunami heights: Heidarzadeh et al. 2025, Ocean Engineering 329, 120985. Read through a summary; not a PangeAI layer and not a scored number.</li></ul>
+      <li>Tsunami heights: Heidarzadeh et al. 2025, Ocean Engineering 329, 120985. Read through a summary; not a PangeAI layer and not a scored number.</li>
+      <li>Farms: Banglapedia "Killa" and Dialogue Earth (raised earth mounds for livestock), DA SAAD Surigao del Norte (crops and livestock in the province), CGIAR 2021 (root crops after typhoon Ompong), Faria et al. 2023, Animals 13(3):329 (solar panel shade for cattle). Read through summaries; see farms_v1.md.</li></ul>
     <h3>Software</h3><p>three.js r170, MIT licence. Build scripts: <a href="${REPO}analysis/twin/README.md" target="_blank" rel="noopener">analysis/twin</a>.</p>`;
   $('src').onclick = () => { $('sources').classList.add('on'); $('drawer').classList.remove('on'); };
   window.addEventListener('keydown', (e) => {
@@ -704,7 +737,7 @@ export function initUI(app) {
     box.appendChild(el);
     return { ...l, el, shown: false, w: Math.max(l.text.length * 7.6 + 18, (l.sub || '').length * 5.6) };
   });
-  const rank = { village: 0, place: 1, warn: 2, boat: 2, raised: 3, under: 3, tower: 4 };
+  const rank = { village: 0, place: 1, warn: 2, move: 2, boat: 2, raised: 3, under: 3, tower: 4, farm: 4 };
   labs.sort((a, b) => rank[a.kind] - rank[b.kind]);
   const v3 = new THREE.Vector3();
 
@@ -744,6 +777,7 @@ export function initUI(app) {
         if (l.kind === 'village') show = (planOn || state.layers.has('vill')) && d < 90000;
         else if (l.kind === 'place') show = d < 60000 && d > 700;
         else if (l.kind === 'warn') show = planOn && app.warn.on && d < 14000;
+        else if (l.kind === 'move') show = planOn && app.mobility.on && d < 9000;
         else if (l.kind === 'boat') show = planOn && app.boats.on && d < 30000;
         else show = planOn && d < 2400;
         if (show) { v3.set(l.x, l.y, l.z).project(app.camera); show = v3.z < 1 && Math.abs(v3.x) < 1.02 && Math.abs(v3.y) < 1.02; }

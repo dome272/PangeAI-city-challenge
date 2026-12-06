@@ -1,6 +1,6 @@
 // Electric bancas and solar docks: the redesign's boats and the four docks that charge them.
 // Nothing here is a PangeAI output except the check of the dock sites. Every number is read from twin/data/bancas.json,
-// which analysis/twin/s08_bancas.py packs from the plan's data/siargao/electric_bancas_v1.json (sized by
+// which analysis/twin/s10_bancas.py packs from the plan's data/siargao/electric_bancas_v1.json (sized by
 // analysis/size_bancas.py). Illustration, made only for the drawing: the shape of the boats, the pier length and its
 // exact spot, the pontoon, how many moored boats are drawn, the lanes and speed of the moving boats, the ferry route.
 import * as THREE from 'three';
