@@ -1,19 +1,8 @@
 {
  "note": "Early warning system v1. Design by Dominic (2026-12-06), see warning_system_v1.md. Nothing here is a PangeAI output.",
- "village_names": {
-  "V01": "Cookie",
-  "V02": "Marshmallow",
-  "V03": "Waffle",
-  "V04": "Pudding",
-  "V05": "Gummibär",
-  "V06": "Donut",
-  "V07": "Lollipop",
-  "V08": "Cupcake",
-  "V09": "Pretzel"
- },
  "points": [
   {
-   "id": "LS-Cookie-1",
+   "id": "LS-V01-1",
    "kind": "slope_station",
    "lon": 126.0206,
    "lat": 9.93103,
@@ -25,13 +14,13 @@
    "flood_river_zone": false,
    "outside_boundary": false,
    "read_sites": "5ae5236b36a8a0f1",
-   "village": "Cookie",
+   "village": "V01",
    "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
    "host": null,
    "source": "position by Dominic, about 200 m error"
   },
   {
-   "id": "LS-Cookie-2",
+   "id": "LS-V01-2",
    "kind": "slope_station",
    "lon": 126.06587,
    "lat": 9.91663,
@@ -43,13 +32,13 @@
    "flood_river_zone": false,
    "outside_boundary": false,
    "read_sites": "5ae5236b36a8a0f1",
-   "village": "Cookie",
+   "village": "V01",
    "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
    "host": null,
    "source": "position by Dominic, about 200 m error"
   },
   {
-   "id": "LS-Waffle-1",
+   "id": "LS-V03-1",
    "kind": "slope_station",
    "lon": 126.07798,
    "lat": 9.90577,
@@ -61,13 +50,13 @@
    "flood_river_zone": false,
    "outside_boundary": false,
    "read_sites": "5ae5236b36a8a0f1",
-   "village": "Waffle",
+   "village": "V03",
    "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
    "host": null,
    "source": "position by Dominic, about 200 m error"
   },
   {
-   "id": "LS-Waffle-2",
+   "id": "LS-V03-2",
    "kind": "slope_station",
    "lon": 126.08083,
    "lat": 9.90321,
@@ -79,13 +68,13 @@
    "flood_river_zone": false,
    "outside_boundary": false,
    "read_sites": "5ae5236b36a8a0f1",
-   "village": "Waffle",
+   "village": "V03",
    "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
    "host": null,
    "source": "position by Dominic, about 200 m error"
   },
   {
-   "id": "LS-Gummibär-1",
+   "id": "LS-V05-1",
    "kind": "slope_station",
    "lon": 126.04869,
    "lat": 9.9755,
@@ -97,13 +86,13 @@
    "flood_river_zone": false,
    "outside_boundary": false,
    "read_sites": "5ae5236b36a8a0f1",
-   "village": "Gummibär",
+   "village": "V05",
    "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
    "host": null,
    "source": "position by Dominic, about 200 m error"
   },
   {
-   "id": "LS-Gummibär-2",
+   "id": "LS-V05-2",
    "kind": "slope_station",
    "lon": 126.05106,
    "lat": 9.98052,
@@ -115,13 +104,13 @@
    "flood_river_zone": false,
    "outside_boundary": false,
    "read_sites": "5ae5236b36a8a0f1",
-   "village": "Gummibär",
+   "village": "V05",
    "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
    "host": null,
    "source": "position by Dominic, about 200 m error"
   },
   {
-   "id": "LS-Donut-1",
+   "id": "LS-V06-1",
    "kind": "slope_station",
    "lon": 126.02899,
    "lat": 9.88362,
@@ -133,13 +122,13 @@
    "flood_river_zone": false,
    "outside_boundary": false,
    "read_sites": "5ae5236b36a8a0f1",
-   "village": "Donut",
+   "village": "V06",
    "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
    "host": null,
    "source": "position by Dominic, about 200 m error"
   },
   {
-   "id": "LS-Donut-2",
+   "id": "LS-V06-2",
    "kind": "slope_station",
    "lon": 125.99338,
    "lat": 9.89412,
@@ -151,13 +140,13 @@
    "flood_river_zone": false,
    "outside_boundary": false,
    "read_sites": "5ae5236b36a8a0f1",
-   "village": "Donut",
+   "village": "V06",
    "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
    "host": null,
    "source": "position by Dominic, about 200 m error"
   },
   {
-   "id": "LS-Lollipop-1",
+   "id": "LS-V07-1",
    "kind": "slope_station",
    "lon": 126.08956,
    "lat": 9.91384,
@@ -169,13 +158,13 @@
    "flood_river_zone": false,
    "outside_boundary": false,
    "read_sites": "5ae5236b36a8a0f1",
-   "village": "Lollipop",
+   "village": "V07",
    "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
    "host": null,
    "source": "position by Dominic, about 200 m error"
   },
   {
-   "id": "LS-Lollipop-2",
+   "id": "LS-V07-2",
    "kind": "slope_station",
    "lon": 126.08106,
    "lat": 9.91015,
@@ -187,13 +176,13 @@
    "flood_river_zone": false,
    "outside_boundary": false,
    "read_sites": "5ae5236b36a8a0f1",
-   "village": "Lollipop",
+   "village": "V07",
    "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
    "host": null,
    "source": "position by Dominic, about 200 m error"
   },
   {
-   "id": "LS-Cupcake-1",
+   "id": "LS-V08-1",
    "kind": "slope_station",
    "lon": 126.07638,
    "lat": 9.93102,
@@ -205,13 +194,13 @@
    "flood_river_zone": false,
    "outside_boundary": false,
    "read_sites": "5ae5236b36a8a0f1",
-   "village": "Cupcake",
+   "village": "V08",
    "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
    "host": null,
    "source": "position by Dominic, about 200 m error"
   },
   {
-   "id": "LS-Cupcake-2",
+   "id": "LS-V08-2",
    "kind": "slope_station",
    "lon": 126.07456,
    "lat": 9.92789,
@@ -223,13 +212,13 @@
    "flood_river_zone": false,
    "outside_boundary": false,
    "read_sites": "1259033e4722ddee",
-   "village": "Cupcake",
+   "village": "V08",
    "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
    "host": null,
    "source": "position by Dominic, about 200 m error"
   },
   {
-   "id": "LS-Pretzel-1",
+   "id": "LS-V09-1",
    "kind": "slope_station",
    "lon": 126.07748,
    "lat": 9.8818,
@@ -241,13 +230,13 @@
    "flood_river_zone": false,
    "outside_boundary": false,
    "read_sites": "1259033e4722ddee",
-   "village": "Pretzel",
+   "village": "V09",
    "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
    "host": null,
    "source": "position by Dominic, about 200 m error"
   },
   {
-   "id": "LS-Pretzel-2",
+   "id": "LS-V09-2",
    "kind": "slope_station",
    "lon": 126.07309,
    "lat": 9.88753,
@@ -259,7 +248,7 @@
    "flood_river_zone": false,
    "outside_boundary": false,
    "read_sites": "1259033e4722ddee",
-   "village": "Pretzel",
+   "village": "V09",
    "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
    "host": null,
    "source": "position by Dominic, about 200 m error"
@@ -435,7 +424,7 @@
    "source": "position by Dominic, about 200 m error"
   },
   {
-   "id": "SE-Cookie",
+   "id": "SE-V01",
    "kind": "seismic",
    "lon": 126.02744,
    "lat": 9.91061,
@@ -506,7 +495,7 @@
    "source": "position by Dominic, about 200 m error"
   },
   {
-   "id": "TG-Lollipop",
+   "id": "TG-V07",
    "kind": "tide_gauge",
    "lon": 126.1063,
    "lat": 9.90418,
@@ -518,13 +507,13 @@
    "flood_river_zone": false,
    "outside_boundary": false,
    "read_sites": "7f4a28b8fda0b4d7",
-   "place": "Lollipop east coast",
+   "place": "V07 east coast",
    "instruments": "radar tide gauge, Pacific-facing, first gauge the trench tsunami reaches",
    "host": null,
    "source": "position by Dominic, about 200 m error"
   },
   {
-   "id": "TG-Pudding",
+   "id": "TG-V04",
    "kind": "tide_gauge",
    "lon": 126.11444,
    "lat": 9.87128,
@@ -536,7 +525,7 @@
    "flood_river_zone": false,
    "outside_boundary": false,
    "read_sites": "7f4a28b8fda0b4d7",
-   "place": "Pudding east coast",
+   "place": "V04 east coast",
    "instruments": "radar tide gauge, Pacific-facing",
    "host": null,
    "source": "position by Dominic, about 200 m error"
@@ -1208,7 +1197,7 @@
   {
    "kind": "tide_gauge",
    "count": 6,
-   "rule": "shore at Dapa, General Luna, Del Carmen, and three Pacific-facing points off V07, V04 and the north tip. TG-Lollipop, TG-Pudding and TG-North are drawn inland (16, 25 and 88 m on PangeAI elevation) and must move to the waterline"
+   "rule": "shore at Dapa, General Luna, Del Carmen, and three Pacific-facing points off V07, V04 and the north tip. TG-V07, TG-V04 and TG-North are drawn inland (16, 25 and 88 m on PangeAI elevation) and must move to the waterline"
   },
   {
    "kind": "slope_station",

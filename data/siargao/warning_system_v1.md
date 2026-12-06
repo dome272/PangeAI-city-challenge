@@ -4,8 +4,7 @@ Design by Dominic (document "Siargao early warning system", 2026-12-06), worked 
 its sources. **Nothing in this note is a PangeAI output.** Each line is marked as an outside source or as own design.
 Outside sources were read through an automated page reader on 2026-12-06 (quote level, see the last section).
 
-Village names used by the team: Cookie (V01), Marshmallow (V02), Waffle (V03), Pudding (V04), Gummibär (V05),
-Donut (V06), Lollipop (V07), Cupcake (V08), Pretzel (V09).
+Villages are named by their plan ids, V01 to V09.
 
 ## Why the island needs its own alarm
 
@@ -41,10 +40,10 @@ about 5 to 10 s once detection has taken 3 to 4 s. A quake under the island give
 
 | Sensor | Count | Placement rule | Measures |
 |---|---|---|---|
-| Seismic + GNSS station | 6 | Easternmost inland point outside the coast belt at five latitudes facing the trench, plus one reference at Cookie | Ground acceleration and position |
-| Tide gauge | 6 | Dapa (PHIVOLCS confirmed the Dec 2023 tsunami at a Dapa sea-level station), General Luna, Del Carmen, and three Pacific-facing points off Lollipop, Pudding and the north tip | Sea level every second |
-| Slope station | 14 | Nearest ground steeper than 16 degrees within 1.5 km of each village, up to 2 per village (none near Marshmallow and Pudding) | Rain, soil moisture at 0.5 and 1.5 m, tilt |
-| Weather station | 7 | Hubs of Cookie, Marshmallow, Pudding, Gummibär, Cupcake, plus Dapa and General Luna | Wind, pressure, temperature, humidity, rain |
+| Seismic + GNSS station | 6 | Easternmost inland point outside the coast belt at five latitudes facing the trench, plus one reference at V01 | Ground acceleration and position |
+| Tide gauge | 6 | Dapa (PHIVOLCS confirmed the Dec 2023 tsunami at a Dapa sea-level station), General Luna, Del Carmen, and three Pacific-facing points off V07, V04 and the north tip | Sea level every second |
+| Slope station | 14 | Nearest ground steeper than 16 degrees within 1.5 km of each village, up to 2 per village (none near V02 and V04) | Rain, soil moisture at 0.5 and 1.5 m, tilt |
+| Weather station | 7 | Hubs of V01, V02, V04, V05, V08, plus Dapa and General Luna | Wind, pressure, temperature, humidity, rain |
 | Smoke camera | 5 | Five highest points at least 6 km apart | 360 degree video with smoke detection |
 
 Each station has its own solar panel and a 72 h battery and reports by fibre along the road spine, with long-range radio as
@@ -56,15 +55,15 @@ error; the seven weather stations sit at hubs and old towns already in the plan)
 read_sites (5ae5236b36a8a0f1, 1259033e4722ddee, 7f4a28b8fda0b4d7); the per-point result is in
 [warning_sensor_check_v1.csv](warning_sensor_check_v1.csv):
 
-- **Slope stations:** all 14 are inside PangeAI's landslide zone, which is where they should be, and 13 of 14 are 16 degrees or steeper on PangeAI's slope layer (LS-Cookie-2 reads 8.8 degrees and should be moved to steeper ground nearby). One, LS-Gummibär-2, is also in the wildfire zone.
-- **Seismic stations:** all 6 are outside the landslide, coastal flood and river flood zones. SE-5 is in the wildfire zone. Four of the east-side stations stand at 4 to 9 m, below the tsunami heights in [tsunami_v1.md](tsunami_v1.md); they only have to work for the first seconds, and the reference station at Cookie stays dry.
+- **Slope stations:** all 14 are inside PangeAI's landslide zone, which is where they should be, and 13 of 14 are 16 degrees or steeper on PangeAI's slope layer (LS-V01-2 reads 8.8 degrees and should be moved to steeper ground nearby). One, LS-V05-2, is also in the wildfire zone.
+- **Seismic stations:** all 6 are outside the landslide, coastal flood and river flood zones. SE-5 is in the wildfire zone. Four of the east-side stations stand at 4 to 9 m, below the tsunami heights in [tsunami_v1.md](tsunami_v1.md); they only have to work for the first seconds, and the reference station at V01 stays dry.
 - **Smoke cameras:** all 5 are on ridge tops at 163 to 244 m, outside the wildfire zone but inside the landslide zone, so they need rock foundations.
-- **Tide gauges:** three are not at the water as drawn: TG-Lollipop, TG-Pudding and TG-North read 16, 25 and 88 m. They must move to the nearest shore; the points are placeholders. TG-DelCarmen is in the water, as a gauge should be. TG-Dapa and TG-GenLuna are on the shore in the wildfire zone (TG-Dapa's cell is also in the landslide zone).
+- **Tide gauges:** three are not at the water as drawn: TG-V07, TG-V04 and TG-North read 16, 25 and 88 m. They must move to the nearest shore; the points are placeholders. TG-DelCarmen is in the water, as a gauge should be. TG-Dapa and TG-GenLuna are on the shore in the wildfire zone (TG-Dapa's cell is also in the landslide zone).
 - **Radio mast:** outside the landslide, wildfire and flood zones at 32 m.
 
 ## Predict: one warning centre (own design)
 
-The centre sits in the Cookie (V01) island hub next to grid control and the hospital, with a mirror copy in the Gummibär
+The centre sits in the V01 island hub next to grid control and the hospital, with a mirror copy in the V05
 (V05) underground shelter R1. It takes in PAGASA bulletins (wind signals, surge, rainfall, heat index), PHIVOLCS earthquake
 and tsunami information, and the national Handa platform, which PHIVOLCS announced for launch on 30 March 2026 and which
 combines PHIVOLCS, PAGASA and MGB advisories. It runs four rules:
@@ -103,7 +102,7 @@ everyone goes now. Agency bands are used unchanged; own thresholds are marked.
   when the centre is cut off.
 - **Cell broadcast** through the national Emergency Cell Broadcast System under the Free Mobile Disaster Alerts Act
   (RA 10639). Towers fail in a strong typhoon, so this is one channel, not the backbone.
-- **Community FM radio and a VHF repeater** on a mast above Cookie with battery and generator backup; every shelter keeps a hand-crank radio and a VHF handset.
+- **Community FM radio and a VHF repeater** on a mast above V01 with battery and generator backup; every shelter keeps a hand-crank radio and a VHF handset.
 - **Walkway lights** switch to the hazard colour and pulse towards the nearest shelter that is safe for that hazard (up for water, underground for wind).
 - **Wardens:** one trained resident per neighbourhood shelter checks the street and reports by VHF.
 
@@ -139,14 +138,14 @@ Tones and colours are own design. The tsunami wail is drilled monthly.
 
 ## For the 3D twin
 
-- Everything in one file: [warning_system_v1.json](warning_system_v1.json) (all 96 points with their host structure or PangeAI flags, the sensor rules, the tables above with a source per row, village names), built by [analysis/warning_system_pack.py](../../analysis/warning_system_pack.py).
+- Everything in one file: [warning_system_v1.json](warning_system_v1.json) (all 96 points with their host structure or PangeAI flags, the sensor rules, the tables above with a source per row), built by [analysis/warning_system_pack.py](../../analysis/warning_system_pack.py).
 - Sirens: `warning_sirens_v1.geojson` (`mount` says shelter, day-use coast tower or village refuge tower).
 - Warning centre at the V01 hub, mirror at shelter R1.
 - Sensors and radio mast: `warning_sensors_v1.geojson`. Draw the three inland tide gauges at the nearest shore. Suggested beat from his design: east-side sensors pulse, a red ring spreads from each siren, walkway lights stream towards the towers.
 
 ## Open
 
-- Move TG-Lollipop, TG-Pudding and TG-North to the waterline and LS-Cookie-2 to steeper ground, then re-check.
+- Move TG-V07, TG-V04 and TG-North to the waterline and LS-V01-2 to steeper ground, then re-check.
 - Dominic's document placed the slope stations on SRTM-based terrain. PangeAI's slope layer (Copernicus GLO-30) confirms 13 of 14. The 16 degree rule is a slope rule of its own; it is not PangeAI's landslide zone, which the twin shows.
 - Siren sound range, the quake-alert seconds and all own thresholds need an engineer's check.
 

@@ -8,6 +8,10 @@ from the plan's own structures instead (analysis/warning_sirens.py, warning_syst
 CHECK holds what PangeAI read_sites returned for each point (elevation m, slope deg,
 in-zone flags), typed from call ids 5ae5236b36a8a0f1, 1259033e4722ddee, 7f4a28b8fda0b4d7.
 
+The source file labels points with working nicknames for the villages. The plan keeps the ids
+V01 to V09 (Dominic, 2026-12-06), so labels are mapped to ids here (LABEL below). read_sites
+was called with the original labels.
+
 Run from the repo root: python analysis/warning_sensors.py <path to Dominic's geojson>
 """
 import csv, json, sys
@@ -17,33 +21,39 @@ KIND = {"landslide_station": "slope_station", "wildfire_camera": "smoke_camera",
 A, B, C = "5ae5236b36a8a0f1", "1259033e4722ddee", "7f4a28b8fda0b4d7"
 # name: (elev_m, slope_deg, landslide, wildfire, flood_coast, outside_boundary, call_id); flood_river is 0 everywhere
 CHECK = {
- "LS-Cookie-1": (70, 31.1, 1, 0, 0, 0, A), "LS-Cookie-2": (32, 8.8, 1, 0, 0, 0, A), "LS-Waffle-1": (75, 31.5, 1, 0, 0, 0, A),
- "LS-Waffle-2": (55, 21.2, 1, 0, 0, 0, A), "LS-Gummibär-1": (96, 17.4, 1, 0, 0, 0, A), "LS-Gummibär-2": (73, 21.4, 1, 1, 0, 0, A),
- "LS-Donut-1": (45, 17.9, 1, 0, 0, 0, A), "LS-Donut-2": (30, 25.9, 1, 0, 0, 0, A), "LS-Lollipop-1": (35, 29.4, 1, 0, 0, 0, A),
- "LS-Lollipop-2": (62, 31.3, 1, 0, 0, 0, A), "LS-Cupcake-1": (22, 22.7, 1, 0, 0, 0, A),
- "LS-Cupcake-2": (20, 20.9, 1, 0, 0, 0, B), "LS-Pretzel-1": (43, 27.7, 1, 0, 0, 0, B), "LS-Pretzel-2": (77, 26.3, 1, 0, 0, 0, B),
+ "LS-V01-1": (70, 31.1, 1, 0, 0, 0, A), "LS-V01-2": (32, 8.8, 1, 0, 0, 0, A), "LS-V03-1": (75, 31.5, 1, 0, 0, 0, A),
+ "LS-V03-2": (55, 21.2, 1, 0, 0, 0, A), "LS-V05-1": (96, 17.4, 1, 0, 0, 0, A), "LS-V05-2": (73, 21.4, 1, 1, 0, 0, A),
+ "LS-V06-1": (45, 17.9, 1, 0, 0, 0, A), "LS-V06-2": (30, 25.9, 1, 0, 0, 0, A), "LS-V07-1": (35, 29.4, 1, 0, 0, 0, A),
+ "LS-V07-2": (62, 31.3, 1, 0, 0, 0, A), "LS-V08-1": (22, 22.7, 1, 0, 0, 0, A),
+ "LS-V08-2": (20, 20.9, 1, 0, 0, 0, B), "LS-V09-1": (43, 27.7, 1, 0, 0, 0, B), "LS-V09-2": (77, 26.3, 1, 0, 0, 0, B),
  "FC-1": (244, 32.1, 1, 0, 0, 0, B), "FC-2": (204, 15.2, 1, 0, 0, 0, B), "FC-3": (185, 5.2, 1, 0, 0, 0, B),
  "FC-4": (172, 18.4, 1, 0, 0, 0, B), "FC-5": (163, 12.3, 1, 0, 0, 0, B),
  "SE-1": (4, 1.0, 0, 0, 0, 0, B), "SE-2": (9, 2.2, 0, 0, 0, 0, B), "SE-3": (23, 4.0, 0, 0, 0, 0, B),
- "SE-4": (7, 1.0, 0, 0, 0, 0, C), "SE-5": (7, 2.9, 0, 1, 0, 0, C), "SE-Cookie": (16, 1.0, 0, 0, 0, 0, C),
+ "SE-4": (7, 1.0, 0, 0, 0, 0, C), "SE-5": (7, 2.9, 0, 1, 0, 0, C), "SE-V01": (16, 1.0, 0, 0, 0, 0, C),
  "TG-Dapa": (9, 3.5, 1, 1, 0, 0, C), "TG-GenLuna": (5, 1.0, 0, 1, 0, 0, C), "TG-DelCarmen": (0, 0.0, 0, 0, 1, 1, C),
- "TG-Lollipop": (16, 9.6, 0, 0, 0, 0, C), "TG-Pudding": (25, 3.5, 0, 0, 0, 0, C), "TG-North": (88, 18.1, 1, 0, 0, 0, C),
+ "TG-V07": (16, 9.6, 0, 0, 0, 0, C), "TG-V04": (25, 3.5, 0, 0, 0, 0, C), "TG-North": (88, 18.1, 1, 0, 0, 0, C),
  "Community radio mast": (32, 1.0, 0, 0, 0, 0, C),
 }
+LABEL = {'Cookie': 'V01', 'Marshmallow': 'V02', 'Waffle': 'V03', 'Pudding': 'V04', 'Gummibär': 'V05', 'Donut': 'V06', 'Lollipop': 'V07', 'Cupcake': 'V08', 'Pretzel': 'V09'}
+def vid(t):
+    for k, v in LABEL.items():
+        t = t.replace(k, v)
+    return t
 src = json.load(open(sys.argv[1]))
 feats, rows = [], []
 for f in src["features"]:
     p = f["properties"]
     if p["kind"] not in KIND:
         continue
-    e, s, ls, wf, fc, out, cid = CHECK[p["name"]]
+    name = vid(p["name"])
+    e, s, ls, wf, fc, out, cid = CHECK[name]
     lon, lat = f["geometry"]["coordinates"]
-    q = {"id": p["name"], "kind": KIND[p["kind"]], "lon": lon, "lat": lat,
+    q = {"id": name, "kind": KIND[p["kind"]], "lon": lon, "lat": lat,
          "pangeai_elev_m": e, "pangeai_slope_deg": s, "landslide_zone": bool(ls), "wildfire_zone": bool(wf),
          "flood_coast_zone": bool(fc), "flood_river_zone": False, "outside_boundary": bool(out), "read_sites": cid}
     for k in ("village", "place", "instruments", "role"):
         if k in p:
-            q[k] = p[k]
+            q[k] = vid(p[k])
     feats.append({"type": "Feature", "geometry": f["geometry"], "properties": q})
     rows.append(q)
 assert len(feats) == 32

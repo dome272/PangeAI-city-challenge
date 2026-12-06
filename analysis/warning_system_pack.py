@@ -36,11 +36,10 @@ for d, n in [("D03", "Dapa"), ("D02", "General Luna")]:
     pts.append({"id": "AWS-" + d, "kind": "weather_station", "lon": c[0], "lat": c[1], "host": d, "rule": "weather station at " + n + " old town (drawn at the day-use tower)"})
 out = {
  "note": "Early warning system v1. Design by Dominic (2026-12-06), see warning_system_v1.md. Nothing here is a PangeAI output.",
- "village_names": {"V01": "Cookie", "V02": "Marshmallow", "V03": "Waffle", "V04": "Pudding", "V05": "Gummibär", "V06": "Donut", "V07": "Lollipop", "V08": "Cupcake", "V09": "Pretzel"},
  "points": pts,
  "sensor_rules": [
   {"kind": "seismic", "count": 6, "rule": "easternmost inland point outside the coast belt at five latitudes facing the trench, plus one reference at the V01 hub"},
-  {"kind": "tide_gauge", "count": 6, "rule": "shore at Dapa, General Luna, Del Carmen, and three Pacific-facing points off V07, V04 and the north tip. TG-Lollipop, TG-Pudding and TG-North are drawn inland (16, 25 and 88 m on PangeAI elevation) and must move to the waterline"},
+  {"kind": "tide_gauge", "count": 6, "rule": "shore at Dapa, General Luna, Del Carmen, and three Pacific-facing points off V07, V04 and the north tip. TG-V07, TG-V04 and TG-North are drawn inland (16, 25 and 88 m on PangeAI elevation) and must move to the waterline"},
   {"kind": "slope_station", "count": 14, "rule": "nearest ground steeper than 16 degrees within 1.5 km of each village, up to 2 per village; none near V02 and V04. 13 of 14 points are 16 degrees or steeper on PangeAI's slope layer; all 14 are in PangeAI's landslide zone"},
   {"kind": "smoke_camera", "count": 5, "rule": "five highest points at least 6 km apart"},
   {"kind": "radio_mast", "count": 1, "rule": "above the V01 hub"}],
