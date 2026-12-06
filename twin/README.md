@@ -26,6 +26,7 @@ Firefox or Safari). The page loads about 11 MB.
 | The `i` next to a hazard | The zone rule and data source, quoted from PangeAI `list_layers`, and the buildings in the zone |
 | **residents / buildings** above the hazard list | Count residents or building footprint in each zone, today against the redesign |
 | Map layer **Warning system** | The island's own alarm: 38 sensors, 55 sirens, the warning centre and the walkway lights. Each pin opens a card |
+| Map layer **Water loop** | The cistern under each village hub, the wetland park below each village and the flow between them. Click either for the village's water card |
 | **Tsunami alarm drill** (in the warning system's legend) | The alarm second by second: stations pick up the quake, sirens sound, walkway lights run to the nearest refuge |
 | Click a village, shelter, tower, road, the coast belt, the airport or any ground | A card with what the plan says about it, each number with its receipt |
 | **Receipts** | Every PangeAI call the plan and the twin made, searchable. A click on a call_id chip jumps to its row |
@@ -33,7 +34,7 @@ Firefox or Safari). The page loads about 11 MB.
 | **Fly-through, 3 min** | The guided flight described below. A click or Esc hands the controls back |
 
 Address-bar options: `?s=plan` opens on the redesign, `?h=all` (or `?h=slide,fire`) switches hazards on,
-`?l=vill,belt,reach,warn` switches map layers on, `?u=built` counts buildings instead of residents, `?drill=1` opens on
+`?l=vill,belt,reach,warn,water` switches map layers on, `?u=built` counts buildings instead of residents, `?drill=1` opens on
 the alarm drill, `?tour=0` starts the fly-through (`?tour=92` starts it at second 92), `?q=low` draws less for slow
 machines, `?ex=2` exaggerates heights (default is true scale), `?view=x,y,z,tx,ty,tz` opens on a camera position.
 
@@ -127,6 +128,7 @@ Stills from the fly-through:
 | `js/village.js`, `geom.js` | Homes, lanes, hubs, shelters, refuge towers |
 | `js/roads.js` | Today's roads, the plan network and the canopy viaducts |
 | `js/warn.js`, `alarmfx.js` | The early warning system: sensors, sirens, pins, walkway lights, the alarm drill and its rings |
+| `js/waterloop.js` | The water loop: wetland parks, cistern outlines, pump houses, flow lines (from `data/water.json`) |
 | `js/world.js` | Puts it together, and the today / redesign switch |
 | `js/ui.js` | Panels, cards, receipts, sources, labels, picking |
 | `js/tour.js` | The fly-through |

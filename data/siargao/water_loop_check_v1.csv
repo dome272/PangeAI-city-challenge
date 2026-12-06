@@ -1,0 +1,10 @@
+id,area_m2,outside_boundary,landslide_zone_share,wildfire_zone_share,flood_coast_zone_share,flood_river_zone_share,liquefaction_zone_share,tree_cover_share,grassland_share,cropland_share,built_up_share,mangrove_share,elev_min_m,elev_mean_m,elev_max_m,slope_mean_deg,water_occurrence_max_pct,read_sites
+W-V01,125097,False,0,0,0,0,1,0.495,0.191,0.314,0,0,1,4.5,12,2.2,2,3f26c33667c17730
+W-V02,26596,False,0,0,0,0,1,0.982,0.011,0,0,0.007,3,5.4,8,2.3,0,3f26c33667c17730
+W-V03,14537,False,0,0,0,0,1,0.211,0.395,0.395,0,0,1,2.3,10,2.5,0,3f26c33667c17730
+W-V04,12676,False,0,0,0,0,1,0.443,0.371,0.186,0,0,1,4.2,12,4.0,0,3f26c33667c17730
+W-V05,9807,False,0,0,0,0,1,1.0,0,0,0,0,13,17.3,23,6.0,0,3f26c33667c17730
+W-V06,7114,False,0,0,0,0,1,0.646,0.354,0,0,0,1,3.2,7,3.5,0,4afd90a7ba5e82e9
+W-V07,7939,False,0,0,0,0,1,0.659,0.080,0,0.261,0,14,18.7,24,5.8,0,4afd90a7ba5e82e9
+W-V08,5870,False,0,0,0,0,1,1.0,0,0,0,0,3,5.1,10,4.0,0,4afd90a7ba5e82e9
+W-V09,5172,False,0,0,0,0,1,1.0,0,0,0,0,4,7.3,11,6.7,0,4afd90a7ba5e82e9
