@@ -180,10 +180,34 @@ export function initTour(app, ui) {
     setCam(p, q);
     let c = -1;
     while (c + 1 < C.length && t >= C[c + 1][0]) c++;
-    if (c !== shown) { shown = c; cap.innerHTML = c < 0 ? '' : `${C[c][1]}${HINT}<div id="tourbar"><i></i></div>`; }
+    if (c !== shown) { shown = c; cap.innerHTML = c < 0 ? '' : `${C[c][1]}${HINT}<div id="tourbar"><i></i></div>`; if (tour.playing) say(c, t); }
     const bar = cap.querySelector('#tourbar i');
     if (bar) bar.style.width = `${Math.min(100, t / END * 100).toFixed(1)}%`;
   }
+  // ---- voice-over: one spoken line per scene (analysis/twin/s14_narration.py), started with its caption, so the voice
+  // stays with the pictures even on a slow machine. It holds with Pause and can be switched off; ?voice=0 starts without.
+  const voiceBtn = document.getElementById('voice');
+  const voice = { on: !/^(0|off|no)$/.test(app.params.get('voice') || ''), lines: null, el: new Audio(), held: false };
+  voice.el.preload = 'auto';
+  fetch('data/narration.json').then((r) => (r.ok ? r.json() : null)).then((j) => { voice.lines = j && j.lines; showVoice(); }).catch(() => showVoice());
+  function showVoice() { voiceBtn.textContent = voice.on ? 'Voice on' : 'Voice off'; voiceBtn.classList.toggle('off', !voice.on); voiceBtn.style.display = voice.lines ? '' : 'none'; }
+  const play = () => { const p = voice.el.play(); if (p) p.catch(() => {}); };          // a browser may refuse sound before the first click
+  function say(c, t) {
+    const L = voice.lines && voice.lines[c];
+    voice.el.pause(); voice.held = false;
+    if (!L || !voice.on) return;
+    const off = t - L.t;
+    if (off > L.secs - 0.3) return;                         // joined the scene after its line was over
+    voice.el.src = `audio/${L.file}`;
+    if (off > 0.3) voice.el.addEventListener('loadedmetadata', () => { voice.el.currentTime = off; }, { once: true });
+    play();
+  }
+  function hush() { voice.el.pause(); voice.held = false; }
+  voiceBtn.onclick = () => {
+    voiceBtn.blur(); voice.on = !voice.on; showVoice();
+    if (!voice.on) hush(); else if (tour.playing && !tour.paused) say(shown, Math.min(tour.t, END));
+  };
+  app.voice = voice;
   // ---- pause. free: the person has touched the map, so the view is theirs until Resume. back: the short flight
   // from wherever they left the view to the place where the flight was paused; the clock waits for it.
   let free = false, back = null;
@@ -191,6 +215,7 @@ export function initTour(app, ui) {
   function setPaused(on) {
     if (!tour.playing || tour.paused === on) return;
     tour.paused = on;
+    if (on) { voice.held = !voice.el.paused && !voice.el.ended; voice.el.pause(); } else if (voice.held && voice.on) { voice.held = false; play(); }
     if (!on) { back = free ? { p: app.camera.position.toArray(), q: app.controls.target.toArray(), u: 0 } : null; free = false; app.controls.enabled = false; }
     showPause();
   }
@@ -199,7 +224,7 @@ export function initTour(app, ui) {
     pauseBtn.innerHTML = tour.paused ? RESUME : PAUSE;
     pauseBtn.classList.toggle('primary', tour.paused);
   }
-  function clearPause() { tour.paused = false; free = false; back = null; showPause(); }
+  function clearPause() { tour.paused = false; free = false; back = null; hush(); showPause(); }
   // a click, drag or scroll on the map while the flight is on: pause, and hand the view over
   function touch() {
     if (!tour.playing) return;
@@ -228,7 +253,7 @@ export function initTour(app, ui) {
       if (finished) setTimeout(() => { if (!tour.playing) cap.classList.remove('on'); }, 12000); else cap.classList.remove('on');
       ui.overview();
     },
-    seek(t) { tour.start(t); tour.playing = false; app.settle(); },            // one still frame of the tour (used for checks and stills)
+    seek(t) { tour.start(t); tour.playing = false; hush(); app.settle(); },            // one still frame of the tour (used for checks and stills)
     look(x, z, h, tx, tz, th) { app.setView(up(x, z, h), at(tx, tz, th)); },   // a view given as heights above the ground
   };
   // buttons give up the keyboard focus after a click, so that the space bar pauses instead of pressing them again

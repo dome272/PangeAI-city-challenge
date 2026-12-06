@@ -1,0 +1,156 @@
+{
+ "built_by": "analysis/twin/s14_narration.py",
+ "voice": "Kokoro af_heart, speed 1.05 (open-weight TTS, Apache-2.0)",
+ "lines": [
+  {
+   "t": 0,
+   "file": "00.mp3",
+   "secs": 4.57,
+   "text": "This is Siargao today. One hundred and eight thousand people live on this island."
+  },
+  {
+   "t": 6,
+   "file": "01.mp3",
+   "secs": 5.44,
+   "text": "Every bright square is a hundred metres wide, and shows where they live. Many live close to the sea."
+  },
+  {
+   "t": 14,
+   "file": "02.mp3",
+   "secs": 4.91,
+   "text": "General Luna. Today the town stands right at the water, in the path of storm tides."
+  },
+  {
+   "t": 22,
+   "file": "03.mp3",
+   "secs": 7.42,
+   "text": "Inland is not safe either. Forty-three thousand live in the landslide zone, seventy-eight thousand in the wildfire zone."
+  },
+  {
+   "t": 30,
+   "file": "04.mp3",
+   "secs": 7.62,
+   "text": "The whole island shakes. So the plan avoids what it can: nine village sites, outside the landslide, wildfire and flood zones."
+  },
+  {
+   "t": 39,
+   "file": "05.mp3",
+   "secs": 7.96,
+   "text": "The redesign. Everyone moves inland. Residents in the landslide, wildfire and coastal flood zones all drop to zero."
+  },
+  {
+   "t": 48,
+   "file": "06.mp3",
+   "secs": 6.74,
+   "text": "Village One is the island hub, built around a raised shelter that is also a school, a hospital and a market."
+  },
+  {
+   "t": 56,
+   "file": "07.mp3",
+   "secs": 5.29,
+   "text": "A cistern stores rain, sand silos store solar heat, and a yard builds bamboo homes."
+  },
+  {
+   "t": 62,
+   "file": "08.mp3",
+   "secs": 7.19,
+   "text": "Twenty-five shelters put almost everyone within one kilometre. This one is cut into limestone, for typhoons and heat."
+  },
+  {
+   "t": 70,
+   "file": "09.mp3",
+   "secs": 4.93,
+   "text": "Homes are light and low, on raft foundations that can be levelled again after a quake."
+  },
+  {
+   "t": 77,
+   "file": "10.mp3",
+   "secs": 4.2,
+   "text": "Bike lanes link the homes. Metal roofs and a bare strip keep fire away."
+  },
+  {
+   "t": 83,
+   "file": "11.mp3",
+   "secs": 4.57,
+   "text": "After a strong quake, go up, on foot. Refuge towers stand within a short walk."
+  },
+  {
+   "t": 90,
+   "file": "12.mp3",
+   "secs": 5.97,
+   "text": "The island sounds its own alarm: sensors, sirens, and walkway lights that run to the nearest refuge."
+  },
+  {
+   "t": 98,
+   "file": "13.mp3",
+   "secs": 4.76,
+   "text": "Each village farms its own land, with a raised mound as a refuge for animals."
+  },
+  {
+   "t": 104,
+   "file": "14.mp3",
+   "secs": 5.55,
+   "text": "Where roads cross the landslide zone, they are lifted above the forest, with a bike path alongside."
+  },
+  {
+   "t": 112,
+   "file": "15.mp3",
+   "secs": 4.82,
+   "text": "The surf stays. Cloud Nine becomes a place for the day, with its own refuge tower."
+  },
+  {
+   "t": 119,
+   "file": "16.mp3",
+   "secs": 5.93,
+   "text": "Boats go electric and charge at solar docks. At night the beaches stay dark, for nesting turtles."
+  },
+  {
+   "t": 126,
+   "file": "17.mp3",
+   "secs": 6.57,
+   "text": "General Luna, redesigned. Nobody sleeps within three hundred metres of the sea, and the land is replanted."
+  },
+  {
+   "t": 133,
+   "file": "18.mp3",
+   "secs": 5.91,
+   "text": "Now the worst cases. Coastal flood, a thousand-year storm tide. Nobody lives in the zone."
+  },
+  {
+   "t": 141,
+   "file": "19.mp3",
+   "secs": 5.16,
+   "text": "Landslide. Forty-three thousand residents in the zone today. In the redesign, zero."
+  },
+  {
+   "t": 148,
+   "file": "20.mp3",
+   "secs": 3.84,
+   "text": "Wildfire. Seventy-eight thousand today. In the redesign, zero."
+  },
+  {
+   "t": 154,
+   "file": "21.mp3",
+   "secs": 4.86,
+   "text": "Heat covers the island. The answer is canopy, solar cooling and cool shelters."
+  },
+  {
+   "t": 160,
+   "file": "22.mp3",
+   "secs": 5.31,
+   "text": "Liquefaction cannot be avoided. So every home stands on a raft, and we say so openly."
+  },
+  {
+   "t": 167,
+   "file": "23.mp3",
+   "secs": 3.43,
+   "text": "Earthquake. The whole island shakes, so everything is built for it."
+  },
+  {
+   "t": 174,
+   "file": "24.mp3",
+   "secs": 4.69,
+   "text": "What siting can avoid is at zero. The rest is built for, and stated openly."
+  }
+ ]
+}

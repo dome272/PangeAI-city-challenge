@@ -114,6 +114,7 @@ export function initUI(app) {
     <div class="panel" id="bottom">
       <button class="btn primary" id="tour">▶ Fly-through, 3 min</button>
       <button class="btn" id="pause" title="Pause or resume the fly-through (space bar)"><i class="pz"></i>Pause</button>
+      <button class="btn" id="voice" title="Switch the spoken commentary of the fly-through on or off">Voice on</button>
       <button class="btn" id="home">Whole island</button>
       <button class="btn" id="receipts">Receipts (${T.call_log.length})</button>
       <button class="btn" id="src">Sources</button>
@@ -786,6 +787,7 @@ export function initUI(app) {
       <li>The warning system's device shapes, the exact spot of a device on its host building, the rings of the alarm drill (siren rings travel at the speed of sound and fade at the assumed reach), the walkway lights and the way along the drawn lanes that their pulses run, and the speed of the drill.</li>
       <li>${num(T.homes.homes_total)} homes is the count in the plan's house standard (a design proposal), shared between the villages by residents. It is not a PangeAI number.</li>
       <li>Viaduct deck height, pier spacing and ramps. Which stretches are lifted follows the landslide rule.</li>
+      <li>The voice in the fly-through is synthetic: <a href="https://github.com/thewh1teagle/kokoro-onnx" target="_blank" rel="noopener">Kokoro</a>, an open-weight text-to-speech model. Its lines are a short spoken version of the captions; the numbers it speaks are the captions' numbers rounded to the nearest thousand.</li>
       <li>The side of the road the bike path runs on and its width, the bike lanes' place on the drawn village lanes, and the shape of the mobility stations with the bikes and chargers drawn at them. Where the paths run and the stations stand follows the rules in <a href="${REPO}data/siargao/mobility_v1.md" target="_blank" rel="noopener">mobility_v1.md</a>.</li>
       <li>On the farm mounds: barn, solar roof, water tank, seed beds, ramp and animals, and the crop rows on the farm land. Where the farm land and the mounds are, the mound heights and top sizes are the plan's (farms_v1.md).</li>
       <li>In the building yards: sheds, tanks, beds, logs and their layout; in the bamboo groves, the clumps (one per 20 m square). Where yards and groves are and every number on their cards are the plan's (building_yards_v1.md).</li>
