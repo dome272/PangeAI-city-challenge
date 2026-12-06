@@ -34,7 +34,7 @@ Firefox or Safari). The page loads about 11 MB.
 | **Receipts** | Every PangeAI call the plan and the twin made, searchable. A click on a call_id chip jumps to its row |
 | **Sources** | Datasets, licences, and the list of what is illustration |
 | **–** at the top of the details panel on the right | Puts the panel away for more room on the map. **Details** brings it back, and so does a click on anything on the map |
-| **Fly-through, 3 min** | The guided flight described below. **Pause** or the space bar holds it so a caption can be read; **Stop the fly-through** or Esc ends it |
+| **Fly-through, 3 min** | The guided flight described below, with a spoken commentary. **Pause** or the space bar holds the flight and the voice so a caption can be read; **Voice on / off** switches the commentary; **Stop the fly-through** or Esc ends it |
 
 Address-bar options: `?s=plan` opens on the redesign, `?h=all` (or `?h=slide,fire`) switches hazards on,
 `?l=vill,belt,reach,warn,move,boat,water,dark` switches map layers on, `?u=built` counts buildings instead of residents, `?drill=1` opens on
@@ -106,6 +106,14 @@ clock, and the caption stays up for as long as needed. A click, drag or scroll o
 view for a look around; **Resume**, or the space bar again, flies back to where the flight stopped and goes on.
 **Stop the fly-through** or Esc ends it.
 
+A voice speaks one short line per scene and starts with the scene's caption. It stops with Pause and carries on from
+the same word on Resume. **Voice on** in the button bar switches it off and on, and `?voice=0` in the address bar starts
+without it. The voice is synthetic: [Kokoro](https://github.com/thewh1teagle/kokoro-onnx), an open-weight text-to-speech
+model, voice `af_heart`, the same as in the film. The lines and their audio are built by
+[`analysis/twin/s14_narration.py`](../analysis/twin/s14_narration.py); the three numbers they speak are read from the
+same data as the captions and rounded to the nearest thousand. A browser that blocks sound until the first click stays
+silent when the flight is started from the address bar with `?tour=0`.
+
 | Second | Scene |
 |---|---|
 | 0 | The island today |
@@ -172,6 +180,7 @@ Stills from the fly-through:
 | `js/waterloop.js` | The water loop: wetland parks, cistern outlines, pump houses, flow lines (from `data/water.json`) |
 | `js/world.js` | Puts it together, and the today / redesign switch |
 | `js/ui.js` | Panels, cards, receipts, sources, labels, picking |
-| `js/tour.js` | The fly-through |
+| `js/tour.js` | The fly-through, its voice-over player and the move scene |
+| `audio/` | The spoken lines of the fly-through, one mp3 per scene (listed in `data/narration.json`) |
 | `data/` | Built by [`analysis/twin`](../analysis/twin/README.md) from open data, the PangeAI grid and the plan files |
 | `vendor/` | three.js r170 (MIT licence, see `THREE_LICENSE`) |

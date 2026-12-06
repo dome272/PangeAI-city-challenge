@@ -201,3 +201,7 @@ body.card-hidden #compass { right: 112px; }
 body.touring #cardopen { opacity: 0; pointer-events: none; }
 @media (max-width: 860px) { #cardopen { top: auto; bottom: 70px; } }
 body.moving #pause { display: none; }
+#voice { display: none; }
+body.touring #voice { display: inline-block; }
+body.moving #voice { display: none !important; }
+#voice.off { opacity: .6; }

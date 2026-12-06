@@ -21,7 +21,7 @@ Needs Python 3 with `numpy`, `scipy`, `rasterio`, `shapely`, `pillow`, `pyarrow`
 python3 analysis/twin/fetch_open_data.py ../work/raw      # elevation, land cover, satellite scenes
 python3 analysis/twin/fetch_overture.py  ../work/raw      # today's roads and buildings
 export TWIN_RAW=../work/raw TWIN_CACHE=../work/cache
-for s in s01_terrain s02_basemap_today s03_roads s04_villages s05_plan_basemap s06_buildings_today s07_pack s08_mobility s09_farms s10_bancas s11_water s12_dark_sky s13_yards; do
+for s in s01_terrain s02_basemap_today s03_roads s04_villages s05_plan_basemap s06_buildings_today s07_pack s08_mobility s09_farms s10_bancas s11_water s12_dark_sky s13_yards s14_narration; do
   python3 analysis/twin/$s.py
 done
 ```
@@ -45,6 +45,7 @@ The fetched rasters and the caches stay outside the repo. Only the packed result
 | `s10_bancas.py` | `electric_bancas_v1.json`, `twin.json`, `height.png`, both call logs | `bancas.json`: docks, boats and receipts for the boats layer; piers, lanes and the on-screen ferry route are checked to lie on water |
 | `s11_water.py` | `data/siargao/water_loop_v1.*`, `water_loop_check_v1.csv`, `call_log.csv` | `water.json`: wetlands, cisterns, water balance and their receipts (stops if a call id is not logged) |
 | `s12_dark_sky.py` | the files of `analysis/turtle_coast.py`, the lighting rules in `dark_sky_coast_v1.md`, both call logs | `darksky.json`: beaches, the lights a beach can see, rules and receipts. Kept apart from `twin.json`; the page loads it on its own |
+| `s14_narration.py` | `twin.json`, `twin/js/tour.js`; Kokoro model files in `KOKORO_DIR`, ffmpeg | `narration.json` and `twin/audio/NN.mp3`: one spoken line per fly-through scene, voice Kokoro `af_heart` at speed 1.05 as in the film. Stops if the scene seconds differ from `tour.js` or a line is longer than its scene. `--text` only prints the lines |
 
 `s07_pack.py` copies table numbers out of the plan's own markdown and JSON files and stops with an error if a number
 it expects is no longer there, so the twin cannot drift from the plan documents without anyone noticing. It also stops
