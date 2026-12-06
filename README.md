@@ -14,6 +14,8 @@ Nobody sleeps within 300 m of the coast any more. The coast becomes mangrove and
 ![Siargao before and after](docs/siargao_plan_v1.png)
 
 ## For judges
+Live 3D twin: https://dome272.github.io/PangeAI-city-challenge/twin/
+
 Team: **miau** (Annabell Sawyer and Dominic Rampas). PangeAI organization: **Dome's Organization**, id `ubdi2Bz3M7p3m8RbeDxPizAvW02422iV` (from PangeAI get_organization). GitHub: `dome272`. Data version 2026-12-02b.
 
 | What | PangeAI ref | GeoJSON in this repo |
@@ -23,6 +25,13 @@ Team: **miau** (Annabell Sawyer and Dominic Rampas). PangeAI organization: **Dom
 | City boundary, Siargao Island | boundary ref `5956b0917ff56ff2` (find_place fadf453fe5ba136b) | [data/siargao/boundary_preview.geojson](data/siargao/boundary_preview.geojson) (simplified copy) |
 
 All 108,183 residents of 2025 are placed on the 9 home shapes (`residents` sums to 108,183; `built_m2` sums to 1,674,311, today's built surface). Baseline: check_city a6a427881d498520. Plan zone shares: read_sites b46d36d41950ceda. Today-versus-plan tables for residents and buildings: [data/siargao/README.md](data/siargao/README.md). Every call: [data/siargao/call_log.csv](data/siargao/call_log.csv), and the twin's own calls in [data/siargao/twin_call_log.csv](data/siargao/twin_call_log.csv).
+
+## Known limits (stated in the linked files)
+- Siargao stays inside the quake, liquefaction and heat zones (see above); the plan builds for them rather than avoiding them.
+- Farms: Village 02 has no room for a farm mound, the mounds are not in the whole-plan shapes ref (they hold no residents), and herds and harvests are not sized ([farms_v1.md](data/siargao/farms_v1.md)).
+- Mobility: no bus service is sized for the eastern villages ([mobility_v1.md](data/siargao/mobility_v1.md)).
+- Building yards: the island's bamboo groves cover about 118 homes a year, so the first rebuild needs bamboo brought in ([building_yards_v1.md](data/siargao/building_yards_v1.md)).
+- Water loop: the wetlands take 21.5 ha, about 12.7 ha of it tree cover today ([water_loop_v1.md](data/siargao/water_loop_v1.md)).
 
 ## Index
 | What | Where |
@@ -49,10 +58,10 @@ All 108,183 residents of 2025 are placed on the 9 home shapes (`residents` sums 
 | Building for quakes and liquefaction | [data/siargao/quake_liquefaction_design_v1.md](data/siargao/quake_liquefaction_design_v1.md) |
 | Fire design for villages that keep their forest (own design, outside sources) | [data/siargao/village_fire_design_v1.md](data/siargao/village_fire_design_v1.md) |
 | Replanting plan and green/carbon balance | [data/siargao/replanting_plan.md](data/siargao/replanting_plan.md) |
-| Farms: fields, pasture and a raised farm mound (animal refuge) per village | [data/siargao/farms_v1.md](data/siargao/farms_v1.md) |
+| Farms: fields, pasture and a raised farm mound (animal refuge) for 8 of the 9 villages (Village 02 has no room for one) | [data/siargao/farms_v1.md](data/siargao/farms_v1.md) |
 | Dark-sky, turtle-safe coast: open sand beaches as nesting zones, amber lighting rules | [data/siargao/dark_sky_coast_v1.md](data/siargao/dark_sky_coast_v1.md) |
 | Analysis code | [analysis/](analysis/) |
-| 3D digital twin: fly, click for receipts, switch worst cases on, 3-minute fly-through | [twin/](twin/README.md). Run `cd twin && python3 -m http.server 8000`, then open http://localhost:8000 |
+| 3D digital twin: fly, click for receipts, switch worst cases on, 3-minute fly-through | **Open it in the browser: https://dome272.github.io/PangeAI-city-challenge/twin/** (GitHub Pages, from main). Guide: [twin/](twin/README.md). Or run it locally: `cd twin && python3 -m http.server 8000`, then open http://localhost:8000 |
 | How the twin's data is built, its sources and our own measurements | [analysis/twin/README.md](analysis/twin/README.md) |
 | The twin's own PangeAI call_ids | [data/siargao/twin_call_log.csv](data/siargao/twin_call_log.csv) |
 | 1-minute film (61 s, made with demoreel) | [film/siargao_film.zip](film/siargao_film.zip), receipts and how it was made in [film/README.md](film/README.md) |
