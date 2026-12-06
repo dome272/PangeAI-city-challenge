@@ -39,5 +39,5 @@ Steps and assumptions, stated plainly:
 The 447 ha above counts vacated built-up and bare land only. The twin draws the plan on the 10 m land cover
 ([analysis/twin/s05_plan_basemap.py](../../analysis/twin/s05_plan_basemap.py), see [analysis/twin/README.md](../../analysis/twin/README.md)):
 205.5 ha back to forest inland and 282.0 ha replanted in the 300 m coast belt. The coast figure is larger because it also
-includes belt grassland, which this plan left out as uncounted upside. The twin keeps 71 to 78 percent canopy in each village
+includes belt grassland, which this plan left out as uncounted upside. The twin keeps 72 to 78 percent canopy in each village
 as drawn, against the 70 percent rule here. The green and carbon balance in this document still uses the 447 ha.
