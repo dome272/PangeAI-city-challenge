@@ -37,8 +37,9 @@ read_sites a9abf3541073640d and 65222308466c14b3, all eight points (R1 to R4, P1
   the geologic map (Figure 1) in Pacle, Arizala, Salisid and Cauba Jr. (2026), "Geologic Influences on Sinkhole
   Morphometry in Siargao Island, Surigao del Norte, Philippines", ISPRS Annals X-5/W4-2025, 353-359,
   [doi:10.5194/isprs-annals-X-5-W4-2025-353-2026](https://doi.org/10.5194/isprs-annals-X-5-W4-2025-353-2026), CC BY 4.0.
-  Steps: Dominic traced the map from the paper by hand and lined it up with the PangeAI grid. There is no downloadable
-  version, and the traced file is not in this repo yet.
+  Steps: Dominic traced the map from the paper by hand and lined it up with the PangeAI grid. The traced files and the
+  overlay results are in [geology_v1.md](geology_v1.md): all eight rock spots fall on Siargao Limestone, with R1 and R3
+  the most robust to the tracing error.
 - Units in that paper: Siargao Limestone (porous reef limestone, over half the island, under R1 to R4), Quaternary
   Alluvium (sand, silt, gravel), Dinagat Ophiolite (basalt and diabase), Sapao Formation (shale and sandstone, south).
 - **Sinkholes are the main risk for digging here.** The same paper counts 498 ground-checked sinkholes: 297 in Siargao
