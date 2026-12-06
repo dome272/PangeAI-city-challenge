@@ -59,6 +59,10 @@ village sites are mostly forest, so real ground is lower than these values, poss
 6. **Day visitors on the coast** (surf spots, old towns, port) need marked routes and refuge towers inside the belt.
    Not placed yet.
 
+## Update: refuge towers placed
+
+29 village refuge towers are placed and checked, see [refuge_towers_v1.md](refuge_towers_v1.md). Day-use coast towers are still not sited.
+
 ## Open
 
 - A site-level tsunami model for the east coast, or the official PHIVOLCS hazard map, would replace the single Dapa result.

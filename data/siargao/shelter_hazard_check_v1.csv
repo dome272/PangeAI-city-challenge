@@ -1,0 +1,55 @@
+id,kind,lon,lat,inside_boundary,flood_coast_zone,flood_river_zone,landslide_zone,wildfire_zone,liquefaction_zone,quake_zone,surface_elevation_m,read_sites_call_id
+R1,underground in limestone,126.0531,10.00082,yes,no,no,no,no,yes,yes,37,4e41c9a0d0f8d6bf
+R2,underground in limestone,126.03093,9.92779,yes,no,no,no,no,yes,yes,20,4e41c9a0d0f8d6bf
+R3,underground in limestone,126.00774,9.89875,yes,no,no,no,no,yes,yes,15,4e41c9a0d0f8d6bf
+R4,underground in limestone,126.02189,9.88716,yes,no,no,no,no,yes,yes,15,4e41c9a0d0f8d6bf
+H-V01,raised at hub,126.03283,9.91803,yes,no,no,no,no,yes,yes,19,4e41c9a0d0f8d6bf
+H-V02,raised at hub,125.97604,9.88745,yes,no,no,no,no,yes,yes,6,4e41c9a0d0f8d6bf
+H-V03,raised at hub,126.09965,9.90168,yes,no,no,no,no,yes,yes,18,4e41c9a0d0f8d6bf
+H-V04,raised at hub,126.11344,9.87475,yes,no,no,no,no,yes,yes,20,4e41c9a0d0f8d6bf
+H-V07,raised at hub,126.11079,9.91043,yes,no,no,no,no,yes,yes,10,4e41c9a0d0f8d6bf
+H-V08,raised at hub,126.07273,9.94952,yes,no,no,no,no,yes,yes,12,4e41c9a0d0f8d6bf
+H-V09,raised at hub,126.09378,9.87787,yes,no,no,no,no,yes,yes,17,4e41c9a0d0f8d6bf
+N01,raised neighbourhood shelter,126.05115,9.93582,yes,no,no,no,no,yes,yes,12,4e41c9a0d0f8d6bf
+N02,raised neighbourhood shelter,126.0242,9.90348,yes,no,no,no,no,yes,yes,15,4e41c9a0d0f8d6bf
+N03,raised neighbourhood shelter,126.00713,9.88371,yes,no,no,no,no,yes,yes,8,24ff3e29285eac03
+N04,raised neighbourhood shelter,126.10325,9.91875,yes,no,no,no,no,yes,yes,23,24ff3e29285eac03
+N05,raised neighbourhood shelter,126.06013,9.93671,yes,no,no,no,no,yes,yes,9,24ff3e29285eac03
+N06,raised neighbourhood shelter,126.04127,9.93132,yes,no,no,no,no,yes,yes,22,24ff3e29285eac03
+N07,raised neighbourhood shelter,126.04486,9.94839,yes,no,no,no,no,yes,yes,17,24ff3e29285eac03
+N08,raised neighbourhood shelter,126.03947,9.91156,yes,no,no,no,no,yes,yes,21,24ff3e29285eac03
+N09,underground in limestone (candidate),125.99815,9.91156,yes,no,no,no,no,yes,yes,30,24ff3e29285eac03
+N10,raised neighbourhood shelter,126.11224,9.88641,yes,no,no,no,no,yes,yes,9,24ff3e29285eac03
+N11,underground in limestone (candidate),126.09337,9.8909,yes,no,no,no,no,yes,yes,22,24ff3e29285eac03
+N12,raised neighbourhood shelter,125.97479,9.89629,yes,no,no,no,no,no data,yes,17,24ff3e29285eac03
+N13,underground in limestone (candidate),126.02151,9.87832,yes,no,no,no,no,yes,yes,11,24ff3e29285eac03
+N14,raised neighbourhood shelter,125.97839,9.88371,yes,no,no,no,no,yes,yes,12,24ff3e29285eac03
+T01,village refuge tower,126.10864,9.91785,yes,no,no,no,no,yes,yes,21,24ff3e29285eac03
+T02,village refuge tower,126.11044,9.88102,yes,no,no,no,no,yes,yes,17,4926457496d7c83c
+T03,village refuge tower,125.97929,9.8936,yes,no,no,no,no,yes,yes,14,4926457496d7c83c
+T04,village refuge tower,125.9721,9.89,yes,no,no,no,no,no data,yes,19,4926457496d7c83c
+T05,village refuge tower,126.00354,9.8891,yes,no,no,no,no,yes,yes,10,4926457496d7c83c
+T06,village refuge tower,125.9712,9.88282,yes,no,no,no,no,yes,yes,15,4926457496d7c83c
+T07,village refuge tower,126.01522,9.89719,yes,no,no,no,no,yes,yes,6,4926457496d7c83c
+T08,village refuge tower,126.08619,9.87832,yes,no,no,no,no,yes,yes,13,4926457496d7c83c
+T09,village refuge tower,126.11134,9.87024,yes,no,no,no,no,yes,yes,21,4926457496d7c83c
+T10,village refuge tower,126.01432,9.88102,yes,no,no,no,no,yes,yes,14,4926457496d7c83c
+T11,village refuge tower,125.99905,9.90438,yes,no,no,no,no,yes,yes,8,4926457496d7c83c
+T12,village refuge tower,126.06373,9.93222,yes,no,no,no,no,yes,yes,7,4926457496d7c83c
+T13,village refuge tower,125.99725,9.91156,yes,no,no,no,no,yes,yes,20,4926457496d7c83c
+T14,village refuge tower,126.11493,9.88012,yes,no,no,no,no,yes,yes,26,4926457496d7c83c
+T15,village refuge tower,126.10954,9.92324,yes,no,no,no,no,no data,yes,21,f62846deab503b73
+T16,village refuge tower,125.98198,9.88012,yes,no,no,no,no,yes,yes,9,f62846deab503b73
+T17,village refuge tower,126.07541,9.95468,yes,no,no,no,no,yes,yes,14,f62846deab503b73
+T18,village refuge tower,126.00893,9.8927,yes,no,no,no,no,yes,yes,20,f62846deab503b73
+T19,village refuge tower,126.10595,9.88282,yes,no,no,no,no,yes,yes,16,f62846deab503b73
+T20,village refuge tower,125.98108,9.89809,yes,no,no,no,no,yes,yes,26,f62846deab503b73
+T21,village refuge tower,125.98018,9.88731,yes,no,no,no,no,yes,yes,5,f62846deab503b73
+T22,village refuge tower,126.07541,9.94839,yes,no,no,no,no,yes,yes,8,f62846deab503b73
+T23,village refuge tower,126.01881,9.90348,yes,no,no,no,no,yes,yes,10,f62846deab503b73
+T24,village refuge tower,125.9739,9.89449,yes,no,no,no,no,no data,yes,4,f62846deab503b73
+T25,village refuge tower,126.10864,9.91605,yes,no,no,no,no,yes,yes,23,f62846deab503b73
+T26,village refuge tower,126.09068,9.87832,yes,no,no,no,no,yes,yes,14,f62846deab503b73
+T27,village refuge tower,126.01702,9.88012,yes,no,no,no,no,yes,yes,10,f62846deab503b73
+T28,village refuge tower,126.11044,9.90797,yes,no,no,no,no,yes,yes,19,bfbed2e446e06c34
+T29,village refuge tower,126.08619,9.88192,yes,no,no,no,no,yes,yes,8,bfbed2e446e06c34

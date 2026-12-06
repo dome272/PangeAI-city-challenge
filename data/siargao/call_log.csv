@@ -21,3 +21,12 @@ efdedfc3cbf67cab,read_sites,"sites_ref=36441e65ba0a5944; elevation, slope, land_
 e247144ad1074cb9,list_layers,group=land,"8 land layers; no geology or rock-type layer",2026-12-02b,shelters (checked for a rock layer)
 a9abf3541073640d,read_sites,"8 shelter points R1-R4, P1-P4; elevation, slope, liquefaction, landslide, flood_coast, wildfire","7 of 8 read: elevation 15-37 m, slope 1-7 deg, all outside coastal flood, landslide and wildfire zones; liquefaction class high or very high at every point",2026-12-02b,shelter spot check
 65222308466c14b3,read_sites,"same call, offset=7 (P4)","P4: elevation 17 m, slope 2.2 deg, outside coastal flood, landslide and wildfire zones; liquefaction very high",2026-12-02b,shelter spot check
+a453cb4bd9b84973,list_layers,group=hazard,"11 hazard layers; no tsunami layer",2026-12-02b,tsunami check (repeat of the first list_layers call)
+dffb6026a673df05,save_shapes,"50 points: 25 shelters v3 and towers T01-T25",ref f5424997ab4e8bbd (superseded by append),2026-12-02b,shelter and tower hazard check
+11d17a3c1d688924,save_shapes,"append_to=f5424997ab4e8bbd: towers T26-T29 and day-use test points D01-D04",ref de0ac148efd74d1b (58 points),2026-12-02b,shelter and tower hazard check
+4e41c9a0d0f8d6bf,read_sites,"sites_ref=de0ac148efd74d1b, layer elevation, offset 0","R1-R4, H-V01 to H-V09, N01, N02: all outside coastal flood, river flood, landslide and wildfire zones",2026-12-02b,shelter hazard check (shelter_hazard_check_v1.csv)
+24ff3e29285eac03,read_sites,"same, offset 13","N03-N14, T01: all outside coastal flood, river flood, landslide and wildfire zones; N12 has no liquefaction data",2026-12-02b,shelter hazard check
+4926457496d7c83c,read_sites,"same, offset 26","T02-T14: all outside coastal flood, river flood, landslide and wildfire zones; T04 has no liquefaction data",2026-12-02b,tower hazard check
+f62846deab503b73,read_sites,"same, offset 39","T15-T27: all outside coastal flood, river flood, landslide and wildfire zones; T15 and T24 have no liquefaction data",2026-12-02b,tower hazard check
+bfbed2e446e06c34,read_sites,"same, offset 52","T28, T29 clean. Day-use test points rejected: D01 and D03 outside boundary and in coastal flood zone, D02 and D04 in wildfire zone",2026-12-02b,tower hazard check
+fd650763e8ee2035,save_shapes,"9 polygons: part of each village within 1 km of a v3 shelter (shelter_coverage_1km.geojson)","ref fffd616f6e654457, area 14.373 km2 (villages total 14.464 km2, own polygon area) = 99.4% of village area",2026-12-02b,shelter coverage receipt

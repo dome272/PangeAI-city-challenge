@@ -1,0 +1,361 @@
+{
+ "rule": "Tsunami refuge towers. Rule: every 100 m village cell that is 'tsunami-exposed' must be within 400 m (about a 5 minute walk)\nof a raised shelter or a refuge tower. Exposed = in an east-coast village (V04, V07, V09), or below 10 m surface elevation,\nor within 1 km of the coast. Underground shelters do not count (closed in tsunami alerts). Plus one day-use tower at each\ncoast day-use place (positions approximate). Output: data/siargao/refuge_towers_v1.json / .geojson.",
+ "exposed_residents_even_spread": 34949,
+ "exposed_within_400m_after": 34357,
+ "towers": [
+  {
+   "id": "T01",
+   "kind": "village refuge tower",
+   "village": "V07",
+   "lon": 126.10864,
+   "lat": 9.91785,
+   "exposed_residents_within_400m": 1721,
+   "surface_elev_m": 21.0,
+   "coast_km": 0.7,
+   "pangeai_surface_elev_m": 21
+  },
+  {
+   "id": "T02",
+   "kind": "village refuge tower",
+   "village": "V04",
+   "lon": 126.11044,
+   "lat": 9.88102,
+   "exposed_residents_within_400m": 2004,
+   "surface_elev_m": 18.8,
+   "coast_km": 0.9,
+   "pangeai_surface_elev_m": 17
+  },
+  {
+   "id": "T03",
+   "kind": "village refuge tower",
+   "village": "V02",
+   "lon": 125.97929,
+   "lat": 9.8936,
+   "exposed_residents_within_400m": 2269,
+   "surface_elev_m": 12.0,
+   "coast_km": 0.7,
+   "pangeai_surface_elev_m": 14
+  },
+  {
+   "id": "T04",
+   "kind": "village refuge tower",
+   "village": "V02",
+   "lon": 125.9721,
+   "lat": 9.89,
+   "exposed_residents_within_400m": 2448,
+   "surface_elev_m": 18.0,
+   "coast_km": 0.5,
+   "pangeai_surface_elev_m": 19
+  },
+  {
+   "id": "T05",
+   "kind": "village refuge tower",
+   "village": "V01",
+   "lon": 126.00354,
+   "lat": 9.8891,
+   "exposed_residents_within_400m": 1381,
+   "surface_elev_m": 8.5,
+   "coast_km": 1.2,
+   "pangeai_surface_elev_m": 10
+  },
+  {
+   "id": "T06",
+   "kind": "village refuge tower",
+   "village": "V02",
+   "lon": 125.9712,
+   "lat": 9.88282,
+   "exposed_residents_within_400m": 1433,
+   "surface_elev_m": 11.1,
+   "coast_km": 0.6,
+   "pangeai_surface_elev_m": 15
+  },
+  {
+   "id": "T07",
+   "kind": "village refuge tower",
+   "village": "V01",
+   "lon": 126.01522,
+   "lat": 9.89719,
+   "exposed_residents_within_400m": 1261,
+   "surface_elev_m": 7.2,
+   "coast_km": 2.5,
+   "pangeai_surface_elev_m": 6
+  },
+  {
+   "id": "T08",
+   "kind": "village refuge tower",
+   "village": "V09",
+   "lon": 126.08619,
+   "lat": 9.87832,
+   "exposed_residents_within_400m": 1015,
+   "surface_elev_m": 14.8,
+   "coast_km": 0.7,
+   "pangeai_surface_elev_m": 13
+  },
+  {
+   "id": "T09",
+   "kind": "village refuge tower",
+   "village": "V04",
+   "lon": 126.11134,
+   "lat": 9.87024,
+   "exposed_residents_within_400m": 1408,
+   "surface_elev_m": 19.4,
+   "coast_km": 0.6,
+   "pangeai_surface_elev_m": 21
+  },
+  {
+   "id": "T10",
+   "kind": "village refuge tower",
+   "village": "V06",
+   "lon": 126.01432,
+   "lat": 9.88102,
+   "exposed_residents_within_400m": 834,
+   "surface_elev_m": 13.8,
+   "coast_km": 1.0,
+   "pangeai_surface_elev_m": 14
+  },
+  {
+   "id": "T11",
+   "kind": "village refuge tower",
+   "village": "V01",
+   "lon": 125.99905,
+   "lat": 9.90438,
+   "exposed_residents_within_400m": 1081,
+   "surface_elev_m": 10.0,
+   "coast_km": 0.9,
+   "pangeai_surface_elev_m": 8
+  },
+  {
+   "id": "T12",
+   "kind": "village refuge tower",
+   "village": "V01",
+   "lon": 126.06373,
+   "lat": 9.93222,
+   "exposed_residents_within_400m": 961,
+   "surface_elev_m": 7.4,
+   "coast_km": 3.6,
+   "pangeai_surface_elev_m": 7
+  },
+  {
+   "id": "T13",
+   "kind": "village refuge tower",
+   "village": "V01",
+   "lon": 125.99725,
+   "lat": 9.91156,
+   "exposed_residents_within_400m": 780,
+   "surface_elev_m": 21.9,
+   "coast_km": 0.5,
+   "pangeai_surface_elev_m": 20
+  },
+  {
+   "id": "T14",
+   "kind": "village refuge tower",
+   "village": "V04",
+   "lon": 126.11493,
+   "lat": 9.88012,
+   "exposed_residents_within_400m": 1679,
+   "surface_elev_m": 26.6,
+   "coast_km": 0.6,
+   "pangeai_surface_elev_m": 26
+  },
+  {
+   "id": "T15",
+   "kind": "village refuge tower",
+   "village": "V07",
+   "lon": 126.10954,
+   "lat": 9.92324,
+   "exposed_residents_within_400m": 837,
+   "surface_elev_m": 21.3,
+   "coast_km": 0.5,
+   "pangeai_surface_elev_m": 21
+  },
+  {
+   "id": "T16",
+   "kind": "village refuge tower",
+   "village": "V02",
+   "lon": 125.98198,
+   "lat": 9.88012,
+   "exposed_residents_within_400m": 955,
+   "surface_elev_m": 9.0,
+   "coast_km": 0.7,
+   "pangeai_surface_elev_m": 9
+  },
+  {
+   "id": "T17",
+   "kind": "village refuge tower",
+   "village": "V08",
+   "lon": 126.07541,
+   "lat": 9.95468,
+   "exposed_residents_within_400m": 708,
+   "surface_elev_m": 14.2,
+   "coast_km": 2.6,
+   "pangeai_surface_elev_m": 14
+  },
+  {
+   "id": "T18",
+   "kind": "village refuge tower",
+   "village": "V01",
+   "lon": 126.00893,
+   "lat": 9.8927,
+   "exposed_residents_within_400m": 600,
+   "surface_elev_m": 15.9,
+   "coast_km": 1.7,
+   "pangeai_surface_elev_m": 20
+  },
+  {
+   "id": "T19",
+   "kind": "village refuge tower",
+   "village": "V04",
+   "lon": 126.10595,
+   "lat": 9.88282,
+   "exposed_residents_within_400m": 975,
+   "surface_elev_m": 13.7,
+   "coast_km": 0.9,
+   "pangeai_surface_elev_m": 16
+  },
+  {
+   "id": "T20",
+   "kind": "village refuge tower",
+   "village": "V02",
+   "lon": 125.98108,
+   "lat": 9.89809,
+   "exposed_residents_within_400m": 776,
+   "surface_elev_m": 22.1,
+   "coast_km": 0.4,
+   "pangeai_surface_elev_m": 26
+  },
+  {
+   "id": "T21",
+   "kind": "village refuge tower",
+   "village": "V02",
+   "lon": 125.98018,
+   "lat": 9.88731,
+   "exposed_residents_within_400m": 1075,
+   "surface_elev_m": 6.2,
+   "coast_km": 1.4,
+   "pangeai_surface_elev_m": 5
+  },
+  {
+   "id": "T22",
+   "kind": "village refuge tower",
+   "village": "V08",
+   "lon": 126.07541,
+   "lat": 9.94839,
+   "exposed_residents_within_400m": 809,
+   "surface_elev_m": 7.3,
+   "coast_km": 2.6,
+   "pangeai_surface_elev_m": 8
+  },
+  {
+   "id": "T23",
+   "kind": "village refuge tower",
+   "village": "V01",
+   "lon": 126.01881,
+   "lat": 9.90348,
+   "exposed_residents_within_400m": 300,
+   "surface_elev_m": 11.1,
+   "coast_km": 3.0,
+   "pangeai_surface_elev_m": 10
+  },
+  {
+   "id": "T24",
+   "kind": "village refuge tower",
+   "village": "V02",
+   "lon": 125.9739,
+   "lat": 9.89449,
+   "exposed_residents_within_400m": 2508,
+   "surface_elev_m": 7.8,
+   "coast_km": 0.6,
+   "pangeai_surface_elev_m": 4
+  },
+  {
+   "id": "T25",
+   "kind": "village refuge tower",
+   "village": "V07",
+   "lon": 126.10864,
+   "lat": 9.91605,
+   "exposed_residents_within_400m": 1488,
+   "surface_elev_m": 23.1,
+   "coast_km": 0.6,
+   "pangeai_surface_elev_m": 23
+  },
+  {
+   "id": "T26",
+   "kind": "village refuge tower",
+   "village": "V09",
+   "lon": 126.09068,
+   "lat": 9.87832,
+   "exposed_residents_within_400m": 1112,
+   "surface_elev_m": 15.2,
+   "coast_km": 0.7,
+   "pangeai_surface_elev_m": 14
+  },
+  {
+   "id": "T27",
+   "kind": "village refuge tower",
+   "village": "V06",
+   "lon": 126.01702,
+   "lat": 9.88012,
+   "exposed_residents_within_400m": 542,
+   "surface_elev_m": 10.9,
+   "coast_km": 1.2,
+   "pangeai_surface_elev_m": 10
+  },
+  {
+   "id": "T28",
+   "kind": "village refuge tower",
+   "village": "V07",
+   "lon": 126.11044,
+   "lat": 9.90797,
+   "exposed_residents_within_400m": 651,
+   "surface_elev_m": 18.1,
+   "coast_km": 0.5,
+   "pangeai_surface_elev_m": 19
+  },
+  {
+   "id": "T29",
+   "kind": "village refuge tower",
+   "village": "V09",
+   "lon": 126.08619,
+   "lat": 9.88192,
+   "exposed_residents_within_400m": 628,
+   "surface_elev_m": 7.4,
+   "coast_km": 0.9,
+   "pangeai_surface_elev_m": 8
+  }
+ ],
+ "day_use_towers": "not sited: the four approximate marker positions failed the PangeAI check (read_sites bfbed2e446e06c34): Cloud 9 and Dapa markers fall outside the boundary in the coastal flood zone, General Luna and Del Carmen markers fall in the wildfire zone. Needs confirmed positions.",
+ "rejected_test_points": [
+  {
+   "id": "D01",
+   "kind": "day-use coast refuge tower",
+   "place": "Cloud 9 surf (approx.)",
+   "lon": 126.166,
+   "lat": 9.812,
+   "note": "position approximate, to confirm"
+  },
+  {
+   "id": "D02",
+   "kind": "day-use coast refuge tower",
+   "place": "General Luna (approx.)",
+   "lon": 126.156,
+   "lat": 9.784,
+   "note": "position approximate, to confirm"
+  },
+  {
+   "id": "D03",
+   "kind": "day-use coast refuge tower",
+   "place": "Dapa port (approx.)",
+   "lon": 126.05,
+   "lat": 9.755,
+   "note": "position approximate, to confirm"
+  },
+  {
+   "id": "D04",
+   "kind": "day-use coast refuge tower",
+   "place": "Del Carmen (approx.)",
+   "lon": 125.972,
+   "lat": 9.871,
+   "note": "position approximate, to confirm"
+  }
+ ]
+}

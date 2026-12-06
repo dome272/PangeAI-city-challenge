@@ -13,6 +13,18 @@ v3 adds shelters until the gap closes and gives every shelter a size.
 - **Space for all 108,183 residents**: about 201,010 m2 of usable floor in total (about 20 ha).
 - About 27,754 residents are assigned to underground shelters, if all seven rock sites pass their survey.
 
+## Receipts (PangeAI)
+
+- **Safe ground:** all 25 shelter points are inside the boundary and outside the coastal flood, river flood, landslide
+  and wildfire zones (read_sites 4e41c9a0d0f8d6bf and 24ff3e29285eac03). All are in the quake zone, and all with data are
+  in the liquefaction zone, like the villages. Table: [shelter_hazard_check_v1.csv](shelter_hazard_check_v1.csv).
+  The underground candidate between V03 and V09 (N11) passed: no coastal flood, river flood or landslide zone, 22 m.
+- **Coverage:** the parts of the villages within 1 km of a shelter were saved to PangeAI
+  ([shelter_coverage_1km.geojson](shelter_coverage_1km.geojson), save_shapes fd650763e8ee2035, ref fffd616f6e654457).
+  PangeAI measures them at 14.373 km2. The villages total 14.464 km2 (own polygon area), so 99.4% of village land is
+  within 1 km of a shelter. The residents figure (99.3%) follows from that only if people are spread evenly; PangeAI has
+  no layer for planned residents, so that step stays an assumption.
+
 ## How it was done
 
 Script: [analysis/shelters_v3.py](../../analysis/shelters_v3.py). Data: [shelters_v3.json](shelters_v3.json),
@@ -64,8 +76,6 @@ visitors are not counted.
 
 ## Limits
 
-- All new sites are inside the v1 village polygons, which are outside the landslide, wildfire and coastal flood zones at
-  village level. The new points have not been read one by one with PangeAI.
 - The largest shelters hold around 10,000 people (about 2 ha of floor). They would be multi-storey halls or several
   linked chambers, and could be split further.
 - Underground sites stay a hypothesis until boreholes and a void survey confirm sound rock (sinkhole risk, see v2 note).
