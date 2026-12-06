@@ -19,3 +19,10 @@ a person should open the source once before the film.
 | 1.86 m2 (20 sq ft) per person in a hurricane shelter | shelters_v3.md | FEMA P-361 (2015), Table B5-2 | **Not confirmed at source.** The table could not be read; the number comes from a secondary web page. Check before citing. |
 | PHIVOLCS: 2 to 15 minutes to evacuate | tsunami_v1.md | GMA News, 30 July 2025 | Read once (news report) |
 | Cloud 9 position | refuge_towers_v1.md | wannasurf.com | Read once; the site marks it approximate |
+| Surigao monthly rainfall 1991-2020 (May 120.0 mm, driest; annual 3,757.3 mm) | water_loop_v1.md | PAGASA climatological normals 1991-2020, Surigao station PDF | Second read matched: Apr 210.5, May 120.0, Jun 158.3, Jul 158.4, Aug 142.9, annual 3,757.3 mm. The twelve months sum to 3,757.3. |
+| Drought = three months more than 60% below average | water_loop_v1.md | PAGASA climate advisories page | Read once. Quote: "three (3) consecutive months of way below normal (>60% reduction from average)" |
+| At least 15 L per person per day | water_loop_v1.md | Sphere water supply standard 1 (Sphere prototype site) | Read once. Quote: "Average water use for drinking, cooking and personal hygiene in any household is at least 15 litres per person per day" |
+| Basic about 20, intermediate about 50, optimal 100+ L per person per day | water_loop_v1.md | WHO 2020, Domestic water quantity, service level and health (infographic PDF) | Read once; the infographic's layout is hard to machine-read, so the level-to-number pairing should be checked in the full report |
+| Runoff coefficient 0.7-0.9 for corrugated metal sheet | water_loop_v1.md | Biswas & Mandal 2014, ISRN 751952, Table 1 | Read once |
+| Horizontal-flow wetland 1-2 m2 per person | water_loop_v1.md | UN-Habitat 2008, Constructed Wetlands Manual, section 5.3.2 | Read once. Quote: "a specific area requirement of 1 - 2 m2/pe would be required of HF constructed wetlands" |
+| 9 dead and 895 diarrhoea cases in Dinagat and Siargao after Typhoon Odette | water_loop_v1.md | GMA News, 10 January 2022 (DOH Caraga) | Read once (news report) |

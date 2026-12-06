@@ -14,13 +14,13 @@ checks [building_yard_check_v1.csv](building_yard_check_v1.csv).
 - **One workshop yard per village, nine in all**, each a 70 m x 50 m clearing inside the village site next to its hub.
   PangeAI: all nine are outside the landslide, wildfire, coastal flood and river flood zones (read_sites
   a8338f3cdb586e73, 3ad2d3339f584bdf). Liquefaction is high or very high at every yard, as everywhere in the villages.
-- **Bamboo groves, stage 1: 34.9 ha** on land the plan already gives back to nature: old settlement land outside the
+- **Bamboo groves, stage 1: 34.6 ha** on land the plan already gives back to nature: old settlement land outside the
   villages ([replanting_plan.md](replanting_plan.md) step 3 already names "bamboo for building" as one of the things to
   plant there). No forest is cleared for groves.
-- **Stage 2, an option and not decided: 156.1 ha more** on grassland near the villages that the farms do not use.
+- **Stage 2, an option and not decided: 155.9 ha more** on grassland near the villages that the farms do not use.
   93% of it is in PangeAI's wildfire zone, so it needs a firebreak plan before anyone says yes.
-- **The honest limit.** At the yields we found sources for, stage 1 grows the bamboo for about **119 homes a year**,
-  stage 1 and 2 together about **657 a year**. The plan has 25,000 homes. Local groves cannot supply the first
+- **The honest limit.** At the yields we found sources for, stage 1 grows the bamboo for about **118 homes a year**,
+  stage 1 and 2 together about **655 a year**. The plan has 25,000 homes. Local groves cannot supply the first
   rebuild; that bamboo is bought in (Base Bahay alone runs supply facilities in Nasugbu, Davao, Bukidnon and
   Maguindanao, see sources). What the yards do is give every village the place and the skills to treat, cut, repair
   and rebuild, and a growing local supply for repairs, extensions and the next typhoon.
@@ -31,7 +31,7 @@ checks [building_yard_check_v1.csv](building_yard_check_v1.csv).
 ## What is in a yard
 
 Laid out on one 0.35 ha clearing (layout is illustration):
-1. **Nursery beds** for bamboo seedlings and offsets. Stage 1 needs about 7,130 clumps in total, stage 2 about 31,830
+1. **Nursery beds** for bamboo seedlings and offsets. Stage 1 needs about 7,070 clumps in total, stage 2 about 31,790
    more (204 clumps per ha, ACIAR).
 2. **Borate soaking tanks.** Untreated bamboo lasts 1 to 5 years; chemical treatment adds 15 to 25 years (UN-Habitat).
    The plan uses boron salts (boric acid, as in the Bundi et al. CBF case study), not the copper-chrome-arsenate soak in
@@ -53,8 +53,9 @@ heat could kiln-dry boards. No numbers are claimed for it here.
 - **Grove stage 1**: the plan's inland replant land (old built-up and bare land outside the villages, the "replanted
   forest" class of twin/data/cover_plan.png), within 3 km of a village, on 100 m PangeAI cells inside the city boundary
   and outside the landslide zone (so culms can be cut and carried safely) and the coastal flood zone (bamboo is not a
-  salt-water plant) (export_grid 57c7b1a4a9f46a7e, zone rules list_layers a453cb4bd9b84973). Each pixel goes to its
-  nearest village; patches under 0.2 ha are dropped.
+  salt-water plant) (export_grid 57c7b1a4a9f46a7e, zone rules list_layers a453cb4bd9b84973). Groves also stay out of the
+  water loop's wetland parks (water_loop_v1.geojson). Each pixel goes to its nearest village; patches under 0.2 ha
+  are dropped.
 - **Grove stage 2 (option)**: grassland today (ESA WorldCover 2021) under the same rules, also outside the 300 m coast
   belt and outside the farm land of farms_v1.
 - **Homes a year**: grove ha / 0.29 ha, because Bundi et al. 2024 found 0.29 ha supplies the bamboo for one CBF
@@ -71,11 +72,11 @@ heat could kiln-dry boards. No numbers are claimed for it here.
 | V03 | 1,692 | 0.6 | 0.6 | 120 | 260 to 490 | 2 | 5.8 | +20 | 122 |
 | V04 | 1,490 | 2.1 | 1.7 | 430 | 900 to 1,710 | 7 | 2.1 | +7 | 142 |
 | V05 | 1,167 | 1.8 | 1.8 | 370 | 770 to 1,470 | 6 | 0.5 | +2 | 112 |
-| V06 | 848 | 6.4 | 6.4 | 1,310 | 2,750 to 5,220 | 22 | 50.9 | +176 | 102 |
-| V07 | 946 | 3.2 | 1.9 | 650 | 1,370 to 2,610 | 11 | 0.8 | +3 | 522 |
+| V06 | 848 | 6.4 | 6.4 | 1,310 | 2,750 to 5,220 | 22 | 50.7 | +175 | 102 |
+| V07 | 946 | 2.9 | 1.9 | 590 | 1,240 to 2,370 | 10 | 0.8 | +3 | 522 |
 | V08 | 713 | 0.5 | 0.5 | 100 | 210 to 410 | 2 | 3.6 | +12 | 102 |
 | V09 | 604 | 1.3 | 1.3 | 270 | 560 to 1,060 | 4 | 16.9 | +58 | 122 |
-| **All** | **25,000** | **34.9** | **31.3** | **7,130** | **14,980 to 28,470** | **119** | **156.1** | **+538** | |
+| **All** | **25,000** | **34.6** | **31.3** | **7,070** | **14,850 to 28,230** | **118** | **155.9** | **+537** | |
 
 Culms a year: low = 429 harvestable culms per ha (Bundi et al. 2024), high = 204 clumps x 4 culms per clump (ACIAR,
 B. blumeana). First harvest 4 years after planting (ACIAR). Homes a year rounds the Bundi land figure. Coconut, per
@@ -88,7 +89,7 @@ What it means:
 - **After a typhoon, coconut wood is the fast supply.** Typhoon Odette (December 2021) felled 5.7 million coconut trees
   in Caraga, the region Siargao is in (Rappler, from the Department of Agriculture), and the government planned to use
   the fallen trees to rebuild homes (Manila Bulletin). Each yard turns fallen palms into boards on the spot.
-- **Most grove land sits in the wildfire zone** (31.3 of 34.9 ha in stage 1). PangeAI's wildfire zone is fixed (WUI
+- **Most grove land sits in the wildfire zone** (31.3 of 34.6 ha in stage 1). PangeAI's wildfire zone is fixed (WUI
   2020 plus 2017-24 burns) and groves hold no residents or buildings, so the scored counts do not change. Groves still
   need cut firebreaks and cleared litter, and that is the main reason stage 2 is only an option.
 
@@ -96,7 +97,9 @@ What it means:
 
 - Saved for judges: save_shapes 0fe431ef053db2c1, **ref 8128eb03bd78e034** (9 yards, 9 stage-1 grove outlines G1-*,
   9 stage-2 option outlines G2-*, simplified, residents 0 and built_m2 0). The full outlines are in
-  building_yards_v1.geojson.
+  building_yards_v1.geojson. The saved outlines were drawn before groves were kept out of the water loop's wetland
+  parks; that trim later removed about 0.3 ha (0.1 ha of G2-V06, 0.2 ha of G1-V07), so the saved outlines are slightly
+  larger than the figures above.
 - Yards (read_sites a8338f3cdb586e73, 3ad2d3339f584bdf): zone share 0 for landslide, wildfire, coastal and river flood
   at all nine; tree cover 100%; mean ground 13 to 29 m; mean slope 1.6 to 6.3 degrees.
 - Stage 1 outlines (read_sites ebe3096407465c13, 97d4e8e650203193): landslide and river flood share 0 everywhere;

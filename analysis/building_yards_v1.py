@@ -13,7 +13,8 @@ Rules (our own, stated in data/siargao/building_yards_v1.md):
                   57c7b1a4a9f46a7e, zone rules list_layers a453cb4bd9b84973). Each pixel goes to its
                   nearest village. Patches under 0.2 ha are dropped.
   grove stage 2 = OPTION, not decided: grassland today (ESA WorldCover 2021) under the same rules, outside the 300 m
-                  coast belt and outside the farm land of farms_v1 (if that file exists).
+                  coast belt and outside the farm land of farms_v1.
+  Groves of both stages also stay off the constructed wetlands of water_loop_v1.
 Supply and demand numbers use cited figures only (see the SRC dict); everything else is marked as our assumption.
 Output: data/siargao/building_yards_v1.json, data/siargao/building_yards_v1.geojson
 """
@@ -67,8 +68,11 @@ belt = ras([(shape(json.load(open(PLAN + 'coastal_belt_300m.geojson'))['features
 farm_file = PLAN + 'farms_v1.geojson'
 farm = ras([(shape(f['geometry']), 1) for f in json.load(open(farm_file))['features'] if f['properties']['kind'] == 'farm_land']) > 0 \
     if os.path.exists(farm_file) else np.zeros_like(belt)
+water_file = PLAN + 'water_loop_v1.geojson'                # constructed wetlands of the water loop stay wetlands
+wet = ras([(shape(f['geometry']), 1) for f in json.load(open(water_file))['features'] if f['geometry']['type'] in ('Polygon', 'MultiPolygon')]) > 0 \
+    if os.path.exists(water_file) else np.zeros_like(belt)
 dist, (iy, ix) = nd.distance_transform_edt(vm == 0, sampling=10, return_indices=True)
-near = (vm == 0) & (dist <= RADIUS_M) & ~ls & ~fc & inside
+near = (vm == 0) & (dist <= RADIUS_M) & ~ls & ~fc & inside & ~wet
 
 
 def keep_patches(m):
