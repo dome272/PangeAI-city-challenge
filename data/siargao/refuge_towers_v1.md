@@ -120,3 +120,6 @@ counted). This differs from the "within 400 m" column above, which counts everyo
 | T27 | 375 | 380 | 0.31 |
 | T28 | 419 | 420 | 0.4 |
 | T29 | 484 | 490 | 0.31 |
+
+## Warning
+How people are told to move (sensors, trigger rules, sirens on the shelters and towers) is in [warning_system_v1.md](warning_system_v1.md).

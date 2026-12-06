@@ -1,0 +1,51 @@
+{
+ "TG-V07": {
+  "old": [
+   126.1063,
+   9.90418
+  ],
+  "new": [
+   126.11314,
+   9.90348
+  ],
+  "moved_km": 0.75,
+  "rule": "nearest island-edge grid cell, not west of the old point"
+ },
+ "TG-V04": {
+  "old": [
+   126.11444,
+   9.87128
+  ],
+  "new": [
+   126.11673,
+   9.87114
+  ],
+  "moved_km": 0.25,
+  "rule": "nearest island-edge grid cell, not west of the old point"
+ },
+ "TG-North": {
+  "old": [
+   126.05689,
+   10.01579
+  ],
+  "new": [
+   126.07002,
+   10.02385
+  ],
+  "moved_km": 1.69,
+  "rule": "nearest island-edge grid cell, not west of the old point"
+ },
+ "LS-V01-2": {
+  "old": [
+   126.06587,
+   9.91663
+  ],
+  "new": [
+   126.07091,
+   9.91785
+  ],
+  "moved_km": 0.57,
+  "grid_slope_deg": 29.1,
+  "rule": "steepest 100 m grid cell within 600 m of the old point and within 1.5 km of V01"
+ }
+}

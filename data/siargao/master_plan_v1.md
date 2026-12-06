@@ -41,3 +41,10 @@ PangeAI has no typhoon wind layer, so nothing here is a scored figure. What its 
 - Homes are low, hip-roofed and tied down to their piles.
 - Microgrid cables are buried, and batteries hold one full day of demand (solar_microgrid_v1.md).
 - Offshore or floating solar stays in the backlog partly for this reason: it would need typhoon-rated anchoring.
+
+## Cross-check against the full road lines (added 2026-12-06)
+The lengths above were measured on simplified lines. The 3D twin re-measured them on the full Overture road lines
+([analysis/twin/s03_roads.py](../../analysis/twin/s03_roads.py), results in [twin/data/roads.json](../../twin/data/roads.json)):
+primary and secondary roads are 138.8 km with 67.4 km in the landslide zone, and the whole plan network including the
+cross-island and village roads is 185.2 km with 85.7 km in the landslide zone and lifted onto canopy viaducts.
+Where the two differ, use the full-line figures. Both are our own measurements on PangeAI's landslide zone, not PangeAI outputs.

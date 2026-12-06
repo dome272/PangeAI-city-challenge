@@ -24,6 +24,7 @@ Nobody sleeps within 300 m of the coast any more. The coast becomes mangrove and
 | Emergency shelters: 25 sites, sized (master plan v3 map) | [data/siargao/shelters_v3.md](data/siargao/shelters_v3.md), first pass in [shelters_v2.md](data/siargao/shelters_v2.md) |
 | Tsunami check (outside sources, design response) | [data/siargao/tsunami_v1.md](data/siargao/tsunami_v1.md) |
 | Tsunami refuge towers (29 village, 4 day-use coast) | [data/siargao/refuge_towers_v1.md](data/siargao/refuge_towers_v1.md) |
+| Early warning system (sensors, triggers, sirens; own design with outside sources) | [data/siargao/warning_system_v1.md](data/siargao/warning_system_v1.md) |
 | Shelter and tower hazard check (PangeAI receipts) | [data/siargao/shelter_hazard_check_v1.csv](data/siargao/shelter_hazard_check_v1.csv) |
 | Offshore solar check (rejected) | [data/siargao/offshore_solar_v1.md](data/siargao/offshore_solar_v1.md) |
 | Check log for outside-source figures | [data/siargao/source_checks.md](data/siargao/source_checks.md) |
