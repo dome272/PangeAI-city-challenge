@@ -185,6 +185,7 @@ table.log tr.hit td { background: rgba(125, 211, 252, .16); }
 .lab-warn { margin-top: -13px; }
 .lab-warn::after { display: none; }
 .lab-warn b { font-size: 11px; font-weight: 600; background: rgba(8, 20, 28, .82); }
+.lab-water b { font-size: 11px; font-weight: 600; background: rgba(14, 116, 144, .9); }
 .w-seismic b { border-color: #a855f7; } .w-tide_gauge b { border-color: #3b82f6; } .w-slope_station b { border-color: #c2713a; } .w-smoke_camera b { border-color: #fb923c; }
 .w-weather_station b { border-color: #2dd4bf; } .w-control_centre b, .w-backup_centre b { border-color: #fff; } .w-radio_mast b { border-color: #fde68a; }
 

@@ -26,7 +26,7 @@ const cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
 const secs = (s) => (s < 60 ? `${s} s` : `${Math.round(s / 60)} min`);
 
 export function initUI(app) {
-  const T = app.data.twin, F = T.facts, U = app.terrain.uniforms, VIL = app.data.villages.villages;
+  const T = app.data.twin, F = T.facts, U = app.terrain.uniforms, VIL = app.data.villages.villages, WL = app.data.water;
   const ui = document.getElementById('ui'), state = app.state;
   TOOL = Object.fromEntries(T.call_log.map((c) => [c.call_id, c.tool]));
   const today = Object.fromEntries(T.today_rows.map((r) => [r.hazard.split(' (')[0], r.residents]));
@@ -74,6 +74,7 @@ export function initUI(app) {
     { id: 'warn', name: 'Warning system: sensors, sirens, lights' },
     { id: 'move', name: 'Bike paths, e-bikes, charging' },
     { id: 'boat', name: 'Electric bancas and solar docks' },
+    { id: 'water', name: 'Water loop: cisterns and wetland parks' },
     { id: 'geo', name: 'Rock type, for shelter siting only', u: 'uGeoMix' },
   ];
 
@@ -148,6 +149,7 @@ export function initUI(app) {
     app.warn.setOn(state.layers.has('warn') && state.scenario === 'plan');
     app.mobility.setOn(state.layers.has('move') && state.scenario === 'plan');
     app.boats.setOn(state.layers.has('boat') && state.scenario === 'plan');
+    app.waterloop.setOn(state.layers.has('water') && state.scenario === 'plan');
     for (const b of $('scenario').children) b.classList.toggle('on', b.dataset.s === state.scenario);
     legend();
   }
@@ -158,13 +160,15 @@ export function initUI(app) {
   ui.querySelectorAll('.hz input').forEach((el) => el.addEventListener('change', () => app.setHazard(el.closest('.hz').dataset.h, el.checked)));
   ui.querySelectorAll('.ly input').forEach((el) => el.addEventListener('change', () => {
     const id = el.closest('.ly').dataset.l;
-    if (id === 'warn' && el.checked) warnOn();        // the warning system and the bike network belong to the redesign
+    if (id === 'warn' && el.checked) warnOn();        // the warning system, the bike network and the water loop belong to the redesign
     else if (id === 'move' && el.checked) { state.layers.add('move'); if (state.scenario !== 'plan') app.setScenario('plan'); else sync(); }
     else if (id === 'boat' && el.checked) boatOn();
+    else if (id === 'water' && el.checked) waterOn();
     else app.setLayer(id, el.checked);
   }));
   function boatOn() { state.layers.add('boat'); if (state.scenario !== 'plan') app.setScenario('plan'); else sync(); }        // boats belong to the redesign too
   function warnOn() { state.layers.add('warn'); if (state.scenario !== 'plan') app.setScenario('plan'); else sync(); }
+  function waterOn() { state.layers.add('water'); if (state.scenario !== 'plan') app.setScenario('plan'); else sync(); }
 
   // the hazard rows count residents or buildings in the zone
   function renderNums() {
@@ -215,6 +219,9 @@ export function initUI(app) {
     const parts = [];
     if (state.layers.has('warn')) parts.push(warnLegend());
     if (state.layers.has('boat')) parts.push(app.boats.legend(BH));
+    if (state.layers.has('water')) parts.push(`<div class="lg"><b>Water loop: rain to tap</b><div class="swatches"><span><i style="background:#5ab0ff"></i>cistern under the hub square</span><span><i style="background:#5ad1e6"></i>wetland park</span><span><i style="background:#9ad37a"></i>used water to the wetland</span></div>
+      <p>${cap(WL.result)} ${own('data/siargao/water_loop_v1.md', 'own sizing')} ${outside('PAGASA rainfall', WL.links.rain)}</p>
+      <div class="btns"><button class="btn" data-act="watercard">All the numbers</button></div></div>`);
     if (state.hazards.has('flood')) parts.push(`<div class="lg"><b>Coastal flood</b><p>${HAZ[4].fact} ${HAZ[4].factSrc} The coloured zone is PangeAI's own ${GRID}.</p></div>`);
     if (state.layers.has('pop')) parts.push(`<div class="lg"><b>Residents 2025</b><div class="swatches"><span><i style="background:#ffd933"></i>few</span><span><i style="background:#ff1a80"></i>many per 100 m cell</span></div><p>PangeAI population grid ${GRID}</p></div>`);
     if (state.layers.has('cover')) parts.push(`<div class="lg"><b>Land cover${state.scenario === 'plan' ? ', redesign' : ' today'}</b><div class="swatches">${COVER.slice(1, state.scenario === 'plan' ? 13 : 9).map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('')}</div>
@@ -237,6 +244,7 @@ export function initUI(app) {
     if (t.dataset.act === 'drill') { const d = app.warn.drill; if (d.step >= 0) d.stop(); else d.start(); }
     else if (t.dataset.act === 'warncard') showWarning();
     else if (t.dataset.act === 'boatcard') showBoats();
+    else if (t.dataset.act === 'watercard') showWater(null);
   });
 
   // ------------------------------------------------------------------------------------------------- info cards
@@ -290,6 +298,7 @@ export function initUI(app) {
           { head: 'What is drawn' },
           { k: 'Villages', v: `${VIL.length} sites, ${num(T.summary.village_km2, 1)} km², ${num(T.stats.residents_2025)} residents`, src: pg('save_shapes', '201072734ffd30c2') + SITES },
           { k: 'Homes', v: `${num(T.homes.homes_total)} terraced homes, solar on every roof`, src: DRAW + own('data/siargao/quake_liquefaction_design_v1.md', 'house standard') },
+          { k: 'Water', v: `Rain to tap: ${num(WL.total.cistern_m3)} m³ of cisterns under the hubs, ${num(WL.total.wetland_m2 / 1e4, 1)} ha of wetland parks. <a href="#" data-act="water">Show it</a>`, src: own('data/siargao/water_loop_v1.md', 'own sizing') + outside('PAGASA rainfall', WL.links.rain) },
           { k: 'Shelters', v: `${F.shelters_total}; ${F.shelters_within_1km_pct}% of residents within 1 km; ${F.shelters_floor_m2} m² of floor`, src: own('data/siargao/shelters_v3.md') + pg('save_shapes', 'fd650763e8ee2035') },
           { k: 'Refuge towers', v: `${towers} in villages, sized for ${num(Z.towers_residents)} residents with ${num(Z.towers_total_deck_m2)} m² of deck; ${day} at day-use places on the coast`, src: own('data/siargao/refuge_towers_v1.md') + FDMA },
           { k: 'Warning system', v: `${W.sensors_total} sensors, ${W.counts.siren} sirens, a warning centre with a mirror copy. <a href="#" data-act="warn">Show it</a>`, src: WOWN },
@@ -331,6 +340,8 @@ export function initUI(app) {
         { k: 'Homes', v: `${num(v.homes)}, two storeys, ${T.homes.house.footprint_m2} m² footprint, raft foundation, solar roof` },
         { k: 'Lanes', v: `${num(v.lane_km, 1)} km in ${v.blocks} forest blocks` },
         { k: 'Canopy kept', v: `${Math.round(v.canopy_kept_share * 100)}% (plan rule: at least 70%)`, src: own('data/siargao/replanting_plan.md', 'plan rule') },
+        { head: 'Water: rain to tap', src: own('data/siargao/water_loop_v1.md', 'own sizing') },
+        { k: 'Cistern and wetland', v: `${num(WL.villages[id].cistern_m3)} m³ under the hub, ${num(WL.villages[id].wetland_m2)} m² wetland park. <a href="#" data-pick="W-${id}">Water loop</a>` },
         { head: 'Power: one microgrid' },
         { k: 'Solar yield', v: `${p.energy.pvout} kWh per kWp a day`, src: E },
         { k: 'Rooftop solar', v: `${p.microgrid.solar_mwp} MWp needed, roofs fit ${p.microgrid.roof_mwp} MWp`, src: M },
@@ -343,6 +354,52 @@ export function initUI(app) {
         { k: 'Road routes to the island hub', v: p.roads ? `${p.roads.independent_routes} independent routes, ${p.roads.km_to_island_hub} km` : 'this is the island hub', src: own('data/siargao/road_redundancy_v1.json', 'own rough check') },
       ],
       notes: ['Where each home and lane stands is an illustration. The plan fixes the site, the residents, the shelters and the towers.'] });
+  }
+
+  // the water loop: one village (vid) or the whole island (vid null)
+  function showWater(vid) {
+    const OWN = own('data/siargao/water_loop_v1.md', 'own sizing'), BAL = own('analysis/water_loop.py', 'own daily balance'), A = WL.assumptions;
+    const rain = outside('PAGASA Surigao 1991-2020', WL.links.rain), pct = (f) => `${Math.round(f * 100)}%`;
+    const last = (c) => `${c.days_at_50} days at ${A.supply_l_pp_day} L, ${c.days_at_20} at ${A.basic_l_pp_day} L, ${c.days_empty ? `<span class="warn">${c.days_empty} empty</span>` : '<span class="ok">never empty</span>'}; lowest ${pct(c.lowest_fill)}`;
+    const notes = [`${WL.why} ${outside('GMA News', WL.links.odette)}`, 'Sizes, sites and the water balance are own estimates from the plan files; only the check of each wetland site is PangeAI\'s. The reed beds, channels, pump houses and flow lines are an illustration.'];
+    if (!vid) {
+      card({ kicker: 'Redesign', title: 'Water loop: rain to tap', sub: 'Roof rain, a cistern under every hub, taps, then a wetland park that cleans the used water. No river, well field or outside pipe.',
+        lead: `<p class="note">${cap(WL.result)} ${OWN}</p>`,
+        rows: [
+          { k: 'Rainfall', v: `${num(WL.rain_annual_mm, 1)} mm a year; driest month May, ${WL.rain_mm.May} mm`, src: rain + pg('list_layers', '6b6488e9ac30e65e') },
+          { k: 'Roofs', v: `${num(WL.total.roof_m2)} m², runoff coefficient ${A.runoff_coefficient}`, src: outside('Biswas & Mandal 2014', WL.links.runoff) },
+          { k: 'Rain caught', v: `${num(WL.total.harvest_m3_yr)} m³ a year, about ${WL.total.harvest_l_pp_day} L per person a day`, src: OWN },
+          { k: 'Supply', v: `${A.supply_l_pp_day} L per person a day; ${A.basic_l_pp_day} L when a cistern is under half full, ${A.sphere_l_pp_day} L under 10%`, src: outside('WHO 2020', WL.links.who) + outside('Sphere', WL.links.sphere) },
+          { k: 'Cisterns', v: `${num(WL.total.cistern_m3)} m³ in all: ${A.cistern_days_full_supply} days of full supply with no rain`, src: OWN },
+          { k: 'Wetland parks', v: `${num(WL.total.wetland_m2 / 1e4, 1)} ha at ${A.wetland_m2_per_person} m² per resident, for ${num(WL.total.wastewater_m3_day)} m³ of used water a day`, src: outside('UN-Habitat 2008', WL.links.wetland) },
+          { head: 'Per village' },
+          ...Object.values(WL.villages).map((x) => ({ k: `<a href="#" data-pick="W-${x.id}">${VIL.find((q) => q.id === x.id).name}</a>`, v: `${num(x.cistern_m3)} m³ cistern, ${num(x.wetland_m2)} m² wetland` })),
+        ],
+        notes: [`!Honest cost: ${WL.cost}`, ...notes] });
+      return;
+    }
+    const v = VIL.find((q) => q.id === vid), x = WL.villages[vid], w = WL.wetlands.find((q) => q.village === vid), c = w.check;
+    const share = (k, name) => +c[k] > 0 ? `${name} ${Math.round(c[k] * 100)}%` : null;
+    card({ kicker: 'Water loop', title: `${v.name}: rain to tap`, sub: 'Roof rain, the cistern under the hub, taps, then the wetland park below the village',
+      lead: `<div class="btns"><button class="btn" data-act="watermap">The whole island's water loop</button></div>`,
+      rows: [
+        { k: 'Residents', v: num(x.residents) },
+        { k: 'Rain caught', v: `${num(x.harvest_m3_yr)} m³ a year from ${num(x.roof_m2)} m² of roofs, about ${x.harvest_l_pp_day} L per person a day`, src: rain + OWN },
+        { k: 'Driest month', v: `May: ${x.driest_month_l_pp_day} L per person a day, against a supply of ${A.supply_l_pp_day} L; the cistern covers the gap`, src: rain },
+        { k: 'Cistern', v: `${num(x.cistern_m3)} m³ under the hub square, ${x.cistern_depth_m} m deep over ${pct(A.cistern_footprint_share_of_hub)} of the square`, src: OWN },
+        { head: 'Does it last?', src: BAL },
+        { k: 'Normal year', v: last(x.normal) },
+        { k: 'Drought: May to July at 40% of normal rain', v: last(x.drought), src: outside('PAGASA drought definition', WL.links.drought) },
+        { k: '30 days with no usable rain', v: last(x.typhoon_30d) },
+        { k: 'Both together', v: last(x.drought_after_typhoon) },
+        { head: `Wetland park ${w.id}`, src: pg('read_sites', c.read_sites) },
+        { k: 'Area', v: `${num(w.area_m2)} m², ${(w.area_m2 / w.serves).toFixed(1)} m² per resident (rule of thumb: 1 to 2)`, src: outside('UN-Habitat 2008', WL.links.wetland) },
+        { k: 'Used water', v: `${num(x.wastewater_m3_day, 1)} m³ a day` },
+        { k: 'Hazard check', v: `<span class="ok">zone share 0 for landslide, wildfire, coastal flood and river flood</span>; liquefaction zone, like the whole island` },
+        { k: 'Height', v: `about ${x.wetland_elev_m} m; the village's median is ${x.village_median_elev_m} m${x.wetland_elev_m < x.village_median_elev_m ? ', so used water runs there by gravity' : ''}`, src: GRID },
+        { k: 'Land today', v: [share('tree_cover_share', 'tree cover'), share('grassland_share', 'grassland'), share('cropland_share', 'cropland'), share('built_up_share', 'built-up'), share('mangrove_share', 'mangrove')].filter(Boolean).join(', ') },
+      ],
+      notes });
   }
 
   function showShelter(p) {
@@ -550,6 +607,7 @@ export function initUI(app) {
     else if (p.kind === 'tower' || p.kind === 'daytower') { showTower(p); mark(p.x, p.y, p.z, 14); }
     else if (p.kind === 'farm') { app.farms.show(p, { card, chips, own, outside, DRAW, num }); mark(p.x, p.top, p.z, p.r); }
     else if (p.kind === 'dock' || p.kind === 'ferry') { selected = p; card(app.boats.card(p, BH)); mark(p.x, Math.max(Y(p.x, p.z), 0), p.z, p.r); }
+    else if (p.kind === 'wetland' || p.kind === 'cistern') { showWater(p.village); mark(p.x, p.y, p.z, p.kind === 'wetland' ? p.r : 12); }
     else if (p.kind === 'hub' || p.kind === 'village') { showVillage(p.id); const v = VIL.find((q) => q.id === p.id); mark(v.hub.x, Y(v.hub.x, v.hub.z), v.hub.z, v.hub.r + 6); p = { ...p, x: v.hub.x, z: v.hub.z, y: Y(v.hub.x, v.hub.z), r: 260 }; }
     else if (p.kind === 'station') { showStation(p); mark(p.x, p.y, p.z, p.r + 6); }
     else if (p.kind === 'road') { showRoad(p.hit); mark(p.x, Y(p.x, p.z), p.z, 22); }
@@ -570,6 +628,7 @@ export function initUI(app) {
     else if (t.dataset.act === 'close') overview();
     else if (t.dataset.act === 'warn') { warnOn(); showWarning(); }
     else if (t.dataset.act === 'boatcard') showBoats();
+    else if (t.dataset.act === 'water' || t.dataset.act === 'watermap') { waterOn(); showWater(null); }
     else if (t.dataset.act === 'warnmap') { warnOn(); showWarning(); app.home(); }
     else if (t.dataset.act === 'drill') { warnOn(); showWarning(); app.warn.drill.start(); }
     else if (t.dataset.go) { if (state.scenario !== 'plan') app.setScenario('plan'); select({ kind: 'village', id: t.dataset.go }, true); }
@@ -743,7 +802,7 @@ export function initUI(app) {
     box.appendChild(el);
     return { ...l, el, shown: false, w: Math.max(l.text.length * 7.6 + 18, (l.sub || '').length * 5.6) };
   });
-  const rank = { village: 0, place: 1, warn: 2, move: 2, boat: 2, raised: 3, under: 3, tower: 4, farm: 4 };
+  const rank = { village: 0, place: 1, warn: 2, move: 2, boat: 2, water: 2, raised: 3, under: 3, tower: 4, farm: 4 };
   labs.sort((a, b) => rank[a.kind] - rank[b.kind]);
   const v3 = new THREE.Vector3();
 
@@ -785,6 +844,7 @@ export function initUI(app) {
         else if (l.kind === 'warn') show = planOn && app.warn.on && d < 14000;
         else if (l.kind === 'move') show = planOn && app.mobility.on && d < 9000;
         else if (l.kind === 'boat') show = planOn && app.boats.on && d < 30000;
+        else if (l.kind === 'water') show = planOn && app.waterloop.on && d < 16000;
         else show = planOn && d < 2400;
         if (show) { v3.set(l.x, l.y, l.z).project(app.camera); show = v3.z < 1 && Math.abs(v3.x) < 1.02 && Math.abs(v3.y) < 1.02; }
       }

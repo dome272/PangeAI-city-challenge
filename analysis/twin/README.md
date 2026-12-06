@@ -21,7 +21,7 @@ Needs Python 3 with `numpy`, `scipy`, `rasterio`, `shapely`, `pillow`, `pyarrow`
 python3 analysis/twin/fetch_open_data.py ../work/raw      # elevation, land cover, satellite scenes
 python3 analysis/twin/fetch_overture.py  ../work/raw      # today's roads and buildings
 export TWIN_RAW=../work/raw TWIN_CACHE=../work/cache
-for s in s01_terrain s02_basemap_today s03_roads s04_villages s05_plan_basemap s06_buildings_today s07_pack s08_mobility s09_farms s10_bancas; do
+for s in s01_terrain s02_basemap_today s03_roads s04_villages s05_plan_basemap s06_buildings_today s07_pack s08_mobility s09_farms s10_bancas s11_water; do
   python3 analysis/twin/$s.py
 done
 ```
@@ -42,6 +42,7 @@ The fetched rasters and the caches stay outside the repo. Only the packed result
 | `s07_pack.py` | PangeAI grid, plan files, both call logs | `twin.json`: hazard grid, plan features, every number and receipt the twin shows |
 | `s08_mobility.py` | `roads.json`, `villages.json`, `twin.json`, PangeAI grid | `mobility.json`: bike paths, village bike lanes, stations and their hazard check. Also writes `data/siargao/mobility_v1.json` and `.geojson`, the only plan files a twin step writes ([mobility_v1.md](../../data/siargao/mobility_v1.md)) |
 | `s10_bancas.py` | `electric_bancas_v1.json`, `twin.json`, `height.png`, both call logs | `bancas.json`: docks, boats and receipts for the boats layer; piers, lanes and the on-screen ferry route are checked to lie on water |
+| `s11_water.py` | `data/siargao/water_loop_v1.*`, `water_loop_check_v1.csv`, `call_log.csv` | `water.json`: wetlands, cisterns, water balance and their receipts (stops if a call id is not logged) |
 
 `s07_pack.py` copies table numbers out of the plan's own markdown and JSON files and stops with an error if a number
 it expects is no longer there, so the twin cannot drift from the plan documents without anyone noticing. It also stops
