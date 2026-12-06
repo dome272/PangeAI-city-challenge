@@ -1,0 +1,9 @@
+call_id,tool,args,result,data_version,used_for
+e247144ad1074cb9,list_layers,group=land,"elevation = Copernicus DEM GLO-30 (surface model, EGM2008); land_cover = ESA WorldCover 2021 v200; tree_height = ETH canopy height 2020",2026-12-02b,3D twin: which open datasets the terrain and land cover come from (repeat of the plan's call)
+775ba171e1f9c9c9,list_layers,group=imagery,"scene = Sentinel-2 10 m true colour via Earth Search, 2017 onward",2026-12-02b,3D twin: imagery source
+a453cb4bd9b84973,list_layers,group=hazard,"worst case and zone rule of every hazard layer",2026-12-02b,3D twin: legend text for each hazard toggle (repeat of the plan's call)
+9ff371b1202970ca,find_scenes,"point=[126.06, 9.9], 2017-01-01 to 2026-12-05","S2B_51PZM_20190810_0_L2A TCI, 2019-08-10 (north of the island)",2026-12-02b,3D twin: base map image (north)
+0d8993bc7c2ebf17,find_scenes,"point=[126.1, 9.79], 2017-01-01 to 2026-12-05","S2B_51PZL_20190810_3_L2A TCI, 2019-08-10 (south of the island)",2026-12-02b,3D twin: base map image (south)
+fcb12adcc95fbdb5,find_scenes,"point=[126.06, 9.9], 2024-06-01 to 2026-12-05","S2A_51PZM_20250726_1_L2A TCI, 2025-07-26",2026-12-02b,not used: its southern partner has cloud over the island
+dd3297c7060ec09b,find_scenes,"point=[126.1, 9.79], 2024-06-01 to 2026-12-05","S2C_51PZL_20260609_0_L2A TCI, 2026-06-09",2026-12-02b,not used: cloud over the south of the island
+f9c97b6877613ad4,read_sites,"5 points (Cloud 9, Dapa, Del Carmen, north tip, island centre); layers storm_tide_rp1000, sea_level_2100, flood_coast, elevation","1-in-1000-year storm tide 1.453 m (Cloud 9), 1.856 m (Dapa, Del Carmen, centre), 1.841 m (north tip); sea-level rise by 2100 1.106 m at all five",2026-12-02b,3D twin: height the sea is raised to when the coastal flood layer is switched on

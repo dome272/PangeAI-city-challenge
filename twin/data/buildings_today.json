@@ -1,0 +1,1 @@
+{"count": 36636, "in_city_cells": 35157, "fields": ["x", "z", "width", "depth", "rotation", "in_city"], "footprint_m2_in_city": 2527932.25, "source": "Overture Maps 2026-11-18.0 buildings, clipped to the scene box; boxes are minimum rotated rectangles"}

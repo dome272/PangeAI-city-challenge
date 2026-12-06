@@ -1,0 +1,84 @@
+# Building the 3D twin's data
+
+The twin in [`twin/`](../../twin/README.md) is a static page. Everything it draws comes from the files in `twin/data`,
+and these scripts build those files from three kinds of input:
+
+1. **Open data**, fetched at native grain from the public buckets of the same datasets PangeAI serves.
+   PangeAI's own download links could not be reached from the build machine, so the scripts read the originals.
+2. **The PangeAI 100 m grid** that the plan already exported (`export_grid 57c7b1a4a9f46a7e`,
+   `data/siargao/raw/grid_100m_baseline_57c7b1a4a9f46a7e.tif`).
+3. **The plan files** in `data/siargao`. The scripts read them and never write to them.
+
+The twin's own PangeAI calls are logged in [`data/siargao/twin_call_log.csv`](../../data/siargao/twin_call_log.csv).
+The hazard zone rules shown in the twin are a copy of the `list_layers a453cb4bd9b84973` reply, kept in
+[`data/siargao/twin_layer_rules.json`](../../data/siargao/twin_layer_rules.json).
+
+## Rebuild
+
+Needs Python 3 with `numpy`, `scipy`, `rasterio`, `shapely`, `pillow`, `pyarrow` and `requests`. Run from the repo root:
+
+```
+python3 analysis/twin/fetch_open_data.py ../work/raw      # elevation, land cover, satellite scenes
+python3 analysis/twin/fetch_overture.py  ../work/raw      # today's roads and buildings
+export TWIN_RAW=../work/raw TWIN_CACHE=../work/cache
+for s in s01_terrain s02_basemap_today s03_roads s04_villages s05_plan_basemap s06_buildings_today s07_pack; do
+  python3 analysis/twin/$s.py
+done
+```
+
+The fetched rasters and the caches stay outside the repo. Only the packed results in `twin/data` are committed.
+
+| Step | Reads | Writes to `twin/data` |
+|---|---|---|
+| `fetch_open_data.py` | Copernicus DEM GLO-30, ESA WorldCover 2021, Sentinel-2 scenes | (raw folder) |
+| `fetch_overture.py` | Overture Maps 2026-11-18.0 roads and buildings | (raw folder) |
+| `s01_terrain.py` | elevation, land cover | `height.png`: 991 x 1369 height posts, 30 m |
+| `s02_basemap_today.py` | satellite scenes, land cover | `basemap_today.webp`: 3300 x 4560, 10 m |
+| `s03_roads.py` | Overture roads, the plan's road list, PangeAI landslide band | `roads.json`: every road sampled each 10 m, plan roles, lifted stretches |
+| `s04_villages.py` | village sites, shelters, towers, hubs from the plan | `villages.json`: lanes, 25,000 homes, hubs, shelters, towers |
+| `s05_plan_basemap.py` | land cover, coast belt, village layout, plan roads | `cover_today.png`, `cover_plan.png`, `zones.png`, `basemap_plan.webp` |
+| `s06_buildings_today.py` | Overture buildings | `buildings_today.bin`: 36,636 boxes |
+| `s07_pack.py` | PangeAI grid, plan files, both call logs | `twin.json`: hazard grid, plan features, every number and receipt the twin shows |
+
+`s07_pack.py` copies table numbers out of the plan's own markdown and JSON files and stops with an error if a number
+it expects is no longer there, so the twin cannot drift from the plan documents without anyone noticing.
+
+## Sources
+
+| Data | Source | PangeAI receipt | Terms |
+|---|---|---|---|
+| Elevation | Copernicus DEM GLO-30, 1 arc-second surface model | `list_layers e247144ad1074cb9` names it as the elevation layer | © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved |
+| Land cover | ESA WorldCover 2021 v200, 10 m | same call, land_cover layer | © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021), CC BY 4.0 |
+| Image | Sentinel-2 L2A true colour, 2019-08-10, tiles 51PZM and 51PZL | `find_scenes 9ff371b1202970ca`, `0d8993bc7c2ebf17` | Contains modified Copernicus Sentinel data 2019 |
+| Roads, buildings | Overture Maps 2026-11-18.0 | `export_features a3e37f561ab2d820` names the release | Overture Maps Foundation; includes data © OpenStreetMap contributors, ODbL |
+| Hazards, residents | PangeAI 100 m grid | `export_grid 57c7b1a4a9f46a7e` | as returned by `list_layers a453cb4bd9b84973` |
+| Sea level for the flood view | PangeAI storm tide and sea-level layers at five points | `read_sites f9c97b6877613ad4` | |
+
+Two more recent Sentinel-2 scenes were looked up and not used because cloud covers the south of the island
+(`find_scenes fcb12adcc95fbdb5`, `dd3297c7060ec09b`).
+
+Finer national height data (5 m IfSAR, LiDAR) exists for the Philippines but is not offered as an open download, so
+the twin uses the global 30 m model, which is the one behind PangeAI's elevation layer.
+
+## Our own measurements
+
+These are measured on the twin's detailed geometry. They are our numbers, not PangeAI's, and the twin labels them so.
+
+- **Elevation check** (`s01_terrain.py`): the 30 m heights, averaged over about 100 m around each cell centre, against
+  PangeAI's own 100 m elevation band on the 36,153 cells wholly inside the boundary: correlation 0.999, mean absolute
+  difference 1.25 m.
+- **Road lengths** (`s03_roads.py`): on the full Overture lines the plan network is 185.2 km, of which 85.7 km is
+  lifted because it crosses the landslide zone. Primary and secondary roads alone are 138.8 km with 67.4 km lifted.
+  The plan document measured its simplified lines and says about 147 km of main road with about 72 km in the zone.
+  The twin shows each figure with its own source.
+- **Replanted land as drawn** (`s05_plan_basemap.py`): 205.5 ha back to forest inland and 282.0 ha to mangrove and
+  beach forest in the coast belt, counted on the 10 m land cover. The coast figure includes the belt's grassland.
+  The plan's 447 ha counts built-up and bare land only, from PangeAI's land-cover shares.
+- **Canopy kept in the villages as drawn** (`s04_villages.py`): 71% to 78% per village. The plan's rule is at least 70%.
+
+## What is illustration
+
+The plan fixes the village sites, the residents per village, the positions of hubs, shelters and towers, shelter
+floor areas, tower deck heights, which roads stay, and the rule for lifting them. The rest is drawn by rule and
+labelled as illustration in the twin: the position of each home and lane, the look of every building, viaduct deck
+height and pier spacing, today's building heights (one storey, the data has none), tree shapes, and the sea floor.

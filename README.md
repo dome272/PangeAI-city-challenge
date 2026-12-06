@@ -30,5 +30,7 @@ Nobody sleeps within 300 m of the coast any more. The coast becomes mangrove and
 | Building for quakes and liquefaction | [data/siargao/quake_liquefaction_design_v1.md](data/siargao/quake_liquefaction_design_v1.md) |
 | Replanting plan and green/carbon balance | [data/siargao/replanting_plan.md](data/siargao/replanting_plan.md) |
 | Analysis code | [analysis/](analysis/) |
-| 3D digital twin | to come |
+| 3D digital twin: fly, click for receipts, switch worst cases on, 3-minute fly-through | [twin/](twin/README.md). Run `cd twin && python3 -m http.server 8000`, then open http://localhost:8000 |
+| How the twin's data is built, its sources and our own measurements | [analysis/twin/README.md](analysis/twin/README.md) |
+| The twin's own PangeAI call_ids | [data/siargao/twin_call_log.csv](data/siargao/twin_call_log.csv) |
 | 1-minute film | to come |
