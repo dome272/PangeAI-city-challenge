@@ -34,3 +34,10 @@ Steps and assumptions, stated plainly:
 - Cleared village land is counted as not green at all, although gardens and street trees will be. That makes the green figure conservative.
 - The coast belt polygon was simplified and reaches slightly past the boundary in places (file: coastal_belt_300m.geojson).
 - Margins are thin. Converting part of the 956 ha of grassland to forest would widen them; it is not counted here.
+
+## Cross-check against the 3D twin (added 2026-12-06)
+The 447 ha above counts vacated built-up and bare land only. The twin draws the plan on the 10 m land cover
+([analysis/twin/s05_plan_basemap.py](../../analysis/twin/s05_plan_basemap.py), see [analysis/twin/README.md](../../analysis/twin/README.md)):
+205.5 ha back to forest inland and 282.0 ha replanted in the 300 m coast belt. The coast figure is larger because it also
+includes belt grassland, which this plan left out as uncounted upside. The twin keeps 71 to 78 percent canopy in each village
+as drawn, against the 70 percent rule here. The green and carbon balance in this document still uses the 447 ha.
