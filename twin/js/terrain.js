@@ -2,7 +2,7 @@
 // The terrain is the Copernicus DEM GLO-30 surface (30 m posts) drawn at full detail, textured with the 10 m base map.
 // All data layers (hazards, land cover, zones) are drawn inside the terrain shader so they follow the ground exactly.
 import * as THREE from 'three';
-import { G } from './geo.js';
+import { G, ll2s } from './geo.js';
 import { b64bytes } from './loader.js';
 import { ALARM, ALARM_PARS } from './alarmfx.js';
 
@@ -106,8 +106,8 @@ void main() {
 
   col *= 1.0 - uDim * 0.45;        // darken the map a little while hazard layers are on, so they read clearly
 
-  // residents today (PangeAI population, 100 m)
-  float p = C.r;
+  // residents: today from PangeAI's population layer, in the redesign spread evenly over the village sites (100 m cells)
+  float p = mix(C.r, C.a, uPlanMix);
   col = mix(col, mix(vec3(1.0, 0.85, 0.2), vec3(1.0, 0.1, 0.5), smoothstep(0.35, 0.95, p)), uPop * smoothstep(0.06, 0.4, p) * 0.9);
 
   // geology context (outside source, used for shelter siting only)
@@ -164,22 +164,43 @@ function dataTex(data, w, h, format = THREE.RGBAFormat, filter = THREE.LinearFil
   return t;
 }
 
-export function buildGridTextures(grid) {
+// Residents after the move, on the same 100 m grid: each village's residents spread evenly over its site, as the plan
+// counts them (own arithmetic, not a PangeAI layer). A cell gets the share of the site that falls inside it, sampled 5 x 5.
+function planResidents(grid, villages) {
+  const n = grid.w * grid.h, out = new Float32Array(n), N = 5;
+  for (const v of villages) {
+    const r = v.ring, m = r.length / 2, part = new Float32Array(n);
+    let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity, sum = 0;
+    for (let k = 0; k < m; k++) { x0 = Math.min(x0, r[2 * k]); x1 = Math.max(x1, r[2 * k]); z0 = Math.min(z0, r[2 * k + 1]); z1 = Math.max(z1, r[2 * k + 1]); }
+    const inside = (x, z) => { let c = false; for (let a = 0, b = m - 1; a < m; b = a++) { const xa = r[2 * a], za = r[2 * a + 1], xb = r[2 * b], zb = r[2 * b + 1]; if ((za > z) !== (zb > z) && x < (xb - xa) * (z - za) / (zb - za) + xa) c = !c; } return c; };
+    const [cx0, cz0] = ll2s(grid.west, grid.north), [cx1, cz1] = ll2s(grid.west + grid.res_deg, grid.north - grid.res_deg), dx = cx1 - cx0, dz = cz1 - cz0;
+    const j0 = Math.max(0, Math.floor((x0 - cx0) / dx)), j1 = Math.min(grid.w - 1, Math.floor((x1 - cx0) / dx)), i0 = Math.max(0, Math.floor((z0 - cz0) / dz)), i1 = Math.min(grid.h - 1, Math.floor((z1 - cz0) / dz));
+    for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) {
+      let c = 0;
+      for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) if (inside(cx0 + (j + (b + 0.5) / N) * dx, cz0 + (i + (a + 0.5) / N) * dz)) c++;
+      if (c) { part[i * grid.w + j] = c; sum += c; }
+    }
+    if (sum) for (let k = 0; k < n; k++) if (part[k]) out[k] += +v.residents * part[k] / sum;
+  }
+  return out;
+}
+
+export function buildGridTextures(grid, villages = []) {
   const L = {};
   for (const [k, v] of Object.entries(grid.layers)) L[k] = b64bytes(v);
   const n = grid.w * grid.h;
   const pop = new Uint16Array(L.pop_x10.buffer, L.pop_x10.byteOffset, n);
   const built = new Uint16Array(L.built_m2.buffer, L.built_m2.byteOffset, n);
   const A = new Uint8Array(n * 4), B = new Uint8Array(n * 4), C = new Uint8Array(n * 4), geo = new Uint8Array(n);
-  const lp = Math.log1p(600);
+  const lp = Math.log1p(600), popPlan = planResidents(grid, villages);
   for (let i = 0; i < n; i++) {
     A[i * 4] = L.landslide[i]; A[i * 4 + 1] = L.wildfire[i]; A[i * 4 + 2] = L.flood_coast[i]; A[i * 4 + 3] = L.liq_zone[i];
     B[i * 4] = L.liq_vhigh[i]; B[i * 4 + 1] = Math.min(255, L.hot_days[i] * 255 / 60); B[i * 4 + 2] = L.heat_zone[i]; B[i * 4 + 3] = L.valid[i] * 255;
-    C[i * 4] = Math.min(255, Math.log1p(pop[i] / 10) / lp * 255); C[i * 4 + 1] = Math.min(255, built[i] / 20); C[i * 4 + 2] = L.village[i] ? 255 : 0; C[i * 4 + 3] = 255;
+    C[i * 4] = Math.min(255, Math.log1p(pop[i] / 10) / lp * 255); C[i * 4 + 1] = Math.min(255, built[i] / 20); C[i * 4 + 2] = L.village[i] ? 255 : 0; C[i * 4 + 3] = Math.min(255, Math.log1p(popPlan[i]) / lp * 255);
     geo[i] = L.geology[i] === 255 ? 255 : L.geology[i] * 60;
   }
   return {
-    layers: L, pop, built,
+    layers: L, pop, built, popPlan,
     A: dataTex(A, grid.w, grid.h), B: dataTex(B, grid.w, grid.h), C: dataTex(C, grid.w, grid.h),
     geo: dataTex(geo, grid.w, grid.h, THREE.RedFormat, THREE.NearestFilter),
   };

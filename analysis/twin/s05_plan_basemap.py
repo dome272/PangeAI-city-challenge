@@ -69,7 +69,14 @@ plan[road_plan & (cover != WATER)] = ROAD
 zones = np.zeros((LC_H // 2, LC_W // 2, 3), 'uint8')
 pool = lambda m: m.reshape(LC_H // 2, 2, LC_W // 2, 2).max((1, 3))
 zones[..., 0] = pool(vmask) * 25
-zones[..., 1] = pool((belt & city & (cover != WATER)).astype('uint8')) * 255
+# The plan's belt outline is simplified (replanting_plan.md says so) and cuts straight across some headlands, General Luna
+# among them, so land in front of it would be drawn as if it were outside the belt. For the tint and the click target the
+# twin also counts the land on the seaward side of that outline. The plan's own numbers and the replanting drawn above still
+# use the outline exactly as saved.
+belt_shape = shape(json.load(open(PLAN + 'coastal_belt_300m.geojson'))['features'][0]['geometry'])
+seaward = city & (cover != WATER) & ~(ras([(Polygon(belt_shape.exterior), 1)], tr_geo) > 0)
+print('coast belt as drawn: %.0f ha inside the plan outline, %.0f ha of land seaward of it' % ((belt & city & (cover != WATER)).sum() * PX * PY / 1e4, seaward.sum() * PX * PY / 1e4))
+zones[..., 1] = pool(((belt | seaward) & city & (cover != WATER)).astype('uint8')) * 255
 zones[..., 2] = pool(airport.astype('uint8')) * 255
 Image.fromarray(zones).save(f'{OUT}/zones.png', optimize=True)
 Image.fromarray(today).save(f'{OUT}/cover_today.png', optimize=True)

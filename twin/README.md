@@ -38,8 +38,8 @@ Firefox or Safari). The page loads about 11 MB.
 
 Address-bar options: `?s=plan` opens on the redesign, `?h=all` (or `?h=slide,fire`) switches hazards on,
 `?l=vill,belt,reach,warn,move,boat,water,dark` switches map layers on, `?u=built` counts buildings instead of residents, `?drill=1` opens on
-the alarm drill, `?tour=0` starts the fly-through (`?tour=92` starts it at second 92), `?q=low` draws less for slow
-machines, `?ex=2` exaggerates heights (default is true scale), `?view=x,y,z,tx,ty,tz` opens on a camera position.
+the alarm drill, `?tour=0` starts the fly-through (`?tour=90` starts it at second 90), `?q=low` draws less for slow
+machines, `?move=1` plays the move scene described below, `?ex=2` exaggerates heights (default is true scale), `?view=x,y,z,tx,ty,tz` opens on a camera position.
 
 ## What is real and what is drawn
 
@@ -110,21 +110,37 @@ view for a look around; **Resume**, or the space bar again, flies back to where 
 |---|---|
 | 0 | The island today |
 | 6 | Where people live in 2025, on the 100 m grid |
-| 16 | General Luna and the 300 m coast belt |
-| 26 | Landslide and wildfire zones inland |
-| 36 | The nine village sites in the gaps between those zones |
-| 45 | Switch to the redesign over Village 01 |
-| 55 | The hub of Village 01 with its raised shelter |
-| 65 | An underground shelter in limestone |
-| 75 | Homes |
-| 85 | A tsunami refuge tower and the 400 m walk it covers |
-| 92 | The alarm: sirens sound and the walkway lights run to the tower |
-| 100 | A road lifted over the landslide zone |
-| 110 | Cloud 9 as a day-use place, with its refuge tower |
-| 119 | General Luna in the redesign |
-| 129 | Worst case 1: coastal flood, with the sea raised |
-| 138 to 174 | Back over the island: landslide, wildfire, heat, liquefaction, earthquake, one by one |
+| 14 | General Luna and the 300 m coast belt |
+| 22 | Landslide and wildfire zones inland |
+| 30 | The nine village sites in the gaps between those zones |
+| 39 | Switch to the redesign over Village 01 |
+| 48 | The hub of Village 01 with its raised shelter |
+| 56 | What the hub holds: the rain cistern, the sand heat stores and the building yard |
+| 62 | An underground shelter in limestone |
+| 70 | Homes |
+| 77 | Between the homes: bike lanes and e-bikes, and the fire rule for homes beside kept forest |
+| 83 | A tsunami refuge tower and the 400 m walk it covers |
+| 90 | The alarm: sirens sound and the walkway lights run to the tower |
+| 98 | Farm land and the raised farm mound |
+| 104 | A road lifted over the landslide zone, with its bike path |
+| 112 | Cloud 9 as a day-use place, with its refuge tower |
+| 119 | The General Luna solar dock with electric bancas, and the beaches kept dark for turtles |
+| 126 | General Luna in the redesign |
+| 133 | Worst case 1: coastal flood, with the sea raised |
+| 141 to 174 | Back over the island: landslide, wildfire, heat, liquefaction, earthquake, one by one |
 | 174 | All six on |
+
+### The move, in one shot
+
+A 16 second scene made for the film, outside the 3-minute flight: `?move=1` in the address bar, or
+`twin.moveScene.start()` in the browser console. One slow camera move over the whole island with no cut. It opens on
+today's residents grid, cross-fades at second 4 to the same residents after the move, and switches the landslide and
+wildfire zones on at second 10. A click on the map or Esc ends it.
+
+The residents grid after the move is our own arithmetic, not a PangeAI layer: each village's residents are spread evenly
+over its site, the same measure the plan's zone counts use, and each 100 m cell gets the share of the site that falls
+inside it. It sums to the 108,183 residents of 2025. The map layer **Residents, 100 m grid** shows today's grid on
+**Today** and this one on **Redesign**.
 
 Stills from the fly-through:
 
@@ -134,6 +150,8 @@ Stills from the fly-through:
 | ![Village 01 layout](../docs/twin/village_01_layout.jpg) | ![The hub of Village 01](../docs/twin/village_hub.jpg) |
 | ![An underground shelter](../docs/twin/underground_shelter.jpg) | ![A canopy viaduct over the landslide zone](../docs/twin/canopy_viaduct.jpg) |
 | ![The tsunami alarm around a refuge tower](../docs/twin/tsunami_alarm.jpg) | ![The warning system on the whole island](../docs/twin/warning_system.jpg) |
+| ![What the hub holds: cistern, sand heat stores, building yard](../docs/twin/hub_addons.jpg) | ![Farm land and a raised farm mound](../docs/twin/farm_scene.jpg) |
+| ![Bike lanes between the homes](../docs/twin/bikes_between_homes.jpg) | ![The General Luna solar dock and the dark-sky beaches](../docs/twin/dock_and_dark_coast.jpg) |
 | ![General Luna in the worst-case coastal flood](../docs/twin/coastal_flood_worst_case.jpg) | ![All six worst cases on](../docs/twin/all_worst_cases.jpg) |
 
 ## Files
