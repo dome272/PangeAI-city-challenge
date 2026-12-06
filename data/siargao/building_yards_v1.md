@@ -17,7 +17,7 @@ checks [building_yard_check_v1.csv](building_yard_check_v1.csv).
 - **Bamboo groves, stage 1: 34.6 ha** on land the plan already gives back to nature: old settlement land outside the
   villages ([replanting_plan.md](replanting_plan.md) step 3 already names "bamboo for building" as one of the things to
   plant there). No forest is cleared for groves.
-- **Stage 2, an option and not decided: 155.9 ha more** on grassland near the villages that the farms do not use.
+- **Stage 2, kept as an option (decided 2026-12-06), not in the plan: 155.9 ha more** on grassland near the villages that the farms do not use.
   93% of it is in PangeAI's wildfire zone, so it needs a firebreak plan before anyone says yes.
 - **The honest limit.** At the yields we found sources for, stage 1 grows the bamboo for about **118 homes a year**,
   stage 1 and 2 together about **655 a year**. The plan has 25,000 homes. Local groves cannot supply the first
@@ -144,5 +144,5 @@ What it means:
 
 - Island coconut stock: no count for Siargao found (PSA gives 18.3 million trees for all of Caraga in 2002).
 - Shed footprints and their built m² are not added to the plan's buildings table.
-- Stage 2 needs a decision and a firebreak plan.
+- Stage 2 stays an option (decided 2026-12-06); it would need a firebreak plan before it is ever built.
 - Bamboo carbon is not counted, and the replanting plan's carbon figures still assume forest on stage 1 land.

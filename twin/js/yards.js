@@ -113,7 +113,7 @@ export async function buildYards(app, villages) {
         { k: 'Clumps to plant', v: num(v.stage1_clumps), src: ACIAR },
         { k: 'Culms a year', v: `${num(v.stage1_culms_yr_low)} to ${num(v.stage1_culms_yr_high)}, from year ${S.aciar_first_harvest_yr}`, src: `${BUNDI} ${ACIAR}` },
         { k: 'Homes a year from it', v: `about ${num(v.stage1_homes_yr)} of the village's ${num(v.homes)}`, src: `${BUNDI} ${OWN}` },
-        { head: 'Option, not decided: groves on grassland', src: chips(D.checks.groves) },
+        { head: 'Option, not in the plan: groves on grassland', src: chips(D.checks.groves) },
         { k: 'More grove land', v: `${num(v.stage2_ha, 1)} ha, homes a year +${num(v.stage2_homes_yr)}` },
         { head: 'Coconut wood, salvage only', src: FAO },
         { k: 'Saw kit capacity', v: `${num(CO.palms_yr)} palms, ${num(CO.lumber_m3_yr)} m³ of lumber a year`, src: `${FAO} ${OWN}` },
