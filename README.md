@@ -31,6 +31,7 @@ All 108,183 residents of 2025 are placed on the 9 home shapes (`residents` sums 
 | Every PangeAI call_id | [data/siargao/call_log.csv](data/siargao/call_log.csv) |
 | Energy and land readings per village | [data/siargao/energy_land_v1.md](data/siargao/energy_land_v1.md) |
 | Solar and battery microgrid sizing | [data/siargao/solar_microgrid_v1.md](data/siargao/solar_microgrid_v1.md) |
+| Sand heat stores (crop drying, kitchens, typhoon backup) | [data/siargao/sand_battery_v1.md](data/siargao/sand_battery_v1.md) |
 | Master plan: streets, hubs, airport, coast | [data/siargao/master_plan_v1.md](data/siargao/master_plan_v1.md) |
 | Emergency shelters: 25 sites, sized (master plan v3 map) | [data/siargao/shelters_v3.md](data/siargao/shelters_v3.md), first pass in [shelters_v2.md](data/siargao/shelters_v2.md) |
 | Tsunami check (outside sources, design response) | [data/siargao/tsunami_v1.md](data/siargao/tsunami_v1.md) |
