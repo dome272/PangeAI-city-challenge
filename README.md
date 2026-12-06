@@ -2,6 +2,10 @@
 
 Entry for PangeAI's "Build Hard or Die Trying: Utopia vs the Earth". City: Siargao Island, Philippines (108,183 residents, 365 km2).
 
+[![Watch the 1-minute film](docs/film_poster.jpg)](https://dome272.github.io/PangeAI-city-challenge/film/)
+
+**[Watch the 1-minute film](https://dome272.github.io/PangeAI-city-challenge/film/)** (61 s, plays in the browser) · [MP4 file](film/siargao_film.mp4) · [zip](film/siargao_film.zip)
+
 ## The hard truth first
 Siargao is a difficult place to make safe. PangeAI's data puts **the whole island** inside the earthquake shaking zone, and **every mapped cell** on high or very high liquefaction ground. No village site can escape either. The heat zone covers 93% of the island too.
 
@@ -65,4 +69,4 @@ All 108,183 residents of 2025 are placed on the 9 home shapes (`residents` sums 
 | 3D digital twin: fly, click for receipts, switch worst cases on, 3-minute fly-through | **Open it in the browser: https://dome272.github.io/PangeAI-city-challenge/twin/** (GitHub Pages, from main). Guide: [twin/](twin/README.md). Or run it locally: `cd twin && python3 -m http.server 8000`, then open http://localhost:8000 |
 | How the twin's data is built, its sources and our own measurements | [analysis/twin/README.md](analysis/twin/README.md) |
 | The twin's own PangeAI call_ids | [data/siargao/twin_call_log.csv](data/siargao/twin_call_log.csv) |
-| 1-minute film (61 s, made with demoreel) | [film/siargao_film.zip](film/siargao_film.zip), receipts and how it was made in [film/README.md](film/README.md) |
+| 1-minute film (61 s, made with demoreel) | [watch in the browser](https://dome272.github.io/PangeAI-city-challenge/film/), [film/siargao_film.mp4](film/siargao_film.mp4), [film/siargao_film.zip](film/siargao_film.zip), receipts and how it was made in [film/README.md](film/README.md) |
