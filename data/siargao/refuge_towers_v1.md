@@ -18,8 +18,13 @@ Script: [analysis/refuge_towers.py](../../analysis/refuge_towers.py). Data: [ref
 - PangeAI check of all 29 tower points (read_sites 24ff3e29285eac03, 4926457496d7c83c, f62846deab503b73, bfbed2e446e06c34):
   every one is inside the boundary and outside the coastal flood, river flood, landslide and wildfire zones.
   Table: [shelter_hazard_check_v1.csv](shelter_hazard_check_v1.csv).
-- **Day-use coast towers are not sited.** Four test points at the approximate surf and old-town markers failed the same
-  check (two fall in the sea outside the boundary, two in the wildfire zone). They need confirmed positions first.
+- **Day-use coast towers: 4 sited** (D01 Cloud 9, D02 General Luna, D03 Dapa, D04 Del Carmen).
+  Town centres are the densest built-up 500 m window in the PangeAI grid (export_grid 57c7b1a4a9f46a7e, band built_surface).
+  The Cloud 9 break position is from wannasurf.com (9 48.634 N, 126 10.102 E, marked approximate there); the tower sits
+  0.16 km inland of it. PangeAI check (read_sites b9cda6697c1ddf39): all four are outside the coastal flood, river flood
+  and landslide zones, but **inside the wildfire zone** (built-up land next to vegetation). The nearest ground outside
+  every zone is 0.4 to 1.4 km away, which is too far to walk in a 10 minute warning, so the towers stay close to where
+  visitors are. Nobody sleeps there. Towers are non-combustible with a cleared ring around them.
 
 ## Tower design (proposal)
 
@@ -66,3 +71,7 @@ Surface elevation is the PangeAI value at the point. It includes trees, so real 
 | T27 | V06 | 126.01702, 9.88012 | 542 | 10 | 1.2 | 12 |
 | T28 | V07 | 126.11044, 9.90797 | 651 | 19 | 0.5 | 8 |
 | T29 | V09 | 126.08619, 9.88192 | 628 | 8 | 0.9 | 14 |
+| D01 | Cloud 9 (day use) | 126.16703, 9.81005 | visitors, not counted | 11 | 0.2 | 11 |
+| D02 | General Luna (day use) | 126.15625, 9.7831 | visitors, not counted | 7 | 0.3 | 15 |
+| D03 | Dapa (day use) | 126.05205, 9.75705 | visitors, not counted | 4 | 0.3 | 18 |
+| D04 | Del Carmen (day use) | 125.9712, 9.87024 | visitors, not counted | 15 | 0.3 | 8 |

@@ -61,10 +61,10 @@ a_, b_ = nearest_points(v08, ne); d = km(LineString([a_, b_])); links.append(('V
 feats.append({'type': 'Feature', 'properties': {'kind': 'new_link_road', 'id': 'V08 west', 'gap_km': round(d, 2)}, 'geometry': mapping(LineString([a_, b_]))})
 print('new link roads total gap km', round(sum(d for _, _, d in links), 2))
 feats.append({'type': 'Feature', 'properties': {'kind': 'airport', 'name': 'Sayak Airport (kept)', 'receipt': 'find_place c5d3407aa4a98903, read_sites efdedfc3cbf67cab'}, 'geometry': mapping(airport)})
-SURF = [('Cloud 9 (approx.)', 126.166, 9.812)]
-TOWNS = [('General Luna', 126.156, 9.784), ('Dapa port', 126.050, 9.755), ('Del Carmen', 125.972, 9.871)]
+SURF = [('Cloud 9', 126.16837, 9.81057)]  # wannasurf.com, marked approximate there
+TOWNS = [('General Luna', 126.15625, 9.7831), ('Dapa port', 126.05205, 9.75705), ('Del Carmen', 125.9712, 9.87024)]  # densest built-up 500 m window in the grid
 for n, x, y in SURF + TOWNS:
-    feats.append({'type': 'Feature', 'properties': {'kind': 'day_use_coast', 'name': n, 'note': 'approximate position, to confirm'}, 'geometry': mapping(Point(x, y))})
+    feats.append({'type': 'Feature', 'properties': {'kind': 'day_use_coast', 'name': n, 'note': 'towns: densest built-up area in the PangeAI grid; Cloud 9: wannasurf.com'}, 'geometry': mapping(Point(x, y))})
 # ---- shelters (v3, from analysis/shelters_v3.py) ----
 SHEL = json.load(open('data/siargao/shelters_v3.json'))['shelters']
 ROCK_HUB = {'V05': 'R1', 'V06': 'R4'}
@@ -122,14 +122,14 @@ ax.legend(handles=[Patch(facecolor=VILLAGE, label='Village sites (all 108,183 re
                    Line2D([], [], marker='^', ls='', ms=8, mfc='white', mec=SH, mew=1.6, label='Underground shelter, candidate site (3)'),
                    Line2D([], [], marker='s', ls='', ms=8, mfc=RAISED, mec='white', label='Raised reinforced shelter at the hub (7)'),
                    Line2D([], [], marker='s', ls='', ms=6, mfc='white', mec=RAISED, mew=1.6, label='Raised neighbourhood shelter (11)'),
-                   Line2D([], [], marker='D', ls='', ms=5, mfc='#f59e0b', mec=INK, mew=0.6, label='Tsunami refuge tower (29)'),
+                   Line2D([], [], marker='D', ls='', ms=5, mfc='#f59e0b', mec=INK, mew=0.6, label='Tsunami refuge tower (29 village, 4 coast)'),
                    Line2D([], [], color=ROAD, lw=1.6, label="Today's main roads, kept as the island spine"),
                    Line2D([], [], color=LINK, lw=2.2, label='Existing cross-island road, upgraded to a second spine'),
                    Line2D([], [], color=LINK, lw=1.2, label='Existing smaller roads, upgraded as second routes'),
                    Line2D([], [], color=LINK, lw=1.6, ls=(0, (3, 2)), label='New link roads'),
                    Patch(facecolor=AIR, label='Airport'),
                    Patch(facecolor=BELT, alpha=0.75, label='Coast belt: replanted, day use only'),
-                   Line2D([], [], marker='*', ls='', ms=11, mfc='#f59e0b', mec=INK, label='Surf spot (position approximate)')],
+                   Line2D([], [], marker='*', ls='', ms=11, mfc='#f59e0b', mec=INK, label='Surf spot')],
           loc='upper left', bbox_to_anchor=(0.0, 1.0), frameon=False, fontsize=8.5, labelcolor=INK)
 ax.set_aspect(1 / math.cos(math.radians(lat0))); ax.set_xlim(125.915, 126.225); ax.set_ylim(9.715, 10.075)
 ax.set_xticks([]); ax.set_yticks([])

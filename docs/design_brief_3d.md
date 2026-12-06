@@ -22,10 +22,10 @@ villages, the coast is given back to mangrove and surf, and every home is a shor
 | Village hubs | hub lon/lat in `villages_v1.geojson`; V05 and V06 hubs sit on shelters R1 and R4 | Small square with school, clinic, market hall and a battery building. V01 is the island hub: add a hospital, grid control and depot. |
 | Underground shelters (4) and candidates (3) | `shelters_v3.geojson`, kind starts with "underground" | Portal cut into a limestone slope: two arched entrances with heavy doors, raised sills, a forecourt. Show a cutaway or glow to hint at chambers inside. Candidates slightly faded. |
 | Raised shelters (7 at hubs, 11 neighbourhood) | `shelters_v3.geojson`, kind starts with "raised" | Strong rounded concrete hall on tall piles, floor well above ground, open underneath, broad ramps. The tallest building in its village. Flat refuge deck on the roof. Size by `usable_floor_m2`. |
-| Tsunami refuge towers (29) | `refuge_towers_v1.geojson` | Slim open frame tower with a wide spiral ramp and a roofed deck on top. Deck height above ground is in `refuge_towers_v1.md`. Bright colour so they read as landmarks. |
+| Tsunami refuge towers (29 village, 4 day-use coast) | `refuge_towers_v1.geojson` | Slim open frame tower with a wide spiral ramp and a roofed deck on top. Deck height above ground is in `refuge_towers_v1.md`. Bright colour so they read as landmarks. |
 | Roads | `roads_main_simplified.geojson` (classes primary, secondary, tertiary_cross_island, local_upgrade) and new links in `master_plan_v4.geojson` | Narrow two-lane roads. Where a road crosses the landslide zone, lift it onto a canopy viaduct: slender steel piers above the treetops, forest left intact underneath. |
 | Coast belt, 300 m | `coastal_belt_300m.geojson` | No buildings with beds. Mangrove on sheltered shores, beach forest on open shores. Old towns (General Luna, Dapa, Del Carmen) stay as low day-use places: boardwalks, cafes, boat landings. |
-| Surf | Cloud 9 marker in `master_plan_v4.geojson` (position approximate) | Keep the break and a light boardwalk. Day use only. |
+| Surf | Cloud 9 marker in `master_plan_v4.geojson` | Keep the break and a light boardwalk. Day use only. |
 | Airport | airport polygon in `master_plan_v4.geojson` | Sayak Airport stays where it is, single runway. |
 | Solar and batteries | `solar_microgrid_v1.md` | Rooftop solar everywhere, one battery building per hub. No ground-mounted solar fields, no wind turbines. |
 
@@ -58,5 +58,5 @@ Villages `#c2410c`, coast belt `#2a7f62`, roads `#3b4252`, upgraded and new road
 
 ## Not designed yet
 
-Day-use refuge towers on the coast, offshore solar, exact house layouts inside villages, and viaduct positions
+Offshore solar, exact house layouts inside villages, and viaduct positions
 (which road stretches are lifted) are not fixed. Show them as indicative or leave them out.

@@ -321,41 +321,47 @@
    "surface_elev_m": 7.4,
    "coast_km": 0.9,
    "pangeai_surface_elev_m": 8
-  }
- ],
- "day_use_towers": "not sited: the four approximate marker positions failed the PangeAI check (read_sites bfbed2e446e06c34): Cloud 9 and Dapa markers fall outside the boundary in the coastal flood zone, General Luna and Del Carmen markers fall in the wildfire zone. Needs confirmed positions.",
- "rejected_test_points": [
+  },
   {
    "id": "D01",
    "kind": "day-use coast refuge tower",
-   "place": "Cloud 9 surf (approx.)",
-   "lon": 126.166,
-   "lat": 9.812,
-   "note": "position approximate, to confirm"
+   "place": "Cloud 9 surf",
+   "lon": 126.16703,
+   "lat": 9.81005,
+   "pangeai_surface_elev_m": 11,
+   "wildfire_zone": true,
+   "note": "0.16 km inland of the break position"
   },
   {
    "id": "D02",
    "kind": "day-use coast refuge tower",
-   "place": "General Luna (approx.)",
-   "lon": 126.156,
-   "lat": 9.784,
-   "note": "position approximate, to confirm"
+   "place": "General Luna old town",
+   "lon": 126.15625,
+   "lat": 9.7831,
+   "pangeai_surface_elev_m": 7,
+   "wildfire_zone": true,
+   "note": "at the town centre"
   },
   {
    "id": "D03",
    "kind": "day-use coast refuge tower",
-   "place": "Dapa port (approx.)",
-   "lon": 126.05,
-   "lat": 9.755,
-   "note": "position approximate, to confirm"
+   "place": "Dapa port town",
+   "lon": 126.05205,
+   "lat": 9.75705,
+   "pangeai_surface_elev_m": 4,
+   "wildfire_zone": true,
+   "note": "at the town centre"
   },
   {
    "id": "D04",
    "kind": "day-use coast refuge tower",
-   "place": "Del Carmen (approx.)",
-   "lon": 125.972,
-   "lat": 9.871,
-   "note": "position approximate, to confirm"
+   "place": "Del Carmen old town",
+   "lon": 125.9712,
+   "lat": 9.87024,
+   "pangeai_surface_elev_m": 15,
+   "wildfire_zone": true,
+   "note": "at the town centre"
   }
- ]
+ ],
+ "day_use_towers": "sited 2026-12-05, see towers D01-D04. Town centres = densest 500 m window of the built_surface band in export_grid 57c7b1a4a9f46a7e; Cloud 9 break position from wannasurf.com (9 48.634 N, 126 10.102 E, marked approximate there). All four are outside coastal flood, river flood and landslide zones but INSIDE the wildfire zone (WUI interface), read_sites b9cda6697c1ddf39. Nearest ground outside all zones is 0.4 to 1.4 km away, too far for a 10 minute warning."
 }

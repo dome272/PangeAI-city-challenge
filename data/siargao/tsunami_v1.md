@@ -61,7 +61,7 @@ village sites are mostly forest, so real ground is lower than these values, poss
 
 ## Update: refuge towers placed
 
-29 village refuge towers are placed and checked, see [refuge_towers_v1.md](refuge_towers_v1.md). Day-use coast towers are still not sited.
+29 village refuge towers are placed and checked, see [refuge_towers_v1.md](refuge_towers_v1.md). Four day-use coast towers are placed too.
 
 ## Open
 
