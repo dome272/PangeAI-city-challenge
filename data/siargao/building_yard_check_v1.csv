@@ -1,0 +1,28 @@
+site,kind,call_id,area_m2,landslide_share,wildfire_share,coastal_flood_share,river_flood_share,outside_boundary,land_cover_main,elevation_mean_m,slope_mean_deg,liquefaction
+Y-V01,workshop yard,a8338f3cdb586e73,3493,0,0,0,0,no,tree cover 100%,16.7,1.7,very high
+Y-V02,workshop yard,a8338f3cdb586e73,3516,0,0,0,0,no,tree cover 100%,13.7,2.6,high/very high
+Y-V03,workshop yard,a8338f3cdb586e73,3571,0,0,0,0,no,tree cover 100%,18.4,2.7,very high
+Y-V04,workshop yard,a8338f3cdb586e73,3455,0,0,0,0,no,tree cover 100%,19.8,1.6,very high
+Y-V05,workshop yard,a8338f3cdb586e73,3570,0,0,0,0,no,tree cover 100%,28.8,4.2,very high
+Y-V06,workshop yard,3ad2d3339f584bdf,3447,0,0,0,0,no,tree cover 100%,17.8,6.3,high/very high
+Y-V07,workshop yard,3ad2d3339f584bdf,3493,0,0,0,0,no,tree cover 100%,23.0,1.8,very high
+Y-V08,workshop yard,3ad2d3339f584bdf,3571,0,0,0,0,no,tree cover 100%,13.1,2.2,very high
+Y-V09,workshop yard,3ad2d3339f584bdf,3571,0,0,0,0,no,tree cover 100%,20.7,3.7,very high
+G1-V01,bamboo grove stage 1 (outline),ebe3096407465c13,98312,0,0.92,0,0,no,built-up 87%,16.9,,
+G1-V02,bamboo grove stage 1 (outline),ebe3096407465c13,108638,0,0.94,0.04,0,edge,built-up 84%,11.4,,
+G1-V03,bamboo grove stage 1 (outline),ebe3096407465c13,6126,0,1.00,0,0,no,built-up 92%,5.7,,
+G1-V04,bamboo grove stage 1 (outline),ebe3096407465c13,23840,0,0.84,0.02,0,edge,built-up 71%,6.0,,
+G1-V05,bamboo grove stage 1 (outline),ebe3096407465c13,22617,0,1.00,0,0,no,built-up 79%,53.0,,
+G1-V06,bamboo grove stage 1 (outline),ebe3096407465c13,71092,0,0.97,0,0,no,built-up 78%,8.4,,
+G1-V07,bamboo grove stage 1 (outline),97d4e8e650203193,28565,0,0.60,0,0,no,built-up 78%,27.2,,
+G1-V08,bamboo grove stage 1 (outline),97d4e8e650203193,6307,0,1.00,0,0,no,built-up 49% / tree 51%,5.5,,
+G1-V09,bamboo grove stage 1 (outline),97d4e8e650203193,15529,0,1.00,0,0,no,built-up 82%,7.7,,
+G2-V01,bamboo grove stage 2 option (outline),97d4e8e650203193,668798,0,0.82,0,0,no,grassland 84%,15.4,,
+G2-V02,bamboo grove stage 2 option (outline),97d4e8e650203193,13830,0,1.00,0,0,no,grassland 82%,10.1,,
+G2-V03,bamboo grove stage 2 option (outline),97d4e8e650203193,39303,0,0.88,0,0,no,grassland 77%,3.0,,
+G2-V04,bamboo grove stage 2 option (outline),51e2652ed4a1a81b,19715,0,0.50,0,0,no,grassland 63%,14.8,,
+G2-V05,bamboo grove stage 2 option (outline),51e2652ed4a1a81b,3335,0,1.00,0,0,no,grassland 62%,6.1,,
+G2-V06,bamboo grove stage 2 option (outline),51e2652ed4a1a81b,514763,0,0.89,0,0,edge,grassland 78%,5.6,,
+G2-V07,bamboo grove stage 2 option (outline),51e2652ed4a1a81b,2911,0,1.00,0,0,no,tree 46% / grassland 39%,32.4,,
+G2-V08,bamboo grove stage 2 option (outline),51e2652ed4a1a81b,22985,0,0.85,0,0,no,grassland 81%,2.5,,
+G2-V09,bamboo grove stage 2 option (outline),51e2652ed4a1a81b,159954,0,0.95,0,0,no,grassland 78%,5.4,,

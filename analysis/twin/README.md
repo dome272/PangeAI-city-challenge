@@ -21,7 +21,7 @@ Needs Python 3 with `numpy`, `scipy`, `rasterio`, `shapely`, `pillow`, `pyarrow`
 python3 analysis/twin/fetch_open_data.py ../work/raw      # elevation, land cover, satellite scenes
 python3 analysis/twin/fetch_overture.py  ../work/raw      # today's roads and buildings
 export TWIN_RAW=../work/raw TWIN_CACHE=../work/cache
-for s in s01_terrain s02_basemap_today s03_roads s04_villages s05_plan_basemap s06_buildings_today s07_pack; do
+for s in s01_terrain s02_basemap_today s03_roads s04_villages s05_plan_basemap s06_buildings_today s07_pack s09_yards; do
   python3 analysis/twin/$s.py
 done
 ```
@@ -38,6 +38,7 @@ The fetched rasters and the caches stay outside the repo. Only the packed result
 | `s04_villages.py` | village sites, shelters, towers and tower sizes, hubs from the plan | `villages.json`: lanes, 25,000 homes, hubs, shelters, towers with their decks |
 | `s05_plan_basemap.py` | land cover, coast belt, village layout, plan roads | `cover_today.png`, `cover_plan.png`, `zones.png`, `basemap_plan.webp` |
 | `s06_buildings_today.py` | Overture buildings | `buildings_today.json`: 36,636 boxes |
+| `s09_yards.py` | the plan's `building_yards_v1.json` / `.geojson`, `building_yard_check_v1.csv`, the call log | `yards.json`: bamboo groves as 20 m squares, the 9 building yards, their call-log rows. Run after `analysis/building_yards_v1.py`; does not touch `twin.json` |
 | `s07_pack.py` | PangeAI grid, plan files, both call logs | `twin.json`: hazard grid, plan features, every number and receipt the twin shows |
 
 `s07_pack.py` copies table numbers out of the plan's own markdown and JSON files and stops with an error if a number

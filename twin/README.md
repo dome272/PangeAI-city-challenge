@@ -61,6 +61,10 @@ Real data:
 - **Hazards, residents, buildings per cell**: PangeAI `export_grid 57c7b1a4a9f46a7e`, 100 m.
 - **The plan**: village sites, residents, hubs, 25 shelters, 33 refuge towers and the deck area each village tower
   needs, roads to keep, the 300 m coast belt, and residents and building footprint in each hazard zone.
+- **Building yards**: one bamboo and coconut workshop yard inside every village and bamboo groves on old settlement
+  land nearby, from [building_yards_v1.md](../data/siargao/building_yards_v1.md). Yards and grove outlines were checked
+  with PangeAI `read_sites`; click a yard for its card. Groves on grassland are an option, not decided: switch on
+  "Bamboo groves on grassland (option)" to see them.
 - **The early warning system**: the island's own design from
   [warning_system_v1.md](../data/siargao/warning_system_v1.md), not a PangeAI output. The twin reads its 96 points,
   placement rules, lead times, trigger levels and alarm timeline from the plan's files. The sensor points carry the
@@ -75,6 +79,7 @@ Illustration (also listed under **Sources** in the twin):
 - The warning system's device shapes, the exact spot of a device on its host building, the rings of the alarm drill
   (siren rings travel at the speed of sound and fade at the 1 km reach the plan assumes), the walkway lights and the
   way along the drawn lanes that their pulses run, and the speed of the drill.
+- In the building yards: sheds, tanks, beds and logs; in the bamboo groves, one drawn clump per 20 m square.
 - Deck height, pier spacing and ramps of the canopy viaducts. Which stretches are lifted is not illustration: a road
   is lifted wherever its 100 m cell has any landslide share in the PangeAI grid.
 - Today's buildings are one storey high, because the footprint data has no heights.
@@ -126,6 +131,7 @@ Stills from the fly-through:
 | `js/today.js` | Today's buildings |
 | `js/village.js`, `geom.js` | Homes, lanes, hubs, shelters, refuge towers |
 | `js/roads.js` | Today's roads, the plan network and the canopy viaducts |
+| `js/yards.js` | Building yards and bamboo groves, with their cards |
 | `js/warn.js`, `alarmfx.js` | The early warning system: sensors, sirens, pins, walkway lights, the alarm drill and its rings |
 | `js/world.js` | Puts it together, and the today / redesign switch |
 | `js/ui.js` | Panels, cards, receipts, sources, labels, picking |

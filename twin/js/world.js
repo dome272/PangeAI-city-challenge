@@ -7,6 +7,7 @@ import { buildVillages, refugeTower } from './village.js';
 import { buildRoads } from './roads.js';
 import { buildToday } from './today.js';
 import { buildWarning } from './warn.js';
+import { buildYards } from './yards.js';
 import { initUI } from './ui.js';
 import { initTour } from './tour.js';
 
@@ -48,6 +49,11 @@ export async function initWorld(app) {
   const villages = app.villages = buildVillages(app);
   app.plan.add(villages.group);
   app.picks.push(...villages.picks); app.labels.push(...villages.labels);
+
+  // redesign: a bamboo and coconut building yard in every village, bamboo groves nearby (data/siargao/building_yards_v1.md)
+  const yards = app.yards = await buildYards(app, villages);
+  app.plan.add(yards.group);
+  app.picks.push(...yards.picks); app.labels.push(...yards.labels);
 
   const roads = app.roads = buildRoads(app, villages.grow);
   app.plan.add(roads.plan);

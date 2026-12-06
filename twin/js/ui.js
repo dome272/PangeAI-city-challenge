@@ -73,6 +73,7 @@ export function initUI(app) {
     { id: 'reach', name: 'Tsunami refuge within a 400 m walk' },
     { id: 'warn', name: 'Warning system: sensors, sirens, lights' },
     { id: 'geo', name: 'Rock type, for shelter siting only', u: 'uGeoMix' },
+    { id: 'yard', name: 'Bamboo groves on grassland (option)' },
   ];
 
   // ------------------------------------------------------------------------------------------------ page skeleton
@@ -143,6 +144,7 @@ export function initUI(app) {
     if (state.layers.has('reach') && !reach) buildReach();
     if (reach) reach.visible = state.layers.has('reach') && state.scenario === 'plan';
     app.warn.setOn(state.layers.has('warn') && state.scenario === 'plan');
+    app.yards.setOption(state.layers.has('yard') && state.scenario === 'plan');
     for (const b of $('scenario').children) b.classList.toggle('on', b.dataset.s === state.scenario);
     legend();
   }
@@ -153,7 +155,9 @@ export function initUI(app) {
   ui.querySelectorAll('.hz input').forEach((el) => el.addEventListener('change', () => app.setHazard(el.closest('.hz').dataset.h, el.checked)));
   ui.querySelectorAll('.ly input').forEach((el) => el.addEventListener('change', () => {
     const id = el.closest('.ly').dataset.l;
-    if (id === 'warn' && el.checked) warnOn(); else app.setLayer(id, el.checked);        // the warning system belongs to the redesign
+    if (id === 'warn' && el.checked) warnOn();
+    else if (id === 'yard' && el.checked) { state.layers.add('yard'); if (state.scenario !== 'plan') app.setScenario('plan'); else sync(); }   // an option of the redesign
+    else app.setLayer(id, el.checked);        // the warning system belongs to the redesign
   }));
   function warnOn() { state.layers.add('warn'); if (state.scenario !== 'plan') app.setScenario('plan'); else sync(); }
 
@@ -213,6 +217,7 @@ export function initUI(app) {
       <p>Traced by hand from Fig. 1 of Pacle et al. 2026 ${outside('doi:10.5194/isprs-annals-X-5-W4-2025-353-2026', 'https://doi.org/10.5194/isprs-annals-X-5-W4-2025-353-2026')} ${own('data/siargao/geology_v1.md', 'method')}</p></div>`);
     if (state.layers.has('reach')) parts.push(`<div class="lg"><b>Tsunami refuge within a 400 m walk</b><div class="swatches"><span><i style="background:#fbbf24"></i>refuge tower</span><span><i style="background:#f87171"></i>raised shelter</span></div>
       <p>${F.tower_walk_rule} ${own('data/siargao/refuge_towers_v1.md', 'own rule')} PangeAI has no tsunami layer ${RULES}; the wave heights behind the rule (Mw 8.5: ${F.tsunami_mw85_m}, Mw 9.0: ${F.tsunami_mw90_m} on the modelled coast) are from Heidarzadeh et al. 2025 ${outside('doi:10.1016/j.oceaneng.2025.120985', 'https://doi.org/10.1016/j.oceaneng.2025.120985')}, read through a summary.</p></div>`);
+    if (state.layers.has('yard')) parts.push(`<div class="lg"><b>Bamboo groves</b><div class="swatches"><span><i style="background:#8fb85a"></i>on old settlement land (plan)</span><span><i style="background:#d6d08a"></i>on grassland (option, not decided)</span></div><p>${own('data/siargao/building_yards_v1.md', 'own rule')} ${chips(app.yards.D.checks.groves)} One clump per 20 m square is drawn ${DRAW}</p></div>`);
     if (state.layers.has('belt')) parts.push(`<div class="lg"><b>Coast belt, 300 m</b><p>${fact('Coastal belt (300 m)')}</p></div>`);
     $('legend').innerHTML = parts.join('');
     $('legend').classList.toggle('on', parts.length > 0);
@@ -512,6 +517,7 @@ export function initUI(app) {
     if (p.kind === 'shelter') { showShelter(p); mark(p.x, p.y, p.z, p.r + 8); }
     else if (p.kind === 'sensor') { showSensor(p); mark(p.x, p.y, p.z, Math.max(p.r, 5) + 5); }
     else if (p.kind === 'tower' || p.kind === 'daytower') { showTower(p); mark(p.x, p.y, p.z, 14); }
+    else if (p.kind === 'yard') { app.yards.show(p, { card, chips, own, outside, DRAW, num }); mark(p.x, p.y, p.z, p.r + 10); }
     else if (p.kind === 'hub' || p.kind === 'village') { showVillage(p.id); const v = VIL.find((q) => q.id === p.id); mark(v.hub.x, Y(v.hub.x, v.hub.z), v.hub.z, v.hub.r + 6); p = { ...p, x: v.hub.x, z: v.hub.z, y: Y(v.hub.x, v.hub.z), r: 260 }; }
     else if (p.kind === 'road') { showRoad(p.hit); mark(p.x, Y(p.x, p.z), p.z, 22); }
     else if (p.kind === 'belt') { showBelt(); mark(p.x, Math.max(Y(p.x, p.z), 0), p.z, 40); }
@@ -667,10 +673,12 @@ export function initUI(app) {
       <li>The warning system's device shapes, the exact spot of a device on its host building, the rings of the alarm drill (siren rings travel at the speed of sound and fade at the assumed reach), the walkway lights and the way along the drawn lanes that their pulses run, and the speed of the drill.</li>
       <li>${num(T.homes.homes_total)} homes is the count in the plan's house standard (a design proposal), shared between the villages by residents. It is not a PangeAI number.</li>
       <li>Viaduct deck height, pier spacing and ramps. Which stretches are lifted follows the landslide rule.</li>
+      <li>In the building yards: sheds, tanks, beds, logs and their layout; in the bamboo groves, the clumps (one per 20 m square). Where yards and groves are and every number on their cards are the plan's (building_yards_v1.md).</li>
       <li>Tree shapes and sizes, roof colours, the sea floor.</li></ul>
     <h3>Outside sources</h3><ul>
       <li>Rock types: Pacle, Arizala, Salisid, Cauba Jr. 2026, ISPRS Annals X-5/W4-2025, 353-359, doi:10.5194/isprs-annals-X-5-W4-2025-353-2026, CC BY 4.0, Fig. 1 traced by hand. Used for shelter siting only.</li>
-      <li>Tsunami heights: Heidarzadeh et al. 2025, Ocean Engineering 329, 120985. Read through a summary; not a PangeAI layer and not a scored number.</li></ul>
+      <li>Tsunami heights: Heidarzadeh et al. 2025, Ocean Engineering 329, 120985. Read through a summary; not a PangeAI layer and not a scored number.</li>
+      <li>Building yards: Bundi et al. 2024, Sustainability 16(2):498 (bamboo per CBF building, land per building a year); Malab et al. 2009, ACIAR PR129 (Bambusa blumeana clumps and harvest); FAO W7731E (coconut lumber per palm, saw kit); Rappler 2021 (palms felled by Odette in Caraga). Read through summaries; see building_yards_v1.md.</li></ul>
     <h3>Software</h3><p>three.js r170, MIT licence. Build scripts: <a href="${REPO}analysis/twin/README.md" target="_blank" rel="noopener">analysis/twin</a>.</p>`;
   $('src').onclick = () => { $('sources').classList.add('on'); $('drawer').classList.remove('on'); };
   window.addEventListener('keydown', (e) => {
@@ -695,7 +703,7 @@ export function initUI(app) {
     box.appendChild(el);
     return { ...l, el, shown: false, w: Math.max(l.text.length * 7.6 + 18, (l.sub || '').length * 5.6) };
   });
-  const rank = { village: 0, place: 1, warn: 2, raised: 3, under: 3, tower: 4 };
+  const rank = { village: 0, place: 1, warn: 2, raised: 3, under: 3, tower: 4, yard: 4 };
   labs.sort((a, b) => rank[a.kind] - rank[b.kind]);
   const v3 = new THREE.Vector3();
 
