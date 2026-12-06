@@ -39,7 +39,7 @@ Firefox or Safari). The page loads about 11 MB.
 Address-bar options: `?s=plan` opens on the redesign, `?h=all` (or `?h=slide,fire`) switches hazards on,
 `?l=vill,belt,reach,warn,move,boat,water,dark` switches map layers on, `?u=built` counts buildings instead of residents, `?drill=1` opens on
 the alarm drill, `?tour=0` starts the fly-through (`?tour=90` starts it at second 90), `?q=low` draws less for slow
-machines, `?ex=2` exaggerates heights (default is true scale), `?view=x,y,z,tx,ty,tz` opens on a camera position.
+machines, `?move=1` plays the move scene described below, `?ex=2` exaggerates heights (default is true scale), `?view=x,y,z,tx,ty,tz` opens on a camera position.
 
 ## What is real and what is drawn
 
@@ -129,6 +129,18 @@ view for a look around; **Resume**, or the space bar again, flies back to where 
 | 133 | Worst case 1: coastal flood, with the sea raised |
 | 141 to 174 | Back over the island: landslide, wildfire, heat, liquefaction, earthquake, one by one |
 | 174 | All six on |
+
+### The move, in one shot
+
+A 16 second scene made for the film, outside the 3-minute flight: `?move=1` in the address bar, or
+`twin.moveScene.start()` in the browser console. One slow camera move over the whole island with no cut. It opens on
+today's residents grid, cross-fades at second 4 to the same residents after the move, and switches the landslide and
+wildfire zones on at second 10. A click on the map or Esc ends it.
+
+The residents grid after the move is our own arithmetic, not a PangeAI layer: each village's residents are spread evenly
+over its site, the same measure the plan's zone counts use, and each 100 m cell gets the share of the site that falls
+inside it. It sums to the 108,183 residents of 2025. The map layer **Residents, 100 m grid** shows today's grid on
+**Today** and this one on **Redesign**.
 
 Stills from the fly-through:
 

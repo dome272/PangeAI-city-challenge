@@ -68,7 +68,7 @@ export function initUI(app) {
     { id: 'vill', name: 'Village sites', u: 'uVill' },
     { id: 'belt', name: 'Coast belt, 300 m: no beds', u: 'uBelt' },
     { id: 'bound', name: 'City boundary', u: 'uBound' },
-    { id: 'pop', name: 'Residents 2025, 100 m grid', u: 'uPop' },
+    { id: 'pop', name: 'Residents, 100 m grid: today or after the move', u: 'uPop' },
     { id: 'cover', name: 'Land cover, 10 m', u: 'uCover' },
     { id: 'reach', name: 'Tsunami refuge within a 400 m walk' },
     { id: 'warn', name: 'Warning system: sensors, sirens, lights' },
@@ -230,7 +230,7 @@ export function initUI(app) {
       <p>${cap(WL.result)} ${own('data/siargao/water_loop_v1.md', 'own sizing')} ${outside('PAGASA rainfall', WL.links.rain)}</p>
       <div class="btns"><button class="btn" data-act="watercard">All the numbers</button></div></div>`);
     if (state.hazards.has('flood')) parts.push(`<div class="lg"><b>Coastal flood</b><p>${HAZ[4].fact} ${HAZ[4].factSrc} The coloured zone is PangeAI's own ${GRID}.</p></div>`);
-    if (state.layers.has('pop')) parts.push(`<div class="lg"><b>Residents 2025</b><div class="swatches"><span><i style="background:#ffd933"></i>few</span><span><i style="background:#ff1a80"></i>many per 100 m cell</span></div><p>PangeAI population grid ${GRID}</p></div>`);
+    if (state.layers.has('pop')) parts.push(`<div class="lg"><b>${state.scenario === 'plan' ? 'Residents after the move' : 'Residents 2025'}</b><div class="swatches"><span><i style="background:#ffd933"></i>few</span><span><i style="background:#ff1a80"></i>many per 100 m cell</span></div><p>${state.scenario === 'plan' ? `The same ${num(T.stats.residents_2025)} residents, spread evenly over each village site ${own('data/siargao/README.md', 'own arithmetic')}` : `PangeAI population grid ${GRID}`}</p></div>`);
     if (state.layers.has('cover')) parts.push(`<div class="lg"><b>Land cover${state.scenario === 'plan' ? ', redesign' : ' today'}</b><div class="swatches">${COVER.slice(1, state.scenario === 'plan' ? 13 : 9).map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('')}</div>
       <p>ESA WorldCover 2021, 10 m ${open('ESA WorldCover')}${state.scenario === 'plan' ? '. Redesign classes follow the replanting rules ' + own('data/siargao/replanting_plan.md', 'plan rules') + ' and the drawn village layout ' + DRAW : ''}</p></div>`);
     if (state.layers.has('geo')) parts.push(`<div class="lg"><b>Rock type (used to site shelters, not as a hazard argument)</b><div class="swatches"><span><i style="background:#8cbff2"></i>Siargao Limestone</span><span><i style="background:#edcc73"></i>Quaternary Alluvium</span><span><i style="background:#73b373"></i>Dinagat Ophiolite</span><span><i style="background:#c78c59"></i>Sapao Formation</span></div>
@@ -530,7 +530,7 @@ export function initUI(app) {
     ];
     if (state.scenario === 'plan' && cp !== ct) rows.push({ k: 'Land cover, redesign', v: COVER[cp][0], src: own('data/siargao/replanting_plan.md', 'plan rules') + DRAW });
     if (inside) rows.push({ head: 'PangeAI 100 m cell', src: GRID },
-      { k: 'Residents 2025', v: num(app.gridTex.pop[i] / 10, 1) }, { k: 'Building footprint', v: `${num(app.gridTex.built[i])} m²` },
+      { k: 'Residents 2025', v: num(app.gridTex.pop[i] / 10, 1) }, ...(state.scenario === 'plan' ? [{ k: 'Residents after the move', v: `${num(app.gridTex.popPlan[i], 1)}, spread evenly over the village site`, src: own('data/siargao/README.md', 'own arithmetic') }] : []), { k: 'Building footprint', v: `${num(app.gridTex.built[i])} m²` },
       { k: 'Earthquake shaking', v: `${(L.pga_x100[i] / 100).toFixed(2)} g, 475-year` },
       { k: 'Liquefaction zone', v: `${pct(L.liq_zone)}${L.liq_vhigh[i] > 127 ? ', very high' : L.liq_high[i] > 127 ? ', high' : ''}` },
       { k: 'Landslide zone', v: pct(L.landslide) }, { k: 'Wildfire zone', v: pct(L.wildfire) }, { k: 'Coastal flood zone', v: pct(L.flood_coast) },
@@ -799,7 +799,7 @@ export function initUI(app) {
   $('src').onclick = () => { $('sources').classList.add('on'); $('drawer').classList.remove('on'); };
   window.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT' && e.target.type === 'text') return;
-    if (e.key === 'Escape') { $('drawer').classList.remove('on'); $('sources').classList.remove('on'); if (app.tour && app.tour.playing) app.tour.stop(); }
+    if (e.key === 'Escape') { $('drawer').classList.remove('on'); $('sources').classList.remove('on'); if (app.tour && app.tour.playing) app.tour.stop(); if (app.moveScene && app.moveScene.playing) app.moveScene.stop(); }
     else if (e.key === ' ' || e.code === 'Space') { if (app.tour && app.tour.playing) { e.preventDefault(); if (!e.repeat) app.tour.toggle(); } }
     else if (e.key === 't' || e.key === 'T') app.setScenario(state.scenario === 'plan' ? 'today' : 'plan');
     else if (e.key === 'h' || e.key === 'H') { if (state.hazards.size) state.hazards.clear(); else HAZ.forEach((h) => state.hazards.add(h.id)); sync(); }

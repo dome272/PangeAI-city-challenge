@@ -211,6 +211,7 @@ export function initTour(app, ui) {
     pause() { setPaused(true); }, resume() { setPaused(false); }, toggle() { setPaused(!tour.paused); },
     start(from = 0) {
       if (app.warn.drill.step >= 0) app.warn.drill.stop();
+      if (mv.playing) mv.stop();
       tour.t = from; tour.playing = true; shown = -1;
       clearPause();
       for (const e of ev) e.done = false;
@@ -235,7 +236,7 @@ export function initTour(app, ui) {
   pauseBtn.onclick = () => { pauseBtn.blur(); tour.toggle(); };
   // listening on the window, on the way down, so the view is already free when the map controls get the same event.
   // The map is the 3D view and the labels that float over it; buttons and panels are not the map.
-  const onMap = (e) => { if (e.target instanceof Element && e.target.closest('#view, #labels')) touch(); };
+  const onMap = (e) => { if (e.target instanceof Element && e.target.closest('#view, #labels')) { touch(); if (mv.playing) mv.stop(); } };
   window.addEventListener('pointerdown', onMap, true);
   window.addEventListener('wheel', onMap, { capture: true, passive: true });
   app.hooks.push((dt) => {
@@ -258,5 +259,50 @@ export function initTour(app, ui) {
     apply(Math.min(tour.t, END), false);
     if (tour.t >= END) tour.stop(true);
   });
+  // ---- the move, in one unbroken shot: residents today, the same residents after the move, then the two zones that
+  // siting avoids. Made for the film; it is not part of the 3-minute flight. twin.moveScene.start(), or ?move=1.
+  const MA = [[3500, 26000, 40000], [0, 0, 8000]], MB = [[5200, 23500, 36800], [250, 0, 8600]];
+  const MC = [
+    [0, `<b>Today.</b> ${num(T.stats.residents_2025)} residents. Every bright cell is a 100 m square where people live. ${ui.GRID}`],
+    [4, `<b>The move.</b> The same ${num(T.stats.residents_2025)} residents, in nine villages inland. ${ui.own('data/siargao/README.md', 'own arithmetic: spread evenly over each site')}`],
+    [10, `Landslide and wildfire zones on. Residents inside: ${today.Landslide} → ${plan.Landslide} and ${today.Wildfire} → ${plan.Wildfire}. ${ui.CHECK} ${ui.SITES}`],
+  ];
+  const mev = [
+    [0, () => { app.warn.alarm(false); app.state.hazards.clear(); for (const l of ['vill', 'belt', 'cover', 'reach', 'geo', 'warn', 'move', 'boat', 'water', 'yard', 'dark']) app.state.layers.delete(l); app.setLayer('bound', true); app.setLayer('pop', true); app.setScenario('today', true); }],
+    [4, (i) => app.setScenario('plan', i)],
+    [10, () => { app.setHazard('slide', true); app.setHazard('fire', true); }],
+  ].map(([t, fn]) => ({ t, fn, done: false }));
+  let mshown = -1;
+  function mapply(t, instant) {
+    for (const e of mev) if (!e.done && e.t <= t) { e.fn(instant); e.done = true; }
+    const u = Math.min(1, t / mv.END), k = u * u * (3 - 2 * u), mix = (a, b) => a.map((v, j) => v + (b[j] - v) * k);
+    setCam(mix(MA[0], MB[0]), mix(MA[1], MB[1]));
+    let c = -1;
+    while (c + 1 < MC.length && t >= MC[c + 1][0]) c++;
+    if (c !== mshown) { mshown = c; cap.innerHTML = `${MC[c][1]}<div id="tourbar"><i></i></div>`; }
+    cap.querySelector('#tourbar i').style.width = `${(u * 100).toFixed(1)}%`;
+  }
+  const mv = app.moveScene = {
+    playing: false, t: 0, END: 16,
+    start(from = 0) {
+      if (tour.playing) tour.stop(false);
+      if (app.warn.drill.step >= 0) app.warn.drill.stop();
+      mv.t = from; mv.playing = true; mshown = -1;
+      for (const e of mev) e.done = false;
+      document.body.classList.add('touring', 'moving'); cap.classList.add('on');
+      app.controls.enabled = false;
+      mapply(from, true);
+    },
+    // it ends on its last picture: zones on, residents after the move, and the controls handed back
+    stop() { mv.playing = false; document.body.classList.remove('touring', 'moving'); cap.classList.remove('on'); app.controls.enabled = true; },
+    seek(t) { mv.start(t); mv.playing = false; app.settle(); },
+  };
+  app.hooks.push((dt) => {
+    if (!mv.playing) return;
+    mv.t += dt;
+    mapply(Math.min(mv.t, mv.END), false);
+    if (mv.t >= mv.END + 2) mv.stop();
+  });
+  if (app.params.has('move')) setTimeout(() => mv.start(parseFloat(app.params.get('move')) || 0), 600);
   if (app.params.has('tour')) setTimeout(() => tour.start(parseFloat(app.params.get('tour')) || 0), 600);
 }

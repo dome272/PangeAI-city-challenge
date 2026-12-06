@@ -35,7 +35,7 @@ async function boot() {
   sun.position.copy(SUN).multiplyScalar(1000);
   scene.add(sun);
 
-  const gridTex = buildGridTextures(data.twin.grid);
+  const gridTex = buildGridTextures(data.twin.grid, data.villages.villages);
   const terrain = buildTerrain(data, gridTex);
   scene.add(terrain.group);
   const water = buildWater(data);
