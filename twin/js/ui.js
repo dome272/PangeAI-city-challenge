@@ -73,6 +73,7 @@ export function initUI(app) {
     { id: 'reach', name: 'Tsunami refuge within a 400 m walk' },
     { id: 'warn', name: 'Warning system: sensors, sirens, lights' },
     { id: 'move', name: 'Bike paths, e-bikes, charging' },
+    { id: 'boat', name: 'Electric bancas and solar docks' },
     { id: 'water', name: 'Water loop: cisterns and wetland parks' },
     { id: 'geo', name: 'Rock type, for shelter siting only', u: 'uGeoMix' },
   ];
@@ -147,6 +148,7 @@ export function initUI(app) {
     if (reach) reach.visible = state.layers.has('reach') && state.scenario === 'plan';
     app.warn.setOn(state.layers.has('warn') && state.scenario === 'plan');
     app.mobility.setOn(state.layers.has('move') && state.scenario === 'plan');
+    app.boats.setOn(state.layers.has('boat') && state.scenario === 'plan');
     app.waterloop.setOn(state.layers.has('water') && state.scenario === 'plan');
     for (const b of $('scenario').children) b.classList.toggle('on', b.dataset.s === state.scenario);
     legend();
@@ -160,9 +162,11 @@ export function initUI(app) {
     const id = el.closest('.ly').dataset.l;
     if (id === 'warn' && el.checked) warnOn();        // the warning system, the bike network and the water loop belong to the redesign
     else if (id === 'move' && el.checked) { state.layers.add('move'); if (state.scenario !== 'plan') app.setScenario('plan'); else sync(); }
+    else if (id === 'boat' && el.checked) boatOn();
     else if (id === 'water' && el.checked) waterOn();
     else app.setLayer(id, el.checked);
   }));
+  function boatOn() { state.layers.add('boat'); if (state.scenario !== 'plan') app.setScenario('plan'); else sync(); }        // boats belong to the redesign too
   function warnOn() { state.layers.add('warn'); if (state.scenario !== 'plan') app.setScenario('plan'); else sync(); }
   function waterOn() { state.layers.add('water'); if (state.scenario !== 'plan') app.setScenario('plan'); else sync(); }
 
@@ -214,6 +218,7 @@ export function initUI(app) {
   function legend() {
     const parts = [];
     if (state.layers.has('warn')) parts.push(warnLegend());
+    if (state.layers.has('boat')) parts.push(app.boats.legend(BH));
     if (state.layers.has('water')) parts.push(`<div class="lg"><b>Water loop: rain to tap</b><div class="swatches"><span><i style="background:#5ab0ff"></i>cistern under the hub square</span><span><i style="background:#5ad1e6"></i>wetland park</span><span><i style="background:#9ad37a"></i>used water to the wetland</span></div>
       <p>${cap(WL.result)} ${own('data/siargao/water_loop_v1.md', 'own sizing')} ${outside('PAGASA rainfall', WL.links.rain)}</p>
       <div class="btns"><button class="btn" data-act="watercard">All the numbers</button></div></div>`);
@@ -238,11 +243,14 @@ export function initUI(app) {
     if (!t) return;
     if (t.dataset.act === 'drill') { const d = app.warn.drill; if (d.step >= 0) d.stop(); else d.start(); }
     else if (t.dataset.act === 'warncard') showWarning();
+    else if (t.dataset.act === 'boatcard') showBoats();
     else if (t.dataset.act === 'watercard') showWater(null);
   });
 
   // ------------------------------------------------------------------------------------------------- info cards
   let selected = null;
+  const BH = { own, outside, chips, num, DRAW };                     // receipt chips for the boats module (boats.js)
+  function showBoats() { if (!state.layers.has('boat')) boatOn(); selected = { kind: 'boats' }; marker.visible = false; card(app.boats.card(selected, BH)); }
   const cardEl = $('card');
   function card({ kicker, title, sub, lead = '', rows = [], notes = [], extra = '', closable = true }) {
     cardEl.innerHTML = `<div class="card-head"><div><div class="kicker">${kicker}</div><h2>${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}</div>${closable ? '<button class="x" data-act="close" title="Back to the overview">×</button>' : ''}</div>${lead}
@@ -598,6 +606,7 @@ export function initUI(app) {
     else if (p.kind === 'sensor') { showSensor(p); mark(p.x, p.y, p.z, Math.max(p.r, 5) + 5); }
     else if (p.kind === 'tower' || p.kind === 'daytower') { showTower(p); mark(p.x, p.y, p.z, 14); }
     else if (p.kind === 'farm') { app.farms.show(p, { card, chips, own, outside, DRAW, num }); mark(p.x, p.top, p.z, p.r); }
+    else if (p.kind === 'dock' || p.kind === 'ferry') { selected = p; card(app.boats.card(p, BH)); mark(p.x, Math.max(Y(p.x, p.z), 0), p.z, p.r); }
     else if (p.kind === 'wetland' || p.kind === 'cistern') { showWater(p.village); mark(p.x, p.y, p.z, p.kind === 'wetland' ? p.r : 12); }
     else if (p.kind === 'hub' || p.kind === 'village') { showVillage(p.id); const v = VIL.find((q) => q.id === p.id); mark(v.hub.x, Y(v.hub.x, v.hub.z), v.hub.z, v.hub.r + 6); p = { ...p, x: v.hub.x, z: v.hub.z, y: Y(v.hub.x, v.hub.z), r: 260 }; }
     else if (p.kind === 'station') { showStation(p); mark(p.x, p.y, p.z, p.r + 6); }
@@ -618,6 +627,7 @@ export function initUI(app) {
     if (t.dataset.unit) setUnit(t.dataset.unit);
     else if (t.dataset.act === 'close') overview();
     else if (t.dataset.act === 'warn') { warnOn(); showWarning(); }
+    else if (t.dataset.act === 'boatcard') showBoats();
     else if (t.dataset.act === 'water' || t.dataset.act === 'watermap') { waterOn(); showWater(null); }
     else if (t.dataset.act === 'warnmap') { warnOn(); showWarning(); app.home(); }
     else if (t.dataset.act === 'drill') { warnOn(); showWarning(); app.warn.drill.start(); }
@@ -665,7 +675,7 @@ export function initUI(app) {
     if (planOn) {
       let best = null, bt = g ? g.t + 30 : 1e9;
       for (const p of app.picks) {
-        if (p.kind === 'hub' || p.kind === 'sirenpin' || (p.kind === 'sensor' && !pinsOn)) continue;
+        if (p.kind === 'hub' || p.kind === 'sirenpin' || (p.kind === 'sensor' && !pinsOn) || ((p.kind === 'dock' || p.kind === 'ferry') && !app.boats.on)) continue;
         const R = Math.max(p.r * 0.8, p.h / 2), ox = o.x - p.x, oy = o.y - (p.y + p.h / 2), oz = o.z - p.z;
         const b = ox * d.x + oy * d.y + oz * d.z, disc = b * b - (ox * ox + oy * oy + oz * oz - R * R);
         if (disc < 0) continue;
@@ -792,7 +802,7 @@ export function initUI(app) {
     box.appendChild(el);
     return { ...l, el, shown: false, w: Math.max(l.text.length * 7.6 + 18, (l.sub || '').length * 5.6) };
   });
-  const rank = { village: 0, place: 1, warn: 2, move: 2, water: 2, raised: 3, under: 3, tower: 4, farm: 4 };
+  const rank = { village: 0, place: 1, warn: 2, move: 2, boat: 2, water: 2, raised: 3, under: 3, tower: 4, farm: 4 };
   labs.sort((a, b) => rank[a.kind] - rank[b.kind]);
   const v3 = new THREE.Vector3();
 
@@ -833,6 +843,7 @@ export function initUI(app) {
         else if (l.kind === 'place') show = d < 60000 && d > 700;
         else if (l.kind === 'warn') show = planOn && app.warn.on && d < 14000;
         else if (l.kind === 'move') show = planOn && app.mobility.on && d < 9000;
+        else if (l.kind === 'boat') show = planOn && app.boats.on && d < 30000;
         else if (l.kind === 'water') show = planOn && app.waterloop.on && d < 16000;
         else show = planOn && d < 2400;
         if (show) { v3.set(l.x, l.y, l.z).project(app.camera); show = v3.z < 1 && Math.abs(v3.x) < 1.02 && Math.abs(v3.y) < 1.02; }

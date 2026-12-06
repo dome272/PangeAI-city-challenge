@@ -1,6 +1,6 @@
 // The rain-to-tap water loop of the redesign: a cistern under every village hub and a constructed wetland park below
 // every village. Sizes, sites and the PangeAI check come from the plan's data/siargao/water_loop_v1.* (packed into
-// data/water.json by analysis/twin/s10_water.py). Illustration, made only for the drawing: the pattern of reed beds and
+// data/water.json by analysis/twin/s11_water.py). Illustration, made only for the drawing: the pattern of reed beds and
 // open water inside each wetland, the bank path, the pump house, and the flow lines between hub and wetland.
 import * as THREE from 'three';
 import { Y, pointInRing } from './geo.js';

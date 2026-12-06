@@ -79,7 +79,7 @@ export async function loadAll(onProgress, maxTex) {
   out.texToday = await texture(raw['basemap_today.webp'], 'image/webp', maxTex);
   out.texPlan = await texture(raw['basemap_plan.webp'], 'image/webp', maxTex);
   out.buildings = new Float32Array(b64bytes(text('buildings_today.json').data_b64).buffer);
-  out.water = text('water.json');                              // water loop (analysis/twin/s10_water.py); its receipts join the list
+  out.water = text('water.json');                              // water loop (analysis/twin/s11_water.py); its receipts join the list
   for (const c of out.water.calls) if (!out.twin.call_log.some((x) => x.call_id === c.call_id)) out.twin.call_log.push(c);
   onProgress(1);
   return out;
