@@ -62,6 +62,9 @@ Real data:
 - **Hazards, residents, buildings per cell**: PangeAI `export_grid 57c7b1a4a9f46a7e`, 100 m.
 - **The plan**: village sites, residents, hubs, 25 shelters, 33 refuge towers and the deck area each village tower
   needs, roads to keep, the 300 m coast belt, and residents and building footprint in each hazard zone.
+- **Farms**: the farm land next to each village and one raised farm mound per village, from
+  [farms_v1.md](../data/siargao/farms_v1.md). Where they are, the mound heights and top sizes are the plan's; the mound
+  points and farm land were checked with PangeAI `read_sites`. Click a mound for its card.
 - **The early warning system**: the island's own design from
   [warning_system_v1.md](../data/siargao/warning_system_v1.md), not a PangeAI output. The twin reads its 96 points,
   placement rules, lead times, trigger levels and alarm timeline from the plan's files. The sensor points carry the
@@ -81,6 +84,7 @@ Illustration (also listed under **Sources** in the twin):
   [mobility_v1.md](../data/siargao/mobility_v1.md).
 - Deck height, pier spacing and ramps of the canopy viaducts. Which stretches are lifted is not illustration: a road
   is lifted wherever its 100 m cell has any landslide share in the PangeAI grid.
+- On the farm mounds: barn, solar roof, water tank, seed beds, ramp and animals, and the crop rows on the farm land.
 - Today's buildings are one storey high, because the footprint data has no heights.
 - The sea floor. There is no depth data in the toolkit, so it is a gentle drawn slope.
 - Tree shapes and sizes.
@@ -130,6 +134,7 @@ Stills from the fly-through:
 | `js/today.js` | Today's buildings |
 | `js/village.js`, `geom.js` | Homes, lanes, hubs, shelters, refuge towers |
 | `js/roads.js` | Today's roads, the plan network and the canopy viaducts |
+| `js/farm.js` | Farm land and the raised farm mounds (animal refuges with a solar roof), with their cards |
 | `js/warn.js`, `alarmfx.js` | The early warning system: sensors, sirens, pins, walkway lights, the alarm drill and its rings |
 | `js/world.js` | Puts it together, and the today / redesign switch |
 | `js/ui.js` | Panels, cards, receipts, sources, labels, picking |

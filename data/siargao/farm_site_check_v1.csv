@@ -1,0 +1,19 @@
+site,call_id,elevation_m,slope_deg,land_cover,landslide_zone_share,wildfire_zone_share,flood_coast_zone_share,flood_river_zone_share,liquefaction,area_m2_simplified
+M-V01,a7fe0de554afd196,32,1.9,cropland,0,0,0,0,very high,
+M-V02,a7fe0de554afd196,4,6.8,grassland,0,0,0,0,very high,
+M-V03,a7fe0de554afd196,1,1.4,cropland,0,0,0,0,very high,
+M-V04,a7fe0de554afd196,3,3.8,grassland,0,0,0,0,very high,
+M-V05,a7fe0de554afd196,12,1.4,cropland,0,0,0,0,very high,
+M-V06,a7fe0de554afd196,16,1.0,cropland,0,0,0,0,very high,
+M-V07,44bf9cc4b1b72a4b,3,0.0,grassland,0,0,0,0,very high,
+M-V08,44bf9cc4b1b72a4b,2,0.0,grassland,0,0,0,0,very high,
+M-V09,44bf9cc4b1b72a4b,11,0.0,cropland,0,0,0,0,high,
+F-V01,362f3d792cb2ee87,mean 15.7 (1-37),,grass 53% crop 35% tree 12%,0,0.0003,0,0,,625611
+F-V02,362f3d792cb2ee87,mean 4.0 (3-8),,grass 61% tree 25% built 15%,0,0,0,0,,6005
+F-V03,362f3d792cb2ee87,mean 2.2 (1-11),,crop 57% grass 29% tree 12% water 2%,0,0,0,0,,95103
+F-V04,362f3d792cb2ee87,mean 3.7 (1-15),,grass 50% crop 36% tree 14%,0,0,0,0,,185605
+F-V05,362f3d792cb2ee87,mean 8.5 (2-105),,crop 69% grass 15% tree 17%,0.0013,0,0,0,,679866
+F-V06,362f3d792cb2ee87,mean 11.4 (1-26),,grass 70% crop 18% tree 12%,0,0,0,0,,216308
+F-V07,ab3e7284a75c8816,mean 6.9 (1-27),,grass 57% crop 21% tree 17% built 2% water 2%,0,0,0,0,,51067
+F-V08,ab3e7284a75c8816,mean 1.6 (1-6),,crop 45% grass 44% tree 10% water 1%,0,0,0,0,,616341
+F-V09,ab3e7284a75c8816,mean 7.7 (1-13),,crop 63% grass 28% tree 8% built 1%,0,0,0,0,,319237

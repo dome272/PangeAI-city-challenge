@@ -21,7 +21,7 @@ Needs Python 3 with `numpy`, `scipy`, `rasterio`, `shapely`, `pillow`, `pyarrow`
 python3 analysis/twin/fetch_open_data.py ../work/raw      # elevation, land cover, satellite scenes
 python3 analysis/twin/fetch_overture.py  ../work/raw      # today's roads and buildings
 export TWIN_RAW=../work/raw TWIN_CACHE=../work/cache
-for s in s01_terrain s02_basemap_today s03_roads s04_villages s05_plan_basemap s06_buildings_today s07_pack s08_mobility; do
+for s in s01_terrain s02_basemap_today s03_roads s04_villages s05_plan_basemap s06_buildings_today s07_pack s08_mobility s09_farms; do
   python3 analysis/twin/$s.py
 done
 ```
@@ -38,6 +38,7 @@ The fetched rasters and the caches stay outside the repo. Only the packed result
 | `s04_villages.py` | village sites, shelters, towers and tower sizes, hubs from the plan | `villages.json`: lanes, 25,000 homes, hubs, shelters, towers with their decks |
 | `s05_plan_basemap.py` | land cover, coast belt, village layout, plan roads | `cover_today.png`, `cover_plan.png`, `zones.png`, `basemap_plan.webp` |
 | `s06_buildings_today.py` | Overture buildings | `buildings_today.json`: 36,636 boxes |
+| `s09_farms.py` | the plan's `farms_v1.json` / `.geojson`, `cover_today.png`, the call log | `farms.json`: farm land as 20 m squares, the 9 farm mounds, their call-log rows. Run after `analysis/farms_v1.py`; does not touch `twin.json` |
 | `s07_pack.py` | PangeAI grid, plan files, both call logs | `twin.json`: hazard grid, plan features, every number and receipt the twin shows |
 | `s08_mobility.py` | `roads.json`, `villages.json`, `twin.json`, PangeAI grid | `mobility.json`: bike paths, village bike lanes, stations and their hazard check. Also writes `data/siargao/mobility_v1.json` and `.geojson`, the only plan files a twin step writes ([mobility_v1.md](../../data/siargao/mobility_v1.md)) |
 

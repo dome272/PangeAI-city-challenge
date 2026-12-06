@@ -1,0 +1,192 @@
+{
+ "rule": "Farms v1: fields, pasture and one raised farm mound (animal refuge) per village.\n\nRules (our own, stated in data/siargao/farms_v1.md):\n  farm land  = open land today (ESA WorldCover 2021 grassland or cropland, read from the twin's 10 m cover raster\n               twin/data/cover_today.png built by analysis/twin/s05_plan_basemap.py), on 100 m PangeAI cells outside the\n               landslide, wildfire and coastal flood zones (export_grid 57c7b1a4a9f46a7e, zone rules list_layers\n               a453cb4bd9b84973), outside the 300 m coast belt and the village sites, within 3 km of the village it\n               serves (each pixel goes to its nearest village). Patches under 0.5 ha are dropped. No forest is cleared.\n  upland     = farm land on cells at or above 20 m (the plan's tsunami refuge line, tsunami_v1.md). Livestock grazes here\n               where it exists.\n  mound      = one raised earthen farm mound per village (after the Bangladesh 'killa'), on the highest farm-land pixel\n               that leaves room for a full-size mound (else the pixel furthest from the patch edge). Height = 20 m minus\n               ground, kept between 5 m (the low end of Dominic's 5-10 m idea) and 15 m (Banglapedia: killas are\n               'usually 10 to 15m high'). Top 100 m x 100 m where the patch allows (Dialogue Earth's large killa: 100 m x 100 m, about\n               4 m high, 300-400 livestock); smaller where it does not, but never under 25 m (Banglapedia: top 9-25 m).\n               Side slope 1:2 (illustration).\nGround height at each mound is the PangeAI read_sites point value (30 m DEM, farm_site_check_v1.csv, call_ids\na7fe0de554afd196 and 44bf9cc4b1b72a4b) once that check exists; before it, the 100 m grid cell mean is used to pick the spot.\nOutput: data/siargao/farms_v1.json, data/siargao/farms_v1.geojson",
+ "grid_call_id": "57c7b1a4a9f46a7e",
+ "villages": [
+  {
+   "village": "V01",
+   "residents": 62345,
+   "farm_ha": 74.41,
+   "grass_ha": 44.6,
+   "crop_ha": 29.81,
+   "upland_ha": 29.76,
+   "mound": {
+    "lon": 126.03929,
+    "lat": 9.89654,
+    "ground_m": 32.0,
+    "ground_source": "read_sites a7fe0de554afd196",
+    "height_m": 5.0,
+    "top_m": 100.0,
+    "top_elev_m": 37.0,
+    "coast_km": 3.9,
+    "fits_patch": true,
+    "reaches_refuge_line": true
+   }
+  },
+  {
+   "village": "V02",
+   "residents": 13559,
+   "farm_ha": 0.53,
+   "grass_ha": 0.53,
+   "crop_ha": 0.0,
+   "upland_ha": 0.0,
+   "mound": {
+    "lon": 125.98388,
+    "lat": 9.88304,
+    "ground_m": 4.0,
+    "ground_source": "read_sites a7fe0de554afd196",
+    "height_m": 15.0,
+    "top_m": 25.0,
+    "top_elev_m": 19.0,
+    "coast_km": 0.7,
+    "fits_patch": false,
+    "reaches_refuge_line": false
+   }
+  },
+  {
+   "village": "V03",
+   "residents": 7321,
+   "farm_ha": 12.35,
+   "grass_ha": 4.16,
+   "crop_ha": 8.19,
+   "upland_ha": 0.0,
+   "mound": {
+    "lon": 126.10346,
+    "lat": 9.90679,
+    "ground_m": 1.0,
+    "ground_source": "read_sites a7fe0de554afd196",
+    "height_m": 15.0,
+    "top_m": 81.0,
+    "top_elev_m": 16.0,
+    "coast_km": 1.3,
+    "fits_patch": true,
+    "reaches_refuge_line": false
+   }
+  },
+  {
+   "village": "V04",
+   "residents": 6448,
+   "farm_ha": 20.12,
+   "grass_ha": 11.47,
+   "crop_ha": 8.65,
+   "upland_ha": 0.0,
+   "mound": {
+    "lon": 126.10996,
+    "lat": 9.88887,
+    "ground_m": 3.0,
+    "ground_source": "read_sites a7fe0de554afd196",
+    "height_m": 15.0,
+    "top_m": 100.0,
+    "top_elev_m": 18.0,
+    "coast_km": 0.7,
+    "fits_patch": true,
+    "reaches_refuge_line": false
+   }
+  },
+  {
+   "village": "V05",
+   "residents": 5049,
+   "farm_ha": 72.9,
+   "grass_ha": 13.82,
+   "crop_ha": 59.08,
+   "upland_ha": 1.23,
+   "mound": {
+    "lon": 126.05979,
+    "lat": 9.99162,
+    "ground_m": 12.0,
+    "ground_source": "read_sites a7fe0de554afd196",
+    "height_m": 8.0,
+    "top_m": 100.0,
+    "top_elev_m": 20.0,
+    "coast_km": 2.9,
+    "fits_patch": true,
+    "reaches_refuge_line": true
+   }
+  },
+  {
+   "village": "V06",
+   "residents": 3670,
+   "farm_ha": 29.81,
+   "grass_ha": 24.79,
+   "crop_ha": 5.02,
+   "upland_ha": 1.87,
+   "mound": {
+    "lon": 126.02296,
+    "lat": 9.86671,
+    "ground_m": 16.0,
+    "ground_source": "read_sites a7fe0de554afd196",
+    "height_m": 5.0,
+    "top_m": 100.0,
+    "top_elev_m": 21.0,
+    "coast_km": 1.6,
+    "fits_patch": true,
+    "reaches_refuge_line": true
+   }
+  },
+  {
+   "village": "V07",
+   "residents": 4094,
+   "farm_ha": 6.13,
+   "grass_ha": 4.2,
+   "crop_ha": 1.93,
+   "upland_ha": 0.09,
+   "mound": {
+    "lon": 126.10554,
+    "lat": 9.91271,
+    "ground_m": 3.0,
+    "ground_source": "read_sites 44bf9cc4b1b72a4b",
+    "height_m": 15.0,
+    "top_m": 60.0,
+    "top_elev_m": 18.0,
+    "coast_km": 0.9,
+    "fits_patch": true,
+    "reaches_refuge_line": false
+   }
+  },
+  {
+   "village": "V08",
+   "residents": 3085,
+   "farm_ha": 69.79,
+   "grass_ha": 36.56,
+   "crop_ha": 33.23,
+   "upland_ha": 0.0,
+   "mound": {
+    "lon": 126.07296,
+    "lat": 9.93746,
+    "ground_m": 2.0,
+    "ground_source": "read_sites 44bf9cc4b1b72a4b",
+    "height_m": 15.0,
+    "top_m": 100.0,
+    "top_elev_m": 17.0,
+    "coast_km": 2.6,
+    "fits_patch": true,
+    "reaches_refuge_line": false
+   }
+  },
+  {
+   "village": "V09",
+   "residents": 2612,
+   "farm_ha": 37.18,
+   "grass_ha": 11.19,
+   "crop_ha": 25.99,
+   "upland_ha": 0.0,
+   "mound": {
+    "lon": 126.06079,
+    "lat": 9.87512,
+    "ground_m": 11.0,
+    "ground_source": "read_sites 44bf9cc4b1b72a4b",
+    "height_m": 9.0,
+    "top_m": 100.0,
+    "top_elev_m": 20.0,
+    "coast_km": 1.0,
+    "fits_patch": true,
+    "reaches_refuge_line": true
+   }
+  }
+ ],
+ "total": {
+  "farm_ha": 323.22,
+  "grass_ha": 151.32,
+  "crop_ha": 171.9,
+  "upland_ha": 32.95
+ }
+}
