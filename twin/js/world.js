@@ -7,6 +7,7 @@ import { buildVillages, refugeTower } from './village.js';
 import { buildRoads } from './roads.js';
 import { buildToday } from './today.js';
 import { buildWarning } from './warn.js';
+import { buildMobility } from './mobility.js';
 import { initUI } from './ui.js';
 import { initTour } from './tour.js';
 
@@ -52,6 +53,11 @@ export async function initWorld(app) {
   const roads = app.roads = buildRoads(app, villages.grow);
   app.plan.add(roads.plan);
   app.scene.add(roads.today, roads.always);
+
+  // redesign: bike paths beside the plan roads, bike lanes in the villages, e-bike and charging stations
+  const mobility = app.mobility = buildMobility(app, villages);
+  app.plan.add(mobility.group);
+  app.picks.push(...mobility.picks); app.labels.push(...mobility.labels);
 
   const b = new Builder(), glow = new Builder();
   for (const t of T.day_use_towers) {
