@@ -13,13 +13,577 @@
  },
  "points": [
   {
+   "id": "LS-Cookie-1",
+   "kind": "slope_station",
+   "lon": 126.0206,
+   "lat": 9.93103,
+   "pangeai_elev_m": 70,
+   "pangeai_slope_deg": 31.1,
+   "landslide_zone": true,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "5ae5236b36a8a0f1",
+   "village": "Cookie",
+   "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "LS-Cookie-2",
+   "kind": "slope_station",
+   "lon": 126.06587,
+   "lat": 9.91663,
+   "pangeai_elev_m": 32,
+   "pangeai_slope_deg": 8.8,
+   "landslide_zone": true,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "5ae5236b36a8a0f1",
+   "village": "Cookie",
+   "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "LS-Waffle-1",
+   "kind": "slope_station",
+   "lon": 126.07798,
+   "lat": 9.90577,
+   "pangeai_elev_m": 75,
+   "pangeai_slope_deg": 31.5,
+   "landslide_zone": true,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "5ae5236b36a8a0f1",
+   "village": "Waffle",
+   "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "LS-Waffle-2",
+   "kind": "slope_station",
+   "lon": 126.08083,
+   "lat": 9.90321,
+   "pangeai_elev_m": 55,
+   "pangeai_slope_deg": 21.2,
+   "landslide_zone": true,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "5ae5236b36a8a0f1",
+   "village": "Waffle",
+   "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "LS-Gummibär-1",
+   "kind": "slope_station",
+   "lon": 126.04869,
+   "lat": 9.9755,
+   "pangeai_elev_m": 96,
+   "pangeai_slope_deg": 17.4,
+   "landslide_zone": true,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "5ae5236b36a8a0f1",
+   "village": "Gummibär",
+   "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "LS-Gummibär-2",
+   "kind": "slope_station",
+   "lon": 126.05106,
+   "lat": 9.98052,
+   "pangeai_elev_m": 73,
+   "pangeai_slope_deg": 21.4,
+   "landslide_zone": true,
+   "wildfire_zone": true,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "5ae5236b36a8a0f1",
+   "village": "Gummibär",
+   "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "LS-Donut-1",
+   "kind": "slope_station",
+   "lon": 126.02899,
+   "lat": 9.88362,
+   "pangeai_elev_m": 45,
+   "pangeai_slope_deg": 17.9,
+   "landslide_zone": true,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "5ae5236b36a8a0f1",
+   "village": "Donut",
+   "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "LS-Donut-2",
+   "kind": "slope_station",
+   "lon": 125.99338,
+   "lat": 9.89412,
+   "pangeai_elev_m": 30,
+   "pangeai_slope_deg": 25.9,
+   "landslide_zone": true,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "5ae5236b36a8a0f1",
+   "village": "Donut",
+   "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "LS-Lollipop-1",
+   "kind": "slope_station",
+   "lon": 126.08956,
+   "lat": 9.91384,
+   "pangeai_elev_m": 35,
+   "pangeai_slope_deg": 29.4,
+   "landslide_zone": true,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "5ae5236b36a8a0f1",
+   "village": "Lollipop",
+   "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "LS-Lollipop-2",
+   "kind": "slope_station",
+   "lon": 126.08106,
+   "lat": 9.91015,
+   "pangeai_elev_m": 62,
+   "pangeai_slope_deg": 31.3,
+   "landslide_zone": true,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "5ae5236b36a8a0f1",
+   "village": "Lollipop",
+   "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "LS-Cupcake-1",
+   "kind": "slope_station",
+   "lon": 126.07638,
+   "lat": 9.93102,
+   "pangeai_elev_m": 22,
+   "pangeai_slope_deg": 22.7,
+   "landslide_zone": true,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "5ae5236b36a8a0f1",
+   "village": "Cupcake",
+   "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "LS-Cupcake-2",
+   "kind": "slope_station",
+   "lon": 126.07456,
+   "lat": 9.92789,
+   "pangeai_elev_m": 20,
+   "pangeai_slope_deg": 20.9,
+   "landslide_zone": true,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "1259033e4722ddee",
+   "village": "Cupcake",
+   "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "LS-Pretzel-1",
+   "kind": "slope_station",
+   "lon": 126.07748,
+   "lat": 9.8818,
+   "pangeai_elev_m": 43,
+   "pangeai_slope_deg": 27.7,
+   "landslide_zone": true,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "1259033e4722ddee",
+   "village": "Pretzel",
+   "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "LS-Pretzel-2",
+   "kind": "slope_station",
+   "lon": 126.07309,
+   "lat": 9.88753,
+   "pangeai_elev_m": 77,
+   "pangeai_slope_deg": 26.3,
+   "landslide_zone": true,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "1259033e4722ddee",
+   "village": "Pretzel",
+   "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "FC-1",
+   "kind": "smoke_camera",
+   "lon": 126.01859,
+   "lat": 9.82507,
+   "pangeai_elev_m": 244,
+   "pangeai_slope_deg": 32.1,
+   "landslide_zone": true,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "1259033e4722ddee",
+   "instruments": "360-degree PTZ camera with smoke detection, solar + battery, LoRa/LTE + radio link",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "FC-2",
+   "kind": "smoke_camera",
+   "lon": 126.05083,
+   "lat": 9.87832,
+   "pangeai_elev_m": 204,
+   "pangeai_slope_deg": 15.2,
+   "landslide_zone": true,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "1259033e4722ddee",
+   "instruments": "360-degree PTZ camera with smoke detection, solar + battery, LoRa/LTE + radio link",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "FC-3",
+   "kind": "smoke_camera",
+   "lon": 126.05123,
+   "lat": 10.02027,
+   "pangeai_elev_m": 185,
+   "pangeai_slope_deg": 5.2,
+   "landslide_zone": true,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "1259033e4722ddee",
+   "instruments": "360-degree PTZ camera with smoke detection, solar + battery, LoRa/LTE + radio link",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "FC-4",
+   "kind": "smoke_camera",
+   "lon": 126.02335,
+   "lat": 9.96191,
+   "pangeai_elev_m": 172,
+   "pangeai_slope_deg": 18.4,
+   "landslide_zone": true,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "1259033e4722ddee",
+   "instruments": "360-degree PTZ camera with smoke detection, solar + battery, LoRa/LTE + radio link",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "FC-5",
+   "kind": "smoke_camera",
+   "lon": 126.07521,
+   "lat": 9.7588,
+   "pangeai_elev_m": 163,
+   "pangeai_slope_deg": 12.3,
+   "landslide_zone": true,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "1259033e4722ddee",
+   "instruments": "360-degree PTZ camera with smoke detection, solar + battery, LoRa/LTE + radio link",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "SE-1",
+   "kind": "seismic",
+   "lon": 126.07112,
+   "lat": 9.98218,
+   "pangeai_elev_m": 4,
+   "pangeai_slope_deg": 1.0,
+   "landslide_zone": false,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "1259033e4722ddee",
+   "instruments": "strong-motion accelerometer + broadband seismometer + GNSS, solar + 72 h battery, fibre/radio to V01",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "SE-2",
+   "kind": "seismic",
+   "lon": 126.08253,
+   "lat": 9.95051,
+   "pangeai_elev_m": 9,
+   "pangeai_slope_deg": 2.2,
+   "landslide_zone": false,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "1259033e4722ddee",
+   "instruments": "strong-motion accelerometer + broadband seismometer + GNSS, solar + 72 h battery, fibre/radio to V01",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "SE-3",
+   "kind": "seismic",
+   "lon": 126.1004,
+   "lat": 9.91245,
+   "pangeai_elev_m": 23,
+   "pangeai_slope_deg": 4.0,
+   "landslide_zone": false,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "1259033e4722ddee",
+   "instruments": "strong-motion accelerometer + broadband seismometer + GNSS, solar + 72 h battery, fibre/radio to V01",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "SE-4",
+   "kind": "seismic",
+   "lon": 126.13163,
+   "lat": 9.83323,
+   "pangeai_elev_m": 7,
+   "pangeai_slope_deg": 1.0,
+   "landslide_zone": false,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "7f4a28b8fda0b4d7",
+   "instruments": "strong-motion accelerometer + broadband seismometer + GNSS, solar + 72 h battery, fibre/radio to V01",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "SE-5",
+   "kind": "seismic",
+   "lon": 126.15663,
+   "lat": 9.78878,
+   "pangeai_elev_m": 7,
+   "pangeai_slope_deg": 2.9,
+   "landslide_zone": false,
+   "wildfire_zone": true,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "7f4a28b8fda0b4d7",
+   "instruments": "strong-motion accelerometer + broadband seismometer + GNSS, solar + 72 h battery, fibre/radio to V01",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "SE-Cookie",
+   "kind": "seismic",
+   "lon": 126.02744,
+   "lat": 9.91061,
+   "pangeai_elev_m": 16,
+   "pangeai_slope_deg": 1.0,
+   "landslide_zone": false,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "7f4a28b8fda0b4d7",
+   "instruments": "reference accelerometer at grid control; runs EEW trigger logic",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "TG-Dapa",
+   "kind": "tide_gauge",
+   "lon": 126.0544,
+   "lat": 9.75841,
+   "pangeai_elev_m": 9,
+   "pangeai_slope_deg": 3.5,
+   "landslide_zone": true,
+   "wildfire_zone": true,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "7f4a28b8fda0b4d7",
+   "place": "Dapa",
+   "instruments": "existing PHIVOLCS sea-level station; add radar gauge + camera",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "TG-GenLuna",
+   "kind": "tide_gauge",
+   "lon": 126.15687,
+   "lat": 9.78499,
+   "pangeai_elev_m": 5,
+   "pangeai_slope_deg": 1.0,
+   "landslide_zone": false,
+   "wildfire_zone": true,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "7f4a28b8fda0b4d7",
+   "place": "General Luna",
+   "instruments": "radar tide gauge, Pacific-facing",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "TG-DelCarmen",
+   "kind": "tide_gauge",
+   "lon": 125.9661,
+   "lat": 9.86857,
+   "pangeai_elev_m": 0,
+   "pangeai_slope_deg": 0.0,
+   "landslide_zone": false,
+   "wildfire_zone": false,
+   "flood_coast_zone": true,
+   "flood_river_zone": false,
+   "outside_boundary": true,
+   "read_sites": "7f4a28b8fda0b4d7",
+   "place": "Del Carmen",
+   "instruments": "radar tide gauge, west / mangrove side",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "TG-Lollipop",
+   "kind": "tide_gauge",
+   "lon": 126.1063,
+   "lat": 9.90418,
+   "pangeai_elev_m": 16,
+   "pangeai_slope_deg": 9.6,
+   "landslide_zone": false,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "7f4a28b8fda0b4d7",
+   "place": "Lollipop east coast",
+   "instruments": "radar tide gauge, Pacific-facing, first gauge the trench tsunami reaches",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "TG-Pudding",
+   "kind": "tide_gauge",
+   "lon": 126.11444,
+   "lat": 9.87128,
+   "pangeai_elev_m": 25,
+   "pangeai_slope_deg": 3.5,
+   "landslide_zone": false,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "7f4a28b8fda0b4d7",
+   "place": "Pudding east coast",
+   "instruments": "radar tide gauge, Pacific-facing",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "TG-North",
+   "kind": "tide_gauge",
+   "lon": 126.05689,
+   "lat": 10.01579,
+   "pangeai_elev_m": 88,
+   "pangeai_slope_deg": 18.1,
+   "landslide_zone": true,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "7f4a28b8fda0b4d7",
+   "place": "North tip east",
+   "instruments": "radar tide gauge, Pacific-facing",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
+   "id": "Community radio mast",
+   "kind": "radio_mast",
+   "lon": 126.01834,
+   "lat": 9.92175,
+   "pangeai_elev_m": 32,
+   "pangeai_slope_deg": 1.0,
+   "landslide_zone": false,
+   "wildfire_zone": false,
+   "flood_coast_zone": false,
+   "flood_river_zone": false,
+   "outside_boundary": false,
+   "read_sites": "7f4a28b8fda0b4d7",
+   "role": "FM community radio + VHF/DMR repeater, battery + generator",
+   "host": null,
+   "source": "position by Dominic, about 200 m error"
+  },
+  {
    "id": "S-R1",
    "kind": "siren",
    "lon": 126.0531,
    "lat": 10.00082,
    "host": "R1",
    "mount": "shelter",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -29,7 +593,7 @@
    "lat": 9.92779,
    "host": "R2",
    "mount": "shelter",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -39,7 +603,7 @@
    "lat": 9.89875,
    "host": "R3",
    "mount": "shelter",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -49,7 +613,7 @@
    "lat": 9.88716,
    "host": "R4",
    "mount": "shelter",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -59,7 +623,7 @@
    "lat": 9.91803,
    "host": "H-V01",
    "mount": "shelter",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -69,7 +633,7 @@
    "lat": 9.88745,
    "host": "H-V02",
    "mount": "shelter",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -79,7 +643,7 @@
    "lat": 9.90168,
    "host": "H-V03",
    "mount": "shelter",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -89,7 +653,7 @@
    "lat": 9.87475,
    "host": "H-V04",
    "mount": "shelter",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -99,7 +663,7 @@
    "lat": 9.91043,
    "host": "H-V07",
    "mount": "shelter",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -109,7 +673,7 @@
    "lat": 9.94952,
    "host": "H-V08",
    "mount": "shelter",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -119,7 +683,7 @@
    "lat": 9.87787,
    "host": "H-V09",
    "mount": "shelter",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -129,7 +693,7 @@
    "lat": 9.935816200003963,
    "host": "N01",
    "mount": "shelter",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -139,7 +703,7 @@
    "lat": 9.90347684977566,
    "host": "N02",
    "mount": "shelter",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -149,7 +713,7 @@
    "lat": 9.88371391352503,
    "host": "N03",
    "mount": "shelter",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -159,7 +723,7 @@
    "lat": 9.918748209605692,
    "host": "N04",
    "mount": "shelter",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -169,7 +733,7 @@
    "lat": 9.936714515288081,
    "host": "N05",
    "mount": "shelter",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -179,7 +743,7 @@
    "lat": 9.931324623583365,
    "host": "N06",
    "mount": "shelter",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -189,7 +753,7 @@
    "lat": 9.948392613981635,
    "host": "N07",
    "mount": "shelter",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -199,7 +763,7 @@
    "lat": 9.911561687332735,
    "host": "N08",
    "mount": "shelter",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -209,7 +773,7 @@
    "lat": 9.886408859377388,
    "host": "N10",
    "mount": "shelter",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -219,7 +783,7 @@
    "lat": 9.896290327502703,
    "host": "N12",
    "mount": "shelter",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -229,7 +793,7 @@
    "lat": 9.88371391352503,
    "host": "N14",
    "mount": "shelter",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -239,7 +803,7 @@
    "lat": 9.81005,
    "host": "D01",
    "mount": "day-use coast tower",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -249,7 +813,7 @@
    "lat": 9.7831,
    "host": "D02",
    "mount": "day-use coast tower",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -259,7 +823,7 @@
    "lat": 9.75705,
    "host": "D03",
    "mount": "day-use coast tower",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -269,7 +833,7 @@
    "lat": 9.87024,
    "host": "D04",
    "mount": "day-use coast tower",
-   "status": "in Dominic's design",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -279,7 +843,7 @@
    "lat": 9.91785,
    "host": "T01",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -289,7 +853,7 @@
    "lat": 9.88102,
    "host": "T02",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -299,7 +863,7 @@
    "lat": 9.8936,
    "host": "T03",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -309,7 +873,7 @@
    "lat": 9.89,
    "host": "T04",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -319,7 +883,7 @@
    "lat": 9.8891,
    "host": "T05",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -329,7 +893,7 @@
    "lat": 9.88282,
    "host": "T06",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -339,7 +903,7 @@
    "lat": 9.89719,
    "host": "T07",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -349,7 +913,7 @@
    "lat": 9.87832,
    "host": "T08",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -359,7 +923,7 @@
    "lat": 9.87024,
    "host": "T09",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -369,7 +933,7 @@
    "lat": 9.88102,
    "host": "T10",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -379,7 +943,7 @@
    "lat": 9.90438,
    "host": "T11",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -389,7 +953,7 @@
    "lat": 9.93222,
    "host": "T12",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -399,7 +963,7 @@
    "lat": 9.91156,
    "host": "T13",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -409,7 +973,7 @@
    "lat": 9.88012,
    "host": "T14",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -419,7 +983,7 @@
    "lat": 9.92324,
    "host": "T15",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -429,7 +993,7 @@
    "lat": 9.88012,
    "host": "T16",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -439,7 +1003,7 @@
    "lat": 9.95468,
    "host": "T17",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -449,7 +1013,7 @@
    "lat": 9.8927,
    "host": "T18",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -459,7 +1023,7 @@
    "lat": 9.88282,
    "host": "T19",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -469,7 +1033,7 @@
    "lat": 9.89809,
    "host": "T20",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -479,7 +1043,7 @@
    "lat": 9.88731,
    "host": "T21",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -489,7 +1053,7 @@
    "lat": 9.94839,
    "host": "T22",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -499,7 +1063,7 @@
    "lat": 9.90348,
    "host": "T23",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -509,7 +1073,7 @@
    "lat": 9.89449,
    "host": "T24",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -519,7 +1083,7 @@
    "lat": 9.91605,
    "host": "T25",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -529,7 +1093,7 @@
    "lat": 9.87832,
    "host": "T26",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -539,7 +1103,7 @@
    "lat": 9.88012,
    "host": "T27",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -549,7 +1113,7 @@
    "lat": 9.90797,
    "host": "T28",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -559,7 +1123,7 @@
    "lat": 9.88192,
    "host": "T29",
    "mount": "village refuge tower",
-   "status": "proposed extension, not yet agreed",
+   "status": "agreed by Dominic 2026-12-06",
    "rule": "siren with voice and 360 degree light on an existing plan structure"
   },
   {
@@ -635,7 +1199,7 @@
    "rule": "weather station at General Luna old town (drawn at the day-use tower)"
   }
  ],
- "not_yet_located": [
+ "sensor_rules": [
   {
    "kind": "seismic",
    "count": 6,
@@ -644,22 +1208,17 @@
   {
    "kind": "tide_gauge",
    "count": 6,
-   "rule": "shore at Dapa, General Luna, Del Carmen, and three Pacific-facing points off V07, V04 and the north tip"
+   "rule": "shore at Dapa, General Luna, Del Carmen, and three Pacific-facing points off V07, V04 and the north tip. TG-Lollipop, TG-Pudding and TG-North are drawn inland (16, 25 and 88 m on PangeAI elevation) and must move to the waterline"
   },
   {
    "kind": "slope_station",
    "count": 14,
-   "rule": "nearest ground steeper than 16 degrees within 1.5 km of each village, up to 2 per village; none near V02 and V04. Dominic's document ran this on SRTM-based terrain; to be re-run on Copernicus GLO-30. It is a slope rule, not PangeAI's landslide zone"
+   "rule": "nearest ground steeper than 16 degrees within 1.5 km of each village, up to 2 per village; none near V02 and V04. 13 of 14 points are 16 degrees or steeper on PangeAI's slope layer; all 14 are in PangeAI's landslide zone"
   },
   {
    "kind": "smoke_camera",
    "count": 5,
    "rule": "five highest points at least 6 km apart"
-  },
-  {
-   "kind": "siren",
-   "count": 3,
-   "rule": "street poles filling gaps in V01, V06 and V09"
   },
   {
    "kind": "radio_mast",
@@ -670,19 +1229,20 @@
  "pangeai_receipts": {
   "siren hosts, shelters and village towers: outside coastal flood, river flood, landslide and wildfire zones": "shelter_hazard_check_v1.csv (read_sites 4e41c9a0d0f8d6bf, 24ff3e29285eac03, 4926457496d7c83c, f62846deab503b73, bfbed2e446e06c34)",
   "day-use towers D01-D04: outside flood and landslide zones, inside wildfire zone": "read_sites b9cda6697c1ddf39",
-  "sensor sites": "none yet (not located)"
+  "sensor sites (32 points, per-point flags in warning_sensor_check_v1.csv)": "read_sites 5ae5236b36a8a0f1, 1259033e4722ddee, 7f4a28b8fda0b4d7"
  },
  "siren_reach": {
   "reach_km_assumed": 1.0,
   "village_sample_points": 5857,
   "sirens_on_shelters": 22,
   "sirens_on_day_use_towers": 4,
-  "street_poles_not_yet_located": 3,
-  "base_26_sirens": {
+  "sirens_on_village_towers": 29,
+  "sirens_total": 55,
+  "without_towers_26_sirens": {
    "village_land_within_reach_pct": 97.4,
    "farthest_village_point_km": 1.87
   },
-  "with_29_village_towers_55_sirens": {
+  "all_55_sirens": {
    "village_land_within_reach_pct": 99.4,
    "farthest_village_point_km": 1.34
   }

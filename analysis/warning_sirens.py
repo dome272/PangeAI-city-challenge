@@ -1,10 +1,9 @@
 """Siren mounts for the early warning system and how much village land they reach.
 
 Sirens sit on structures the plan already has: the 22 built shelters (shelters_v3,
-without the 3 underground candidates) and the 4 day-use coast towers (D01-D04).
-Dominic's warning design adds 3 street poles (Cookie V01, Donut V06, Pretzel V09)
-whose coordinates are not in the repo yet, so they are not counted here.
-Second case: a siren on each of the 29 village refuge towers as well.
+without the 3 underground candidates), the 4 day-use coast towers (D01-D04) and the
+29 village refuge towers (T01-T29). Decided by Dominic on 2026-12-06: no street
+poles; the towers carry the sirens instead. 55 sirens in total.
 
 Coverage = share of village land (villages_v1.geojson, sampled on a 50 m grid)
 within REACH_KM of a siren. REACH_KM = 1.0 is a planning assumption, not a
@@ -50,9 +49,9 @@ def cover(sirens):
 
 res = {"reach_km_assumed": REACH_KM, "village_sample_points": len(pts),
        "sirens_on_shelters": len(sh), "sirens_on_day_use_towers": len(day),
-       "street_poles_not_yet_located": 3}
-res["base_26_sirens"] = dict(zip(["village_land_within_reach_pct", "farthest_village_point_km"], cover(base)))
-res["with_29_village_towers_55_sirens"] = dict(zip(["village_land_within_reach_pct", "farthest_village_point_km"], cover(base + extra)))
+       "sirens_on_village_towers": len(vil_t), "sirens_total": len(base) + len(extra)}
+res["without_towers_26_sirens"] = dict(zip(["village_land_within_reach_pct", "farthest_village_point_km"], cover(base)))
+res["all_55_sirens"] = dict(zip(["village_land_within_reach_pct", "farthest_village_point_km"], cover(base + extra)))
 json.dump(res, open(D + "warning_sirens_v1.json", "w"), indent=1)
 json.dump({"type": "FeatureCollection", "features": base + extra}, open(D + "warning_sirens_v1.geojson", "w"))
 print(json.dumps(res, indent=1))

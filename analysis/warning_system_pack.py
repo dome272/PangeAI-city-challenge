@@ -1,5 +1,5 @@
 """Pack the early warning system (warning_system_v1.md) into one data file for the 3D twin.
-Run from the repo root after analysis/warning_sirens.py: python analysis/warning_system_pack.py
+Run from the repo root after analysis/warning_sirens.py and warning_sensors.py: python analysis/warning_system_pack.py
 """
 import json
 D = "data/siargao/"
@@ -12,10 +12,13 @@ U = {"gma_tsunami": "https://www.gmanetwork.com/news/topstories/nation/954321/ph
 own = "own estimate"
 sir = json.load(open(D + "warning_sirens_v1.geojson"))["features"]
 pts = []
+for f in json.load(open(D + "warning_sensors_v1.geojson"))["features"]:
+    q = dict(f["properties"]); q["host"] = None; q["source"] = "position by Dominic, about 200 m error"
+    pts.append(q)
 for f in sir:
     p = f["properties"]; x, y = f["geometry"]["coordinates"][:2]
     pts.append({"id": p["id"], "kind": "siren", "lon": x, "lat": y, "host": p["on"], "mount": p["mount"],
-                "status": "proposed extension, not yet agreed" if p["mount"] == "village refuge tower" else "in Dominic's design",
+                "status": "agreed by Dominic 2026-12-06",
                 "rule": "siren with voice and 360 degree light on an existing plan structure"})
 vil = {f["id"]: f["properties"] for f in json.load(open(D + "villages_v1.geojson"))["features"]}
 shel = {f["properties"]["id"]: f["geometry"]["coordinates"] for f in json.load(open(D + "shelters_v3.geojson"))["features"]}
@@ -35,17 +38,16 @@ out = {
  "note": "Early warning system v1. Design by Dominic (2026-12-06), see warning_system_v1.md. Nothing here is a PangeAI output.",
  "village_names": {"V01": "Cookie", "V02": "Marshmallow", "V03": "Waffle", "V04": "Pudding", "V05": "Gummibär", "V06": "Donut", "V07": "Lollipop", "V08": "Cupcake", "V09": "Pretzel"},
  "points": pts,
- "not_yet_located": [
+ "sensor_rules": [
   {"kind": "seismic", "count": 6, "rule": "easternmost inland point outside the coast belt at five latitudes facing the trench, plus one reference at the V01 hub"},
-  {"kind": "tide_gauge", "count": 6, "rule": "shore at Dapa, General Luna, Del Carmen, and three Pacific-facing points off V07, V04 and the north tip"},
-  {"kind": "slope_station", "count": 14, "rule": "nearest ground steeper than 16 degrees within 1.5 km of each village, up to 2 per village; none near V02 and V04. Dominic's document ran this on SRTM-based terrain; to be re-run on Copernicus GLO-30. It is a slope rule, not PangeAI's landslide zone"},
+  {"kind": "tide_gauge", "count": 6, "rule": "shore at Dapa, General Luna, Del Carmen, and three Pacific-facing points off V07, V04 and the north tip. TG-Lollipop, TG-Pudding and TG-North are drawn inland (16, 25 and 88 m on PangeAI elevation) and must move to the waterline"},
+  {"kind": "slope_station", "count": 14, "rule": "nearest ground steeper than 16 degrees within 1.5 km of each village, up to 2 per village; none near V02 and V04. 13 of 14 points are 16 degrees or steeper on PangeAI's slope layer; all 14 are in PangeAI's landslide zone"},
   {"kind": "smoke_camera", "count": 5, "rule": "five highest points at least 6 km apart"},
-  {"kind": "siren", "count": 3, "rule": "street poles filling gaps in V01, V06 and V09"},
   {"kind": "radio_mast", "count": 1, "rule": "above the V01 hub"}],
  "pangeai_receipts": {
   "siren hosts, shelters and village towers: outside coastal flood, river flood, landslide and wildfire zones": "shelter_hazard_check_v1.csv (read_sites 4e41c9a0d0f8d6bf, 24ff3e29285eac03, 4926457496d7c83c, f62846deab503b73, bfbed2e446e06c34)",
   "day-use towers D01-D04: outside flood and landslide zones, inside wildfire zone": "read_sites b9cda6697c1ddf39",
-  "sensor sites": "none yet (not located)"},
+  "sensor sites (32 points, per-point flags in warning_sensor_check_v1.csv)": "read_sites 5ae5236b36a8a0f1, 1259033e4722ddee, 7f4a28b8fda0b4d7"},
  "siren_reach": json.load(open(D + "warning_sirens_v1.json")),
  "lead_times": [
   {"hazard": "Trench earthquake", "first_warning": "own seismic stations", "lead_time": "0 to about 10 s", "go_to": "drop, cover, hold", "source": own},

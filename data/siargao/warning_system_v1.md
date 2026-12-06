@@ -48,8 +48,19 @@ about 5 to 10 s once detection has taken 3 to 4 s. A quake under the island give
 | Smoke camera | 5 | Five highest points at least 6 km apart | 360 degree video with smoke detection |
 
 Each station has its own solar panel and a 72 h battery and reports by fibre along the road spine, with long-range radio as
-a fallback. **Open:** the sensor coordinates (Dominic's `siargao_early_warning.geojson`) are not in the repo yet, so the
-sensors are not on the plan map and have not been checked against PangeAI's hazard zones with read_sites.
+a fallback.
+
+**Positions and PangeAI check.** The 31 sensor points and the radio mast are in
+[warning_sensors_v1.geojson](warning_sensors_v1.geojson) (positions by Dominic, read off the plan image, about 200 m
+error; the seven weather stations sit at hubs and old towns already in the plan). Each point was read with PangeAI
+read_sites (5ae5236b36a8a0f1, 1259033e4722ddee, 7f4a28b8fda0b4d7); the per-point result is in
+[warning_sensor_check_v1.csv](warning_sensor_check_v1.csv):
+
+- **Slope stations:** all 14 are inside PangeAI's landslide zone, which is where they should be, and 13 of 14 are 16 degrees or steeper on PangeAI's slope layer (LS-Cookie-2 reads 8.8 degrees and should be moved to steeper ground nearby). One, LS-Gummibär-2, is also in the wildfire zone.
+- **Seismic stations:** all 6 are outside the landslide, coastal flood and river flood zones. SE-5 is in the wildfire zone. Four of the east-side stations stand at 4 to 9 m, below the tsunami heights in [tsunami_v1.md](tsunami_v1.md); they only have to work for the first seconds, and the reference station at Cookie stays dry.
+- **Smoke cameras:** all 5 are on ridge tops at 163 to 244 m, outside the wildfire zone but inside the landslide zone, so they need rock foundations.
+- **Tide gauges:** three are not at the water as drawn: TG-Lollipop, TG-Pudding and TG-North read 16, 25 and 88 m. They must move to the nearest shore; the points are placeholders. TG-DelCarmen is in the water, as a gauge should be. TG-Dapa and TG-GenLuna are on the shore in the wildfire zone (TG-Dapa's cell is also in the landslide zone).
+- **Radio mast:** outside the landslide, wildfire and flood zones at 32 m.
 
 ## Predict: one warning centre (own design)
 
@@ -85,10 +96,11 @@ everyone goes now. Agency bands are used unchanged; own thresholds are marked.
 
 ## Warn: five channels
 
-- **Sirens with voice and a 360 degree light** on structures the plan already has: the 22 built shelters and the four
-  day-use coast towers at Cloud 9, General Luna, Dapa and Del Carmen, plus 3 street poles that fill gaps in Cookie, Donut
-  and Pretzel. That is 29 sirens. Each runs 48 h on its shelter battery and has its own shake sensor and radio receiver,
-  so it sounds even when the centre is cut off.
+- **Sirens with voice and a 360 degree light** on structures the plan already has: the 22 built shelters, the four
+  day-use coast towers at Cloud 9, General Luna, Dapa and Del Carmen, and the 29 village refuge towers. That is 55 sirens.
+  Dominic's first design had 3 street poles to fill gaps; on 2026-12-06 he decided to drop the poles and use the towers
+  instead. Each siren runs 48 h on its own battery and has its own shake sensor and radio receiver, so it sounds even
+  when the centre is cut off.
 - **Cell broadcast** through the national Emergency Cell Broadcast System under the Free Mobile Disaster Alerts Act
   (RA 10639). Towers fail in a strong typhoon, so this is one channel, not the backbone.
 - **Community FM radio and a VHF repeater** on a mast above Cookie with battery and generator backup; every shelter keeps a hand-crank radio and a VHF handset.
@@ -96,11 +108,9 @@ everyone goes now. Agency bands are used unchanged; own thresholds are marked.
 - **Wardens:** one trained resident per neighbourhood shelter checks the street and reports by VHF.
 
 **Siren reach (own estimate, [analysis/warning_sirens.py](../../analysis/warning_sirens.py), [warning_sirens_v1.json](warning_sirens_v1.json)).**
-Assuming a 1 km audible reach, which is a planning assumption and not a measured sound range, the 26 sirens whose
-positions are in the repo (22 shelters, 4 day-use towers) reach 97.4% of village land. The 3 street poles are not located
-in the repo yet; Dominic's own count with them is 99.8% on the plan image. Putting a siren on each of the 29 village
-refuge towers as well (55 sirens, proposed here, not yet agreed) gives 99.4% without the poles and puts the alarm exactly
-where tsunami evacuees must go. Siren points: [warning_sirens_v1.geojson](warning_sirens_v1.geojson).
+Assuming a 1 km audible reach, which is a planning assumption and not a measured sound range, the 55 sirens reach 99.4%
+of village land, and the farthest village point is 1.34 km from a siren. Without the towers it would be 97.4%. The towers
+also put the alarm exactly where tsunami evacuees must go. Siren points: [warning_sirens_v1.geojson](warning_sirens_v1.geojson).
 
 PangeAI receipts for the siren mounts are the ones already logged for the structures they sit on: all 22 shelters and 29
 village towers are outside the coastal flood, river flood, landslide and wildfire zones
@@ -129,17 +139,16 @@ Tones and colours are own design. The tsunami wail is drilled monthly.
 
 ## For the 3D twin
 
-- Everything in one file: [warning_system_v1.json](warning_system_v1.json) (located points with their host structure, sensor groups that are not located yet, the tables above with a source per row, village names), built by [analysis/warning_system_pack.py](../../analysis/warning_system_pack.py).
-- Sirens: `warning_sirens_v1.geojson` (`mount` says shelter, day-use coast tower or village refuge tower; the last group is the proposed extension).
-- Warning centre at the V01 hub, mirror at shelter R1; radio mast above V01 (position not fixed).
-- Sensors: wait for Dominic's GeoJSON. Suggested beat from his design: east-side sensors pulse, a red ring spreads from each siren, walkway lights stream towards the towers.
+- Everything in one file: [warning_system_v1.json](warning_system_v1.json) (all 96 points with their host structure or PangeAI flags, the sensor rules, the tables above with a source per row, village names), built by [analysis/warning_system_pack.py](../../analysis/warning_system_pack.py).
+- Sirens: `warning_sirens_v1.geojson` (`mount` says shelter, day-use coast tower or village refuge tower).
+- Warning centre at the V01 hub, mirror at shelter R1.
+- Sensors and radio mast: `warning_sensors_v1.geojson`. Draw the three inland tide gauges at the nearest shore. Suggested beat from his design: east-side sensors pulse, a red ring spreads from each siren, walkway lights stream towards the towers.
 
 ## Open
 
-- Sensor, street-pole and mast coordinates are not in the repo; once they are, check them with PangeAI read_sites and log the call.
-- Dominic's document says the slope stations use SRTM-based terrain. The twin uses Copernicus GLO-30 (the same model as PangeAI's elevation layer), so the 16 degree rule should be re-run on that. The 16 degree rule is a slope rule of its own; it is not PangeAI's landslide zone, which the twin shows.
+- Move TG-Lollipop, TG-Pudding and TG-North to the waterline and LS-Cookie-2 to steeper ground, then re-check.
+- Dominic's document placed the slope stations on SRTM-based terrain. PangeAI's slope layer (Copernicus GLO-30) confirms 13 of 14. The 16 degree rule is a slope rule of its own; it is not PangeAI's landslide zone, which the twin shows.
 - Siren sound range, the quake-alert seconds and all own thresholds need an engineer's check.
-- Sirens on the refuge towers are a proposal awaiting Dominic's decision.
 
 ## Sources and what was checked (automated page read, 2026-12-06)
 

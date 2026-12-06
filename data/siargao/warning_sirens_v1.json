@@ -3,12 +3,13 @@
  "village_sample_points": 5857,
  "sirens_on_shelters": 22,
  "sirens_on_day_use_towers": 4,
- "street_poles_not_yet_located": 3,
- "base_26_sirens": {
+ "sirens_on_village_towers": 29,
+ "sirens_total": 55,
+ "without_towers_26_sirens": {
   "village_land_within_reach_pct": 97.4,
   "farthest_village_point_km": 1.87
  },
- "with_29_village_towers_55_sirens": {
+ "all_55_sirens": {
   "village_land_within_reach_pct": 99.4,
   "farthest_village_point_km": 1.34
  }
