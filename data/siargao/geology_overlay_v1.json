@@ -1,0 +1,233 @@
+{
+ "cell_km2": 0.00978,
+ "grid_cells_with_geology_share": 0.993,
+ "residents_2025_on_cells_without_geology": 2147,
+ "island": {
+  "Quaternary Alluvium": {
+   "km2": 138.5,
+   "area_share": 0.369,
+   "residents_2025": 56930,
+   "landslide_zone_share": 0.25,
+   "liquefaction_zone_share": 0.95,
+   "coastal_flood_share": 0.07,
+   "mean_slope_deg": 5.1,
+   "mean_elevation_m": 13.8
+  },
+  "Siargao Limestone": {
+   "km2": 193.4,
+   "area_share": 0.515,
+   "residents_2025": 35343,
+   "landslide_zone_share": 0.69,
+   "liquefaction_zone_share": 0.98,
+   "coastal_flood_share": 0.03,
+   "mean_slope_deg": 13.8,
+   "mean_elevation_m": 52.3
+  },
+  "Sapao Formation": {
+   "km2": 3.4,
+   "area_share": 0.009,
+   "residents_2025": 356,
+   "landslide_zone_share": 0.18,
+   "liquefaction_zone_share": 0.68,
+   "coastal_flood_share": 0.24,
+   "mean_slope_deg": 9.5,
+   "mean_elevation_m": 22.2
+  },
+  "Dinagat Ophiolite": {
+   "km2": 40.3,
+   "area_share": 0.107,
+   "residents_2025": 13407,
+   "landslide_zone_share": 0.7,
+   "liquefaction_zone_share": 0.94,
+   "coastal_flood_share": 0.03,
+   "mean_slope_deg": 10.7,
+   "mean_elevation_m": 64.9
+  }
+ },
+ "villages": {
+  "V01": {
+   "residents": 62345,
+   "unit_shares": {
+    "Quaternary Alluvium": 0.85,
+    "Siargao Limestone": 0.15,
+    "Dinagat Ophiolite": 0.0
+   }
+  },
+  "V02": {
+   "residents": 13559,
+   "unit_shares": {
+    "Quaternary Alluvium": 0.97,
+    "Siargao Limestone": 0.03
+   }
+  },
+  "V03": {
+   "residents": 7321,
+   "unit_shares": {
+    "Quaternary Alluvium": 0.83,
+    "Siargao Limestone": 0.17
+   }
+  },
+  "V04": {
+   "residents": 6448,
+   "unit_shares": {
+    "Quaternary Alluvium": 0.92,
+    "Siargao Limestone": 0.08
+   }
+  },
+  "V05": {
+   "residents": 5049,
+   "unit_shares": {
+    "Quaternary Alluvium": 0.1,
+    "Siargao Limestone": 0.85,
+    "Dinagat Ophiolite": 0.06
+   }
+  },
+  "V06": {
+   "residents": 3670,
+   "unit_shares": {
+    "Quaternary Alluvium": 0.55,
+    "Siargao Limestone": 0.45
+   }
+  },
+  "V07": {
+   "residents": 4094,
+   "unit_shares": {
+    "Quaternary Alluvium": 0.81,
+    "Siargao Limestone": 0.19
+   }
+  },
+  "V08": {
+   "residents": 3085,
+   "unit_shares": {
+    "Quaternary Alluvium": 1.0
+   }
+  },
+  "V09": {
+   "residents": 2612,
+   "unit_shares": {
+    "Quaternary Alluvium": 0.64,
+    "Siargao Limestone": 0.36
+   }
+  }
+ },
+ "plan_residents_by_unit_even_spread": {
+  "Quaternary Alluvium": 88750,
+  "Siargao Limestone": 19180,
+  "Sapao Formation": 0,
+  "Dinagat Ophiolite": 303
+ },
+ "shelters": {
+  "R1": {
+   "kind": "shelter_underground_rock",
+   "unit_at_point": "Siargao Limestone",
+   "unit_shares_within_400m": {
+    "Siargao Limestone": 1.0
+   }
+  },
+  "R2": {
+   "kind": "shelter_underground_rock",
+   "unit_at_point": "Siargao Limestone",
+   "unit_shares_within_400m": {
+    "Quaternary Alluvium": 0.38,
+    "Siargao Limestone": 0.62
+   }
+  },
+  "R3": {
+   "kind": "shelter_underground_rock",
+   "unit_at_point": "Siargao Limestone",
+   "unit_shares_within_400m": {
+    "Siargao Limestone": 1.0
+   }
+  },
+  "R4": {
+   "kind": "shelter_underground_rock",
+   "unit_at_point": "Siargao Limestone",
+   "unit_shares_within_400m": {
+    "Quaternary Alluvium": 0.12,
+    "Siargao Limestone": 0.88
+   }
+  },
+  "P1": {
+   "kind": "shelter_possible_rock",
+   "unit_at_point": "Siargao Limestone",
+   "unit_shares_within_400m": {
+    "Quaternary Alluvium": 0.16,
+    "Siargao Limestone": 0.84
+   }
+  },
+  "P2": {
+   "kind": "shelter_possible_rock",
+   "unit_at_point": "Siargao Limestone",
+   "unit_shares_within_400m": {
+    "Quaternary Alluvium": 0.05,
+    "Siargao Limestone": 0.95
+   }
+  },
+  "P3": {
+   "kind": "shelter_possible_rock",
+   "unit_at_point": "Siargao Limestone",
+   "unit_shares_within_400m": {
+    "Quaternary Alluvium": 0.46,
+    "Siargao Limestone": 0.54
+   }
+  },
+  "P4": {
+   "kind": "shelter_possible_rock",
+   "unit_at_point": "Siargao Limestone",
+   "unit_shares_within_400m": {
+    "Quaternary Alluvium": 0.45,
+    "Siargao Limestone": 0.55
+   }
+  },
+  "V01": {
+   "kind": "shelter_raised_at_hub",
+   "unit_at_point": "Quaternary Alluvium",
+   "unit_shares_within_400m": {
+    "Quaternary Alluvium": 1.0
+   }
+  },
+  "V02": {
+   "kind": "shelter_raised_at_hub",
+   "unit_at_point": "Quaternary Alluvium",
+   "unit_shares_within_400m": {
+    "Quaternary Alluvium": 1.0
+   }
+  },
+  "V03": {
+   "kind": "shelter_raised_at_hub",
+   "unit_at_point": "Quaternary Alluvium",
+   "unit_shares_within_400m": {
+    "Quaternary Alluvium": 1.0
+   }
+  },
+  "V04": {
+   "kind": "shelter_raised_at_hub",
+   "unit_at_point": "Quaternary Alluvium",
+   "unit_shares_within_400m": {
+    "Quaternary Alluvium": 1.0
+   }
+  },
+  "V07": {
+   "kind": "shelter_raised_at_hub",
+   "unit_at_point": "Quaternary Alluvium",
+   "unit_shares_within_400m": {
+    "Quaternary Alluvium": 1.0
+   }
+  },
+  "V08": {
+   "kind": "shelter_raised_at_hub",
+   "unit_at_point": "Quaternary Alluvium",
+   "unit_shares_within_400m": {
+    "Quaternary Alluvium": 1.0
+   }
+  },
+  "V09": {
+   "kind": "shelter_raised_at_hub",
+   "unit_at_point": "Quaternary Alluvium",
+   "unit_shares_within_400m": {
+    "Quaternary Alluvium": 0.54,
+    "Siargao Limestone": 0.46
+   }
+  }
+ }
+}

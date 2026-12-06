@@ -1,1 +1,34 @@
-# PangeAI-city-challenge
+# Siargao, rebuilt on honest ground
+
+Entry for PangeAI's "Build Hard or Die Trying: Utopia vs the Earth". City: Siargao Island, Philippines (108,183 residents, 365 km2).
+
+## The hard truth first
+Siargao is a difficult place to make safe. PangeAI's data puts **the whole island** inside the earthquake shaking zone, and **every mapped cell** on high or very high liquefaction ground. No village site can escape either. The heat zone covers 93% of the island too.
+
+So this design does not pretend. It does two things:
+1. **Moves people out of every hazard that siting can avoid.** All 108,183 residents move inland to 9 village sites that are outside the landslide, wildfire, coastal flood and river flood zones (landslide 43,320 to 0, wildfire 77,927 to 0, coastal flood 5,352 to 0).
+2. **Builds for the hazards that siting cannot avoid.** Light timber and bamboo homes on stiff raft foundations that float and can be re-levelled, with ground improvement and deep piles under critical buildings, for quakes and liquefaction, and shade, canopy and solar-powered cooling for heat. On PangeAI's zone counts, liquefaction and heat exposure go **up** (about 93k to 104k and 91k to 105k), because the only land outside those zones today is missing data. We report that openly.
+
+Nobody sleeps within 300 m of the coast any more. The coast becomes mangrove and beach forest, and the surf stays.
+
+![Siargao before and after](docs/siargao_plan_v1.png)
+
+## Index
+| What | Where |
+|---|---|
+| Safe-ground map, village sites, hazard numbers | [data/siargao/README.md](data/siargao/README.md) |
+| Every PangeAI call_id | [data/siargao/call_log.csv](data/siargao/call_log.csv) |
+| Energy and land readings per village | [data/siargao/energy_land_v1.md](data/siargao/energy_land_v1.md) |
+| Solar and battery microgrid sizing | [data/siargao/solar_microgrid_v1.md](data/siargao/solar_microgrid_v1.md) |
+| Master plan: streets, hubs, airport, coast | [data/siargao/master_plan_v1.md](data/siargao/master_plan_v1.md) |
+| Emergency shelters: 25 sites, sized (master plan v3 map) | [data/siargao/shelters_v3.md](data/siargao/shelters_v3.md), first pass in [shelters_v2.md](data/siargao/shelters_v2.md) |
+| Tsunami check (outside sources, design response) | [data/siargao/tsunami_v1.md](data/siargao/tsunami_v1.md) |
+| Tsunami refuge towers (29 village, 4 day-use coast) | [data/siargao/refuge_towers_v1.md](data/siargao/refuge_towers_v1.md) |
+| Shelter and tower hazard check (PangeAI receipts) | [data/siargao/shelter_hazard_check_v1.csv](data/siargao/shelter_hazard_check_v1.csv) |
+| Design brief for the 3D twin | [docs/design_brief_3d.md](docs/design_brief_3d.md) |
+| Rock under villages and shelters (outside geology data) | [data/siargao/geology_v1.md](data/siargao/geology_v1.md) |
+| Building for quakes and liquefaction | [data/siargao/quake_liquefaction_design_v1.md](data/siargao/quake_liquefaction_design_v1.md) |
+| Replanting plan and green/carbon balance | [data/siargao/replanting_plan.md](data/siargao/replanting_plan.md) |
+| Analysis code | [analysis/](analysis/) |
+| 3D digital twin | to come |
+| 1-minute film | to come |
