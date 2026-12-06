@@ -1,4 +1,4 @@
-"""Step 9: building yards and bamboo groves for the twin (data/siargao/building_yards_v1.md).
+"""Step 11: building yards and bamboo groves for the twin (data/siargao/building_yards_v1.md).
 
 Reads the plan's building_yards_v1.json / .geojson (built by analysis/building_yards_v1.py), the yard and grove checks
 (building_yard_check_v1.csv) and the call log. Writes twin/data/yards.json:

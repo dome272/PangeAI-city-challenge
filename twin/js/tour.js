@@ -2,11 +2,13 @@
 // Captions take their numbers from the same data as the panels, so they cannot drift from the plan files.
 // The flight is a list of shots. In each shot the camera drifts slowly from one pose to another so the subject stays
 // in the frame for as long as its caption is up; between shots it flies over in a few seconds, in an arc if it is far.
+// Pause holds the flight and its clock while the caption stays up. A click, drag or scroll on the map pauses too and
+// frees the view, so a stray touch never ends the flight; Resume flies back to where it stopped.
 import { Y } from './geo.js';
 
 export function initTour(app, ui) {
   const T = app.data.twin, VIL = app.data.villages.villages, F = ui.F, num = ui.num, short = ui.short;
-  const cap = document.getElementById('caption'), btn = document.getElementById('tour');
+  const cap = document.getElementById('caption'), btn = document.getElementById('tour'), pauseBtn = document.getElementById('pause');
   const END = 180;
   const gy = (x, z) => Math.max(Y(x, z), 0);
   const up = (x, z, h) => [x, gy(x, z) + h, z];                 // a point h metres above the ground or the sea
@@ -96,7 +98,7 @@ export function initTour(app, ui) {
     [26, `Inland is not safe either. ${today.Landslide} residents live in the landslide zone and ${today.Wildfire} in the wildfire zone. ${ui.CHECK}`],
     [36, `The whole island shakes and nearly all of it can liquefy, so no site escapes that. The plan avoids what it can: nine village sites outside the landslide, wildfire, coastal flood and river flood zones. ${ui.SITES}`],
     [45, `<b>The redesign.</b> Everyone moves inland. Landslide ${today.Landslide} → ${plan.Landslide}, wildfire ${today.Wildfire} → ${plan.Wildfire}, coastal flood ${today['Coastal flood']} → ${plan['Coastal flood']} residents in the zone. ${ui.CHECK} ${ui.SITES}`],
-    [55, `Village 01, the island hub: ${num(VIL[0].residents)} residents around a raised shelter-school, a hospital, a market and a battery hall. ${ui.own('data/siargao/master_plan_v1.md', 'plan')} ${DRAW}`],
+    [55, `Village 01, the island hub: ${num(VIL[0].residents)} residents around a raised shelter-school, a hospital, a market, a battery hall and sand heat stores. ${ui.own('data/siargao/master_plan_v1.md', 'plan')} ${DRAW}`],
     [65, `${F.shelters_total} shelters, ${F.shelters_within_1km_pct}% of residents within 1 km. This one is cut into limestone, for typhoons and heat. It closes on a tsunami alert. ${ui.own('data/siargao/shelters_v3.md')}`],
     [75, `Homes are light and low, on stiff raft foundations that can be re-levelled after a quake. Solar on every roof, and at least ${canopy}% of the canopy stays in every village as drawn. ${ui.own('data/siargao/quake_liquefaction_design_v1.md', 'house standard')} ${DRAW}`],
     [85, `After a strong quake: go up, on foot. ${towers} refuge towers and the raised shelters put a deck within a 400 m walk for ${num(T.tsunami.exposed_within_400m_after)} of ${num(T.tsunami.exposed_residents)} exposed residents. Tsunami is not a PangeAI layer: this rests on a cited study and own rules. ${ui.own('data/siargao/refuge_towers_v1.md', 'own estimate')}`],
@@ -134,23 +136,56 @@ export function initTour(app, ui) {
   ].map(([t, fn]) => ({ t, fn, done: false }));
 
   let shown = -1;
-  function apply(t, instant) {
-    for (const e of ev) if (!e.done && e.t <= t) { e.fn(instant, t); e.done = true; }
+  const HINT = '<div class="hint">Paused. Space bar or Resume to go on. Drag the map to look around.</div>';
+  // where the camera stands and looks at second t of the flight (never lower than 25 m above the ground)
+  function camAt(t) {
     const { p, q } = pose(t);
-    app.camera.position.set(p[0], Math.max(p[1], gy(p[0], p[2]) + 25), p[2]);
+    return { p: [p[0], Math.max(p[1], gy(p[0], p[2]) + 25), p[2]], q };
+  }
+  function setCam(p, q) {
+    app.camera.position.set(p[0], p[1], p[2]);
     app.controls.target.set(q[0], q[1], q[2]);
     app.camera.lookAt(app.controls.target);
+  }
+  function apply(t, instant) {
+    for (const e of ev) if (!e.done && e.t <= t) { e.fn(instant, t); e.done = true; }
+    const { p, q } = camAt(t);
+    setCam(p, q);
     let c = -1;
     while (c + 1 < C.length && t >= C[c + 1][0]) c++;
-    if (c !== shown) { shown = c; cap.innerHTML = c < 0 ? '' : `${C[c][1]}<div id="tourbar"><i></i></div>`; }
+    if (c !== shown) { shown = c; cap.innerHTML = c < 0 ? '' : `${C[c][1]}${HINT}<div id="tourbar"><i></i></div>`; }
     const bar = cap.querySelector('#tourbar i');
     if (bar) bar.style.width = `${Math.min(100, t / END * 100).toFixed(1)}%`;
   }
+  // ---- pause. free: the person has touched the map, so the view is theirs until Resume. back: the short flight
+  // from wherever they left the view to the place where the flight was paused; the clock waits for it.
+  let free = false, back = null;
+  const PAUSE = '<i class="pz"></i>Pause', RESUME = '▶ Resume';
+  function setPaused(on) {
+    if (!tour.playing || tour.paused === on) return;
+    tour.paused = on;
+    if (!on) { back = free ? { p: app.camera.position.toArray(), q: app.controls.target.toArray(), u: 0 } : null; free = false; app.controls.enabled = false; }
+    showPause();
+  }
+  function showPause() {
+    document.body.classList.toggle('tour-paused', tour.paused);
+    pauseBtn.innerHTML = tour.paused ? RESUME : PAUSE;
+    pauseBtn.classList.toggle('primary', tour.paused);
+  }
+  function clearPause() { tour.paused = false; free = false; back = null; showPause(); }
+  // a click, drag or scroll on the map while the flight is on: pause, and hand the view over
+  function touch() {
+    if (!tour.playing) return;
+    setPaused(true);
+    free = true; app.controls.enabled = true;
+  }
   const tour = app.tour = {
-    playing: false, t: 0, END, shots: S,
+    playing: false, paused: false, t: 0, END, shots: S,
+    pause() { setPaused(true); }, resume() { setPaused(false); }, toggle() { setPaused(!tour.paused); },
     start(from = 0) {
       if (app.warn.drill.step >= 0) app.warn.drill.stop();
       tour.t = from; tour.playing = true; shown = -1;
+      clearPause();
       for (const e of ev) e.done = false;
       document.body.classList.add('touring'); cap.classList.add('on');
       app.controls.enabled = false; btn.textContent = '■ Stop the fly-through';
@@ -158,6 +193,7 @@ export function initTour(app, ui) {
     },
     stop(finished) {
       tour.playing = false;
+      clearPause();
       app.warn.alarm(false);
       document.body.classList.remove('touring');
       app.controls.enabled = true; btn.textContent = '▶ Fly-through, 3 min';
@@ -167,9 +203,30 @@ export function initTour(app, ui) {
     seek(t) { tour.start(t); tour.playing = false; app.settle(); },            // one still frame of the tour (used for checks and stills)
     look(x, z, h, tx, tz, th) { app.setView(up(x, z, h), at(tx, tz, th)); },   // a view given as heights above the ground
   };
-  btn.onclick = () => (tour.playing ? tour.stop(false) : tour.start(0));
+  // buttons give up the keyboard focus after a click, so that the space bar pauses instead of pressing them again
+  btn.onclick = () => { btn.blur(); if (tour.playing) tour.stop(false); else tour.start(0); };
+  pauseBtn.onclick = () => { pauseBtn.blur(); tour.toggle(); };
+  // listening on the window, on the way down, so the view is already free when the map controls get the same event.
+  // The map is the 3D view and the labels that float over it; buttons and panels are not the map.
+  const onMap = (e) => { if (e.target instanceof Element && e.target.closest('#view, #labels')) touch(); };
+  window.addEventListener('pointerdown', onMap, true);
+  window.addEventListener('wheel', onMap, { capture: true, passive: true });
   app.hooks.push((dt) => {
     if (!tour.playing) return;
+    if (tour.paused) {                                   // hold the picture steady until the person takes the view
+      if (!free) { const { p, q } = camAt(Math.min(tour.t, END)); setCam(p, q); }
+      return;
+    }
+    if (back) {
+      const { p, q } = camAt(Math.min(tour.t, END));
+      back.u += dt / 0.9;
+      if (back.u < 1 && Math.hypot(back.p[0] - p[0], back.p[1] - p[1], back.p[2] - p[2]) + Math.hypot(back.q[0] - q[0], back.q[1] - q[1], back.q[2] - q[2]) > 1) {
+        const k = back.u * back.u * (3 - 2 * back.u), mix = (a, b) => a.map((v, j) => v + (b[j] - v) * k);
+        setCam(mix(back.p, p), mix(back.q, q));
+        return;
+      }
+      back = null;
+    }
     tour.t += dt;
     apply(Math.min(tour.t, END), false);
     if (tour.t >= END) tour.stop(true);

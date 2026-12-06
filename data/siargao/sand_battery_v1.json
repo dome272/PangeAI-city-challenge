@@ -1,0 +1,116 @@
+{
+ "villages": [
+  {
+   "site": "V01",
+   "demand_mwh_day": 242.6,
+   "heat_mwh": 485.2,
+   "power_after_battery_mwh_max": 242.6,
+   "spare_mwp": 27.7,
+   "spare_mwh_day": 105.5,
+   "days_to_fill": 4.6,
+   "silos": 5,
+   "tonnes": 9700.0
+  },
+  {
+   "site": "V02",
+   "demand_mwh_day": 52.8,
+   "heat_mwh": 105.6,
+   "power_after_battery_mwh_max": 52.8,
+   "spare_mwp": 5.7,
+   "spare_mwh_day": 21.3,
+   "days_to_fill": 5.0,
+   "silos": 2,
+   "tonnes": 2110.0
+  },
+  {
+   "site": "V03",
+   "demand_mwh_day": 28.5,
+   "heat_mwh": 57.0,
+   "power_after_battery_mwh_max": 28.5,
+   "spare_mwp": 3.6,
+   "spare_mwh_day": 14.3,
+   "days_to_fill": 4.0,
+   "silos": 1,
+   "tonnes": 1140.0
+  },
+  {
+   "site": "V04",
+   "demand_mwh_day": 25.1,
+   "heat_mwh": 50.2,
+   "power_after_battery_mwh_max": 25.1,
+   "spare_mwp": 3.2,
+   "spare_mwh_day": 12.7,
+   "days_to_fill": 4.0,
+   "silos": 1,
+   "tonnes": 1000.0
+  },
+  {
+   "site": "V05",
+   "demand_mwh_day": 19.6,
+   "heat_mwh": 39.2,
+   "power_after_battery_mwh_max": 19.6,
+   "spare_mwp": 2.5,
+   "spare_mwh_day": 10.0,
+   "days_to_fill": 3.9,
+   "silos": 1,
+   "tonnes": 780.0
+  },
+  {
+   "site": "V06",
+   "demand_mwh_day": 14.3,
+   "heat_mwh": 28.6,
+   "power_after_battery_mwh_max": 14.3,
+   "spare_mwp": 1.5,
+   "spare_mwh_day": 5.6,
+   "days_to_fill": 5.1,
+   "silos": 1,
+   "tonnes": 570.0
+  },
+  {
+   "site": "V07",
+   "demand_mwh_day": 15.9,
+   "heat_mwh": 31.8,
+   "power_after_battery_mwh_max": 15.9,
+   "spare_mwp": 2.0,
+   "spare_mwh_day": 7.9,
+   "days_to_fill": 4.0,
+   "silos": 1,
+   "tonnes": 640.0
+  },
+  {
+   "site": "V08",
+   "demand_mwh_day": 12.0,
+   "heat_mwh": 24.0,
+   "power_after_battery_mwh_max": 12.0,
+   "spare_mwp": 1.6,
+   "spare_mwh_day": 6.3,
+   "days_to_fill": 3.8,
+   "silos": 1,
+   "tonnes": 480.0
+  },
+  {
+   "site": "V09",
+   "demand_mwh_day": 10.2,
+   "heat_mwh": 20.4,
+   "power_after_battery_mwh_max": 10.2,
+   "spare_mwp": 1.3,
+   "spare_mwh_day": 5.1,
+   "days_to_fill": 4.0,
+   "silos": 1,
+   "tonnes": 410.0
+  }
+ ],
+ "total": {
+  "heat_mwh": 842,
+  "power_after_battery_mwh_max": 421,
+  "spare_mwh_day": 189,
+  "silos": 14,
+  "tonnes": 16840.0
+ },
+ "assumptions": {
+  "heat_days": 2,
+  "best_heat_to_power": 0.5,
+  "silo_mwh": 100,
+  "silo_tonnes": 2000
+ }
+}

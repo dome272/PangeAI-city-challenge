@@ -28,4 +28,6 @@ One rooftop-solar and battery microgrid per village, because PangeAI finds no su
 - 60% of roof area usable, at 0.18 kWp per m2. Roof area is taken as the planned building footprint.
 - Batteries hold one full day of demand, so a village runs through the night and through a day of typhoon cloud. Power rating equals the peak.
 
+Heat storage alongside the batteries (crop drying, kitchens, typhoon backup): see [sand_battery_v1.md](sand_battery_v1.md).
+
 Re-run: `python3 analysis/size_microgrid.py`

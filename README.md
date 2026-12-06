@@ -31,19 +31,23 @@ All 108,183 residents of 2025 are placed on the 9 home shapes (`residents` sums 
 | Every PangeAI call_id | [data/siargao/call_log.csv](data/siargao/call_log.csv) |
 | Energy and land readings per village | [data/siargao/energy_land_v1.md](data/siargao/energy_land_v1.md) |
 | Solar and battery microgrid sizing | [data/siargao/solar_microgrid_v1.md](data/siargao/solar_microgrid_v1.md) |
+| Sand heat stores (crop drying, kitchens, typhoon backup) | [data/siargao/sand_battery_v1.md](data/siargao/sand_battery_v1.md) |
 | Master plan: streets, hubs, airport, coast | [data/siargao/master_plan_v1.md](data/siargao/master_plan_v1.md) |
 | Emergency shelters: 25 sites, sized (master plan v3 map) | [data/siargao/shelters_v3.md](data/siargao/shelters_v3.md), first pass in [shelters_v2.md](data/siargao/shelters_v2.md) |
 | Tsunami check (outside sources, design response) | [data/siargao/tsunami_v1.md](data/siargao/tsunami_v1.md) |
 | Tsunami refuge towers (29 village, 4 day-use coast) | [data/siargao/refuge_towers_v1.md](data/siargao/refuge_towers_v1.md) |
 | Early warning system (sensors, triggers, sirens; own design with outside sources) | [data/siargao/warning_system_v1.md](data/siargao/warning_system_v1.md) |
+| Bike paths, free e-bikes and charging stations (own design, own measurements) | [data/siargao/mobility_v1.md](data/siargao/mobility_v1.md) |
 | Bamboo and coconut building yards and bamboo groves (sourced yields, PangeAI-checked sites) | [data/siargao/building_yards_v1.md](data/siargao/building_yards_v1.md) |
 | Shelter and tower hazard check (PangeAI receipts) | [data/siargao/shelter_hazard_check_v1.csv](data/siargao/shelter_hazard_check_v1.csv) |
+| Electric bancas, mainland e-ferry and four solar docks (own design, dock sites checked in PangeAI) | [data/siargao/electric_bancas_v1.md](data/siargao/electric_bancas_v1.md) |
 | Offshore solar check (rejected) | [data/siargao/offshore_solar_v1.md](data/siargao/offshore_solar_v1.md) |
 | Check log for outside-source figures | [data/siargao/source_checks.md](data/siargao/source_checks.md) |
 | Design brief for the 3D twin | [docs/design_brief_3d.md](docs/design_brief_3d.md) |
 | Rock under villages and shelters (outside geology data) | [data/siargao/geology_v1.md](data/siargao/geology_v1.md) |
 | Building for quakes and liquefaction | [data/siargao/quake_liquefaction_design_v1.md](data/siargao/quake_liquefaction_design_v1.md) |
 | Replanting plan and green/carbon balance | [data/siargao/replanting_plan.md](data/siargao/replanting_plan.md) |
+| Farms: fields, pasture and a raised farm mound (animal refuge) per village | [data/siargao/farms_v1.md](data/siargao/farms_v1.md) |
 | Analysis code | [analysis/](analysis/) |
 | 3D digital twin: fly, click for receipts, switch worst cases on, 3-minute fly-through | [twin/](twin/README.md). Run `cd twin && python3 -m http.server 8000`, then open http://localhost:8000 |
 | How the twin's data is built, its sources and our own measurements | [analysis/twin/README.md](analysis/twin/README.md) |
