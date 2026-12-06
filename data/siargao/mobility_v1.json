@@ -1,0 +1,707 @@
+{
+ "summary": {
+  "built_by": "analysis/twin/s08_mobility.py",
+  "receipts": {
+   "grid": "export_grid 57c7b1a4a9f46a7e",
+   "roads": "twin/data/roads.json (Overture 2026-11-18.0, same release as export_features a3e37f561ab2d820)"
+  },
+  "rules": {
+   "join_road_m": 12.0,
+   "join_lane_m": 6.0,
+   "gate_station_if_hub_farther_than_m": 300.0
+  },
+  "bike_path_km": 185.1,
+  "bike_path_lifted_km": 85.3,
+  "network_parts": 18,
+  "network_parts_km": [
+   180.7,
+   2.6,
+   0.4,
+   0.2,
+   0.2,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "village_spine_km": 48.7,
+  "village_link_km": 2.19,
+  "stations": 17,
+  "stations_by_kind": {
+   "hub": 9,
+   "gate": 3,
+   "airport": 1,
+   "coast": 4
+  },
+  "stations_in_zone": {
+   "coastal flood": [],
+   "landslide": [],
+   "wildfire": [
+    "M-AIR",
+    "M-CLOUD9",
+    "M-GENERA",
+    "M-DAPAPO",
+    "M-DELCAR"
+   ]
+  },
+  "longest_ride_to_island_hub": [
+   36.4,
+   "V09"
+  ]
+ },
+ "villages": [
+  {
+   "id": "V01",
+   "name": "Village 01",
+   "hub_to_road_m": 1231,
+   "spine_km": 23.86,
+   "link_km": 0.15,
+   "spine_reaches": [
+    "road",
+    "R2",
+    "R3",
+    "H-V01",
+    "N01",
+    "N02",
+    "N05",
+    "N06",
+    "N07",
+    "N08",
+    "N09",
+    "T05",
+    "T07",
+    "T11",
+    "T12",
+    "T13",
+    "T18",
+    "T23"
+   ],
+   "spine_misses": [],
+   "nearest_village": {
+    "id": "V06",
+    "ride_km": 6.7
+   },
+   "ride_to_island_hub_km": 0.0,
+   "ride_km": {
+    "V02": 14.0,
+    "V03": 30.5,
+    "V04": 32.5,
+    "V05": 14.1,
+    "V06": 6.7,
+    "V07": 28.0,
+    "V08": 8.4,
+    "V09": 36.4
+   }
+  },
+  {
+   "id": "V02",
+   "name": "Village 02",
+   "hub_to_road_m": 513,
+   "spine_km": 6.24,
+   "link_km": 0.09,
+   "spine_reaches": [
+    "road",
+    "H-V02",
+    "N12",
+    "N14",
+    "T03",
+    "T04",
+    "T06",
+    "T16",
+    "T20",
+    "T21",
+    "T24"
+   ],
+   "spine_misses": [],
+   "nearest_village": {
+    "id": "V06",
+    "ride_km": 9.3
+   },
+   "ride_to_island_hub_km": 14.0,
+   "ride_km": {
+    "V01": 14.0,
+    "V03": 37.9,
+    "V04": 39.9,
+    "V05": 19.1,
+    "V06": 9.3,
+    "V07": 35.5,
+    "V08": 19.9,
+    "V09": 43.9
+   }
+  },
+  {
+   "id": "V03",
+   "name": "Village 03",
+   "hub_to_road_m": 1171,
+   "spine_km": 2.14,
+   "link_km": 0.91,
+   "spine_reaches": [
+    "road",
+    "H-V03",
+    "N11"
+   ],
+   "spine_misses": [],
+   "nearest_village": {
+    "id": "V07",
+    "ride_km": 2.7
+   },
+   "ride_to_island_hub_km": 30.5,
+   "ride_km": {
+    "V01": 30.5,
+    "V02": 37.9,
+    "V04": 4.3,
+    "V05": 21.0,
+    "V06": 34.7,
+    "V07": 2.7,
+    "V08": 31.1,
+    "V09": 8.3
+   }
+  },
+  {
+   "id": "V04",
+   "name": "Village 04",
+   "hub_to_road_m": 67,
+   "spine_km": 3.69,
+   "link_km": 0.16,
+   "spine_reaches": [
+    "road",
+    "H-V04",
+    "N10",
+    "T02",
+    "T09",
+    "T14",
+    "T19"
+   ],
+   "spine_misses": [],
+   "nearest_village": {
+    "id": "V09",
+    "ride_km": 4.1
+   },
+   "ride_to_island_hub_km": 32.5,
+   "ride_km": {
+    "V01": 32.5,
+    "V02": 39.9,
+    "V03": 4.3,
+    "V05": 23.0,
+    "V06": 36.7,
+    "V07": 4.7,
+    "V08": 33.1,
+    "V09": 4.1
+   }
+  },
+  {
+   "id": "V05",
+   "name": "Village 05",
+   "hub_to_road_m": 641,
+   "spine_km": 0.47,
+   "link_km": 0.47,
+   "spine_reaches": [
+    "road",
+    "R1"
+   ],
+   "spine_misses": [],
+   "nearest_village": {
+    "id": "V01",
+    "ride_km": 14.1
+   },
+   "ride_to_island_hub_km": 14.1,
+   "ride_km": {
+    "V01": 14.1,
+    "V02": 19.1,
+    "V03": 21.0,
+    "V04": 23.0,
+    "V06": 18.4,
+    "V07": 18.6,
+    "V08": 14.8,
+    "V09": 27.0
+   }
+  },
+  {
+   "id": "V06",
+   "name": "Village 06",
+   "hub_to_road_m": 560,
+   "spine_km": 4.5,
+   "link_km": 0.11,
+   "spine_reaches": [
+    "road",
+    "R4",
+    "N03",
+    "N13",
+    "T10",
+    "T27"
+   ],
+   "spine_misses": [],
+   "nearest_village": {
+    "id": "V01",
+    "ride_km": 6.7
+   },
+   "ride_to_island_hub_km": 6.7,
+   "ride_km": {
+    "V01": 6.7,
+    "V02": 9.3,
+    "V03": 34.7,
+    "V04": 36.7,
+    "V05": 18.4,
+    "V07": 32.3,
+    "V08": 12.6,
+    "V09": 40.6
+   }
+  },
+  {
+   "id": "V07",
+   "name": "Village 07",
+   "hub_to_road_m": 148,
+   "spine_km": 4.11,
+   "link_km": 0.15,
+   "spine_reaches": [
+    "road",
+    "H-V07",
+    "N04",
+    "T01",
+    "T15",
+    "T25",
+    "T28"
+   ],
+   "spine_misses": [],
+   "nearest_village": {
+    "id": "V03",
+    "ride_km": 2.7
+   },
+   "ride_to_island_hub_km": 28.0,
+   "ride_km": {
+    "V01": 28.0,
+    "V02": 35.5,
+    "V03": 2.7,
+    "V04": 4.7,
+    "V05": 18.6,
+    "V06": 32.3,
+    "V08": 28.7,
+    "V09": 8.6
+   }
+  },
+  {
+   "id": "V08",
+   "name": "Village 08",
+   "hub_to_road_m": 234,
+   "spine_km": 1.55,
+   "link_km": 0.08,
+   "spine_reaches": [
+    "road",
+    "H-V08",
+    "T17",
+    "T22"
+   ],
+   "spine_misses": [],
+   "nearest_village": {
+    "id": "V01",
+    "ride_km": 8.4
+   },
+   "ride_to_island_hub_km": 8.4,
+   "ride_km": {
+    "V01": 8.4,
+    "V02": 19.9,
+    "V03": 31.1,
+    "V04": 33.1,
+    "V05": 14.8,
+    "V06": 12.6,
+    "V07": 28.7,
+    "V09": 37.0
+   }
+  },
+  {
+   "id": "V09",
+   "name": "Village 09",
+   "hub_to_road_m": 252,
+   "spine_km": 2.14,
+   "link_km": 0.07,
+   "spine_reaches": [
+    "road",
+    "H-V09",
+    "T08",
+    "T26",
+    "T29"
+   ],
+   "spine_misses": [],
+   "nearest_village": {
+    "id": "V04",
+    "ride_km": 4.1
+   },
+   "ride_to_island_hub_km": 36.4,
+   "ride_km": {
+    "V01": 36.4,
+    "V02": 43.9,
+    "V03": 8.3,
+    "V04": 4.1,
+    "V05": 27.0,
+    "V06": 40.6,
+    "V07": 8.6,
+    "V08": 37.0
+   }
+  }
+ ],
+ "stations": [
+  {
+   "id": "M-V01",
+   "kind": "hub",
+   "village": "V01",
+   "offers": [
+    "free e-bikes",
+    "e-bike chargers",
+    "e-scooter chargers",
+    "car chargers"
+   ],
+   "why": "village hub",
+   "zones": {
+    "coastal flood": 0.0,
+    "landslide": 0.0,
+    "wildfire": 0.0,
+    "liquefaction": 1.0,
+    "earthquake": 1.0
+   },
+   "lon": 126.0336,
+   "lat": 9.917465
+  },
+  {
+   "id": "M-V01g",
+   "kind": "gate",
+   "village": "V01",
+   "offers": [
+    "free e-bikes",
+    "e-bike chargers",
+    "e-scooter chargers"
+   ],
+   "why": "where the village bike spine meets the plan road (1231 m from the hub)",
+   "zones": {
+    "coastal flood": 0.0,
+    "landslide": 0.0,
+    "wildfire": 0.0,
+    "liquefaction": 1.0,
+    "earthquake": 1.0
+   },
+   "lon": 126.041847,
+   "lat": 9.911408
+  },
+  {
+   "id": "M-V02",
+   "kind": "hub",
+   "village": "V02",
+   "offers": [
+    "free e-bikes",
+    "e-bike chargers",
+    "e-scooter chargers",
+    "car chargers"
+   ],
+   "why": "village hub",
+   "zones": {
+    "coastal flood": 0.0,
+    "landslide": 0.0,
+    "wildfire": 0.0,
+    "liquefaction": 1.0,
+    "earthquake": 1.0
+   },
+   "lon": 125.975701,
+   "lat": 9.888007
+  },
+  {
+   "id": "M-V02g",
+   "kind": "gate",
+   "village": "V02",
+   "offers": [
+    "free e-bikes",
+    "e-bike chargers",
+    "e-scooter chargers"
+   ],
+   "why": "where the village bike spine meets the plan road (513 m from the hub)",
+   "zones": {
+    "coastal flood": 0.0,
+    "landslide": 0.0,
+    "wildfire": 0.0,
+    "liquefaction": null,
+    "earthquake": 1.0
+   },
+   "lon": 125.973621,
+   "lat": 9.891423
+  },
+  {
+   "id": "M-V03",
+   "kind": "hub",
+   "village": "V03",
+   "offers": [
+    "free e-bikes",
+    "e-bike chargers",
+    "e-scooter chargers",
+    "car chargers"
+   ],
+   "why": "village hub",
+   "zones": {
+    "coastal flood": 0.0,
+    "landslide": 0.0,
+    "wildfire": 0.0,
+    "liquefaction": 1.0,
+    "earthquake": 1.0
+   },
+   "lon": 126.100284,
+   "lat": 9.901509
+  },
+  {
+   "id": "M-V04",
+   "kind": "hub",
+   "village": "V04",
+   "offers": [
+    "free e-bikes",
+    "e-bike chargers",
+    "e-scooter chargers",
+    "car chargers"
+   ],
+   "why": "village hub",
+   "zones": {
+    "coastal flood": 0.0,
+    "landslide": 0.0,
+    "wildfire": 0.0,
+    "liquefaction": 1.0,
+    "earthquake": 1.0
+   },
+   "lon": 126.114035,
+   "lat": 9.874476
+  },
+  {
+   "id": "M-V05",
+   "kind": "hub",
+   "village": "V05",
+   "offers": [
+    "free e-bikes",
+    "e-bike chargers",
+    "e-scooter chargers",
+    "car chargers"
+   ],
+   "why": "village hub",
+   "zones": {
+    "coastal flood": 0.0,
+    "landslide": 0.0,
+    "wildfire": 0.0,
+    "liquefaction": 1.0,
+    "earthquake": 1.0
+   },
+   "lon": 126.052813,
+   "lat": 9.999317
+  },
+  {
+   "id": "M-V06",
+   "kind": "hub",
+   "village": "V06",
+   "offers": [
+    "free e-bikes",
+    "e-bike chargers",
+    "e-scooter chargers",
+    "car chargers"
+   ],
+   "why": "village hub",
+   "zones": {
+    "coastal flood": 0.0,
+    "landslide": 0.0,
+    "wildfire": 0.0,
+    "liquefaction": 1.0,
+    "earthquake": 1.0
+   },
+   "lon": 126.018764,
+   "lat": 9.88252
+  },
+  {
+   "id": "M-V06g",
+   "kind": "gate",
+   "village": "V06",
+   "offers": [
+    "free e-bikes",
+    "e-bike chargers",
+    "e-scooter chargers"
+   ],
+   "why": "where the village bike spine meets the plan road (560 m from the hub)",
+   "zones": {
+    "coastal flood": 0.0,
+    "landslide": 0.0,
+    "wildfire": 0.0,
+    "liquefaction": 1.0,
+    "earthquake": 1.0
+   },
+   "lon": 126.014315,
+   "lat": 9.882518
+  },
+  {
+   "id": "M-V07",
+   "kind": "hub",
+   "village": "V07",
+   "offers": [
+    "free e-bikes",
+    "e-bike chargers",
+    "e-scooter chargers",
+    "car chargers"
+   ],
+   "why": "village hub",
+   "zones": {
+    "coastal flood": 0.0,
+    "landslide": 0.0,
+    "wildfire": 0.0,
+    "liquefaction": 1.0,
+    "earthquake": 1.0
+   },
+   "lon": 126.111441,
+   "lat": 9.910516
+  },
+  {
+   "id": "M-V08",
+   "kind": "hub",
+   "village": "V08",
+   "offers": [
+    "free e-bikes",
+    "e-bike chargers",
+    "e-scooter chargers",
+    "car chargers"
+   ],
+   "why": "village hub",
+   "zones": {
+    "coastal flood": 0.0,
+    "landslide": 0.0,
+    "wildfire": 0.0,
+    "liquefaction": 1.0,
+    "earthquake": 1.0
+   },
+   "lon": 126.072125,
+   "lat": 9.949772
+  },
+  {
+   "id": "M-V09",
+   "kind": "hub",
+   "village": "V09",
+   "offers": [
+    "free e-bikes",
+    "e-bike chargers",
+    "e-scooter chargers",
+    "car chargers"
+   ],
+   "why": "village hub",
+   "zones": {
+    "coastal flood": 0.0,
+    "landslide": 0.0,
+    "wildfire": 0.0,
+    "liquefaction": 1.0,
+    "earthquake": 1.0
+   },
+   "lon": 126.094408,
+   "lat": 9.87806
+  },
+  {
+   "id": "M-AIR",
+   "kind": "airport",
+   "village": null,
+   "offers": [
+    "free e-bikes",
+    "e-bike chargers",
+    "e-scooter chargers",
+    "car chargers"
+   ],
+   "why": "Sayak Airport, on the plan road nearest the terminal area (154 m from the airport's centre)",
+   "zones": {
+    "coastal flood": 0.0,
+    "landslide": 0.0,
+    "wildfire": 1.0,
+    "liquefaction": 1.0,
+    "earthquake": 1.0
+   },
+   "lon": 126.016881,
+   "lat": 9.857903
+  },
+  {
+   "id": "M-CLOUD9",
+   "kind": "coast",
+   "village": null,
+   "offers": [
+    "free e-bikes",
+    "e-bike chargers",
+    "e-scooter chargers",
+    "car chargers"
+   ],
+   "why": "Cloud 9, day use only (nobody sleeps on the coast)",
+   "zones": {
+    "coastal flood": 0.0,
+    "landslide": 0.0,
+    "wildfire": 1.0,
+    "liquefaction": 1.0,
+    "earthquake": 1.0
+   },
+   "lon": 126.166833,
+   "lat": 9.809746
+  },
+  {
+   "id": "M-GENERA",
+   "kind": "coast",
+   "village": null,
+   "offers": [
+    "free e-bikes",
+    "e-bike chargers",
+    "e-scooter chargers",
+    "car chargers"
+   ],
+   "why": "General Luna, day use only (nobody sleeps on the coast)",
+   "zones": {
+    "coastal flood": 0.0,
+    "landslide": 0.0,
+    "wildfire": 1.0,
+    "liquefaction": null,
+    "earthquake": 1.0
+   },
+   "lon": 126.156068,
+   "lat": 9.783547
+  },
+  {
+   "id": "M-DAPAPO",
+   "kind": "coast",
+   "village": null,
+   "offers": [
+    "free e-bikes",
+    "e-bike chargers",
+    "e-scooter chargers",
+    "car chargers"
+   ],
+   "why": "Dapa port, day use only (nobody sleeps on the coast)",
+   "zones": {
+    "coastal flood": 0.0,
+    "landslide": 0.0,
+    "wildfire": 1.0,
+    "liquefaction": 1.0,
+    "earthquake": 1.0
+   },
+   "lon": 126.052072,
+   "lat": 9.757083
+  },
+  {
+   "id": "M-DELCAR",
+   "kind": "coast",
+   "village": null,
+   "offers": [
+    "free e-bikes",
+    "e-bike chargers",
+    "e-scooter chargers",
+    "car chargers"
+   ],
+   "why": "Del Carmen, day use only (nobody sleeps on the coast)",
+   "zones": {
+    "coastal flood": 0.0,
+    "landslide": 0.0,
+    "wildfire": 1.0,
+    "liquefaction": 1.0,
+    "earthquake": 1.0
+   },
+   "lon": 125.971967,
+   "lat": 9.870888
+  }
+ ]
+}

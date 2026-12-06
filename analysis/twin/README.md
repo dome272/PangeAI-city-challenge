@@ -7,7 +7,7 @@ and these scripts build those files from three kinds of input:
    PangeAI's own download links could not be reached from the build machine, so the scripts read the originals.
 2. **The PangeAI 100 m grid** that the plan already exported (`export_grid 57c7b1a4a9f46a7e`,
    `data/siargao/raw/grid_100m_baseline_57c7b1a4a9f46a7e.tif`).
-3. **The plan files** in `data/siargao`. The scripts read them and never write to them.
+3. **The plan files** in `data/siargao`. The scripts read them and never write to them, except `s08_mobility.py`, which writes the mobility plan files it owns.
 
 The twin's own PangeAI calls are logged in [`data/siargao/twin_call_log.csv`](../../data/siargao/twin_call_log.csv).
 The hazard zone rules shown in the twin are a copy of the `list_layers a453cb4bd9b84973` reply, kept in
@@ -21,7 +21,7 @@ Needs Python 3 with `numpy`, `scipy`, `rasterio`, `shapely`, `pillow`, `pyarrow`
 python3 analysis/twin/fetch_open_data.py ../work/raw      # elevation, land cover, satellite scenes
 python3 analysis/twin/fetch_overture.py  ../work/raw      # today's roads and buildings
 export TWIN_RAW=../work/raw TWIN_CACHE=../work/cache
-for s in s01_terrain s02_basemap_today s03_roads s04_villages s05_plan_basemap s06_buildings_today s07_pack; do
+for s in s01_terrain s02_basemap_today s03_roads s04_villages s05_plan_basemap s06_buildings_today s07_pack s08_mobility; do
   python3 analysis/twin/$s.py
 done
 ```
@@ -39,6 +39,7 @@ The fetched rasters and the caches stay outside the repo. Only the packed result
 | `s05_plan_basemap.py` | land cover, coast belt, village layout, plan roads | `cover_today.png`, `cover_plan.png`, `zones.png`, `basemap_plan.webp` |
 | `s06_buildings_today.py` | Overture buildings | `buildings_today.json`: 36,636 boxes |
 | `s07_pack.py` | PangeAI grid, plan files, both call logs | `twin.json`: hazard grid, plan features, every number and receipt the twin shows |
+| `s08_mobility.py` | `roads.json`, `villages.json`, `twin.json`, PangeAI grid | `mobility.json`: bike paths, village bike lanes, stations and their hazard check. Also writes `data/siargao/mobility_v1.json` and `.geojson`, the only plan files a twin step writes ([mobility_v1.md](../../data/siargao/mobility_v1.md)) |
 
 `s07_pack.py` copies table numbers out of the plan's own markdown and JSON files and stops with an error if a number
 it expects is no longer there, so the twin cannot drift from the plan documents without anyone noticing. It also stops
