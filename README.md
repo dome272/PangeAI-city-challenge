@@ -36,4 +36,4 @@ Nobody sleeps within 300 m of the coast any more. The coast becomes mangrove and
 | 3D digital twin: fly, click for receipts, switch worst cases on, 3-minute fly-through | [twin/](twin/README.md). Run `cd twin && python3 -m http.server 8000`, then open http://localhost:8000 |
 | How the twin's data is built, its sources and our own measurements | [analysis/twin/README.md](analysis/twin/README.md) |
 | The twin's own PangeAI call_ids | [data/siargao/twin_call_log.csv](data/siargao/twin_call_log.csv) |
-| 1-minute film (57 s, made with demoreel) | [film/siargao_film.zip](film/siargao_film.zip), receipts and how it was made in [film/README.md](film/README.md) |
+| 1-minute film (55 s, made with demoreel) | [film/siargao_film.zip](film/siargao_film.zip), receipts and how it was made in [film/README.md](film/README.md) |

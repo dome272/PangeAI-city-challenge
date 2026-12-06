@@ -1,68 +1,52 @@
 {
-  "project": "Siargao, rebuilt on honest ground",
+  "project": "Siargao Island",
   "team": [
+    "Claude",
     "Annabell Sawyer",
     "Dominic Rampas"
   ],
-  "one_liner": "A 3D twin of a hard island, redesigned so siting removes every avoidable hazard",
+  "one_liner": "",
   "event": "MomenTUM x PangeAI",
-  "music": "music/visionary-connection.mp3",
+  "music": "music/honolulu.mp3",
   "music_start": "auto",
   "beats": [
     {
-      "id": "hook",
+      "id": "open",
       "kind": "title",
-      "dur": 3.5,
-      "text": "What if there is *no safe ground?*"
+      "dur": 2.5,
+      "eyebrow": "MomenTUM x PangeAI",
+      "text": "Siargao Island, *Philippines*"
     },
     {
       "id": "problem",
       "kind": "title",
-      "dur": 4.5,
-      "eyebrow": "The problem",
-      "text": "Siargao: the *whole island* shakes",
-      "sub": "108,183 residents, every one of them in the earthquake zone."
-    },
-    {
-      "id": "name",
-      "kind": "title",
       "dur": 3,
-      "eyebrow": "Meet",
-      "text": "Siargao, rebuilt on *honest ground*",
-      "sub": "A 3D twin of a hard island, redesigned so siting removes every avoidable hazard"
+      "eyebrow": "The big problem",
+      "text": "No safe zones from *earthquakes* and liquefaction"
     },
     {
       "id": "a_redesign",
       "kind": "clip",
       "src": "clips/a_redesign.mp4",
-      "kicker": "01 · Move",
+      "kicker": "The move",
       "caption": "Everyone moves *inland*, to nine villages",
       "frame": "panel",
-      "sketch": "today's coast towns give way to forest villages"
+      "sketch": "coast towns give way to forest villages"
     },
     {
-      "id": "b_receipts",
+      "id": "g_zones",
       "kind": "clip",
-      "src": "clips/b_receipts.mp4",
-      "kicker": "02 · Prove",
-      "caption": "Every number has a *receipt*",
+      "src": "clips/g_zones.mp4",
+      "kicker": "Landslide · Wildfire",
+      "caption": "Villages sit *outside* both zones",
       "frame": "panel",
-      "sketch": "click a call_id chip, the receipts log opens"
-    },
-    {
-      "id": "c_tower",
-      "kind": "clip",
-      "src": "clips/c_tower.mp4",
-      "kicker": "03 · Refuge",
-      "caption": "Sirens sound. Everyone walks *up.*",
-      "frame": "panel",
-      "sketch": "refuge tower and its 400 m walking ring"
+      "sketch": "landslide and wildfire zones with the village sites between them"
     },
     {
       "id": "d_viaduct",
       "kind": "clip",
       "src": "clips/d_viaduct.mp4",
-      "kicker": "04 · Connect",
+      "kicker": "Landslide",
       "caption": "Roads lifted *over* landslide ground",
       "frame": "panel",
       "sketch": "canopy viaduct over the landslide zone"
@@ -71,32 +55,69 @@
       "id": "e_coast",
       "kind": "clip",
       "src": "clips/e_coast.mp4",
-      "kicker": "05 · Replant",
-      "caption": "The coast goes back to *mangroves*",
+      "kicker": "Coastal flood",
+      "caption": "No beds within *300 m* of the sea",
       "frame": "panel",
-      "sketch": "General Luna, coast belt replanted"
+      "sketch": "General Luna, coast belt"
+    },
+    {
+      "id": "c_tower",
+      "kind": "clip",
+      "src": "clips/c_tower.mp4",
+      "kicker": "Tsunami",
+      "caption": "Sirens sound. Everyone walks *up.*",
+      "frame": "panel",
+      "sketch": "refuge tower among homes"
+    },
+    {
+      "id": "h_homes",
+      "kind": "clip",
+      "src": "clips/h_homes.mp4",
+      "kicker": "Earthquake · Liquefaction",
+      "caption": "Light homes on stiff *raft foundations*",
+      "frame": "panel",
+      "sketch": "homes close up"
+    },
+    {
+      "id": "i_hub",
+      "kind": "clip",
+      "src": "clips/i_hub.mp4",
+      "kicker": "Heat · Extra",
+      "caption": "*Solar* and batteries in every village",
+      "frame": "panel",
+      "sketch": "village hub with solar roofs and battery hall"
+    },
+    {
+      "id": "b_receipts",
+      "kind": "clip",
+      "src": "clips/b_receipts.mp4",
+      "kicker": "Receipts",
+      "caption": "Every number has a *receipt*",
+      "frame": "panel",
+      "sketch": "click a call_id chip, receipts log opens"
     },
     {
       "id": "f_worst",
       "kind": "clip",
       "src": "clips/f_worst.mp4",
-      "kicker": "06 · Worst case",
+      "kicker": "Worst case",
       "caption": "All six worst cases, *switched on*",
       "frame": "panel",
-      "sketch": "click All worst cases on over the island"
+      "sketch": "click All worst cases on"
     },
     {
       "id": "result",
       "kind": "title",
-      "dur": 4,
+      "dur": 3,
       "eyebrow": "The result",
       "text": "Landslide, wildfire, coastal flood: *0*",
-      "sub": "Down from 43,320, 77,927 and 5,352 residents. Quake and liquefaction are built for, not dodged."
+      "sub": "Quake and liquefaction: safe by engineering."
     },
     {
       "id": "team",
       "kind": "team",
-      "dur": 4
+      "dur": 3.5,
+      "eyebrow": "MomenTUM x PangeAI"
     }
   ]
 }
