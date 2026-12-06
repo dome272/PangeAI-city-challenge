@@ -1,0 +1,4 @@
+{"fps": 30, "dur": 6.5, "hideUI": false, "css": "#right{display:none!important}",
+ "setup": ["(() => { const t = window.twin; t.tour.seek(140); t.tour.stop(false); document.getElementById('all-off').click(); t.setLayer('belt', false); })()"], "warm": 60,
+ "drift": {"a": [9000, 19000, 34000, 0, 0, 8500], "b": [3000, 23000, 37500, 0, 0, 8500]},
+ "cursorStart": [700, 700], "acts": [{"at": 0.3, "to": [99, 346], "dur": 1.1}, {"at": 1.6, "click": true}]}

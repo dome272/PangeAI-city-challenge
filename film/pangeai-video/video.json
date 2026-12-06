@@ -1,0 +1,102 @@
+{
+  "project": "Siargao, rebuilt on honest ground",
+  "team": [
+    "Annabell Sawyer",
+    "Dominic Rampas"
+  ],
+  "one_liner": "A 3D twin of a hard island, redesigned so siting removes every avoidable hazard",
+  "event": "MomenTUM x PangeAI",
+  "music": "music/visionary-connection.mp3",
+  "music_start": "auto",
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "title",
+      "dur": 3.5,
+      "text": "What if there is *no safe ground?*"
+    },
+    {
+      "id": "problem",
+      "kind": "title",
+      "dur": 4.5,
+      "eyebrow": "The problem",
+      "text": "Siargao: the *whole island* shakes",
+      "sub": "108,183 residents, every one of them in the earthquake zone."
+    },
+    {
+      "id": "name",
+      "kind": "title",
+      "dur": 3,
+      "eyebrow": "Meet",
+      "text": "Siargao, rebuilt on *honest ground*",
+      "sub": "A 3D twin of a hard island, redesigned so siting removes every avoidable hazard"
+    },
+    {
+      "id": "a_redesign",
+      "kind": "clip",
+      "src": "clips/a_redesign.mp4",
+      "kicker": "01 · Move",
+      "caption": "Everyone moves *inland*, to nine villages",
+      "frame": "panel",
+      "sketch": "today's coast towns give way to forest villages"
+    },
+    {
+      "id": "b_receipts",
+      "kind": "clip",
+      "src": "clips/b_receipts.mp4",
+      "kicker": "02 · Prove",
+      "caption": "Every number has a *receipt*",
+      "frame": "panel",
+      "sketch": "click a call_id chip, the receipts log opens"
+    },
+    {
+      "id": "c_tower",
+      "kind": "clip",
+      "src": "clips/c_tower.mp4",
+      "kicker": "03 · Refuge",
+      "caption": "Sirens sound. Everyone walks *up.*",
+      "frame": "panel",
+      "sketch": "refuge tower and its 400 m walking ring"
+    },
+    {
+      "id": "d_viaduct",
+      "kind": "clip",
+      "src": "clips/d_viaduct.mp4",
+      "kicker": "04 · Connect",
+      "caption": "Roads lifted *over* landslide ground",
+      "frame": "panel",
+      "sketch": "canopy viaduct over the landslide zone"
+    },
+    {
+      "id": "e_coast",
+      "kind": "clip",
+      "src": "clips/e_coast.mp4",
+      "kicker": "05 · Replant",
+      "caption": "The coast goes back to *mangroves*",
+      "frame": "panel",
+      "sketch": "General Luna, coast belt replanted"
+    },
+    {
+      "id": "f_worst",
+      "kind": "clip",
+      "src": "clips/f_worst.mp4",
+      "kicker": "06 · Worst case",
+      "caption": "All six worst cases, *switched on*",
+      "frame": "panel",
+      "sketch": "click All worst cases on over the island"
+    },
+    {
+      "id": "result",
+      "kind": "title",
+      "dur": 4,
+      "eyebrow": "The result",
+      "text": "Landslide, wildfire, coastal flood: *0*",
+      "sub": "Down from 43,320, 77,927 and 5,352 residents. Quake and liquefaction are built for, not dodged."
+    },
+    {
+      "id": "team",
+      "kind": "team",
+      "dur": 4
+    }
+  ]
+}
