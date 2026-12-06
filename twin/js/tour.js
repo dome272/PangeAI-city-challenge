@@ -17,6 +17,10 @@ export function initTour(app, ui) {
   const pick = (id) => app.picks.find((p) => p.id === id);
   const [GLx, GLz] = place('General Luna'), hub = VIL[0].hub;
   const R2 = pick('R2'), TW = pick('T07'), D1 = pick('D01');
+  // the add-ons: the building yard beside the hub of Village 01, the farm mound nearest the homes scene, the General Luna dock
+  const YD = app.picks.find((p) => p.kind === 'yard' && p.data.village === 'V01');
+  const FM = app.picks.filter((p) => p.kind === 'farm').sort((a, b) => Math.hypot(a.x - TW.x, a.z - TW.z) - Math.hypot(b.x - TW.x, b.z - TW.z))[0];
+  const docks = app.picks.filter((p) => p.kind === 'dock'), DK = docks.find((p) => p.data.name === 'General Luna');
   // the underground shelter is looked at from in front of its portal
   const front = (s, deg, dist) => { const a = (s.rot ?? 0.87) + deg * Math.PI / 180; return [s.x + Math.cos(a) * dist, s.z + Math.sin(a) * dist]; };
 
@@ -27,33 +31,41 @@ export function initTour(app, ui) {
     // 1 where people live
     { t: 6, tr: 3.5, a: [[13500, 7000, 24500], [6000, 0, 12500]], b: [[12500, 4800, 21500], [7000, 0, 12500]] },
     // 2 the coast today, at General Luna
-    { t: 16, tr: 3.5, a: [up(GLx + 800, GLz + 1350, 430), at(GLx, GLz)], b: [up(GLx + 1450, GLz + 250, 340), at(GLx + 150, GLz - 450)] },
+    { t: 14, tr: 3.5, a: [up(GLx + 800, GLz + 1350, 430), at(GLx, GLz)], b: [up(GLx + 1450, GLz + 250, 340), at(GLx + 150, GLz - 450)] },
     // 3 landslide and wildfire zones inland
-    { t: 26, tr: 4, a: [[10500, 4200, 9500], [2500, 0, 2500]], b: [[8500, 5000, 7500], [500, 0, 500]] },
+    { t: 22, tr: 4, a: [[10500, 4200, 9500], [2500, 0, 2500]], b: [[8500, 5000, 7500], [500, 0, 500]] },
     // 4 the nine village sites between the zones
-    { t: 36, tr: 3.5, a: [[3000, 8800, 12500], [-1200, 0, -800]], b: [[1200, 7600, 10500], [-2000, 0, -1500]] },
+    { t: 30, tr: 3.5, a: [[3000, 8800, 12500], [-1200, 0, -800]], b: [[1200, 7600, 10500], [-2000, 0, -1500]] },
     // 5 the redesign appears, seen over Village 01
-    { t: 45, tr: 3.5, a: [[hub.x + 2100, 1700, hub.z + 2900], at(hub.x, hub.z, 20)], b: [[hub.x + 1250, 950, hub.z + 1750], at(hub.x, hub.z, 20)] },
+    { t: 39, tr: 3.5, a: [[hub.x + 2100, 1700, hub.z + 2900], at(hub.x, hub.z, 20)], b: [[hub.x + 1250, 950, hub.z + 1750], at(hub.x, hub.z, 20)] },
     // 6 the hub of Village 01
-    { t: 55, tr: 3, a: [up(hub.x + 330, hub.z + 430, 175), at(hub.x, hub.z, 12)], b: [up(hub.x - 260, hub.z + 420, 135), at(hub.x, hub.z, 12)] },
-    // 7 an underground shelter
-    { t: 65, tr: 3.5, a: [up(...front(R2, 26, 170), 64), [R2.x, R2.y + 6, R2.z]], b: [up(...front(R2, -10, 100), 36), [R2.x, R2.y + 5, R2.z]] },
-    // 8 homes, in the neighbourhood below refuge tower T07
-    { t: 75, tr: 4, a: [up(TW.x + 215, TW.z + 260, 70), at(TW.x + 70, TW.z + 85, 4)], b: [up(TW.x + 120, TW.z + 160, 46), at(TW.x + 35, TW.z + 45, 6)] },
-    // 9 the refuge tower
-    { t: 85, tr: 3, a: [up(TW.x + 78, TW.z + 98, 52), [TW.x, TW.y + 10, TW.z]], b: [up(TW.x - 55, TW.z + 112, 46), [TW.x, TW.y + 11, TW.z]] },
-    // 10 the alarm: the same neighbourhood from further up, sirens sounding and walkway lights running to the tower
-    { t: 92, tr: 2.5, a: [up(TW.x + 170, TW.z + 210, 130), at(TW.x, TW.z, 6)], b: [up(TW.x + 70, TW.z + 255, 150), at(TW.x - 15, TW.z + 10, 6)] },
-    // 11 a canopy viaduct, on the main road west of Village 01
-    { t: 100, tr: 4, a: [up(-7095, -1650, 44), at(-7414, -2024, 20)], b: [up(-7225, -2040, 31), at(-7470, -2030, 14)] },
-    // 12 Cloud 9 and its day-use tower
-    { t: 110, tr: 5, a: [up(D1.x + 330, D1.z + 390, 150), [D1.x, D1.y + 10, D1.z]], b: [up(D1.x + 260, D1.z + 120, 95), [D1.x, D1.y + 10, D1.z]] },
-    // 13 General Luna as a day-use place
-    { t: 119, tr: 3.5, a: [up(GLx + 520, GLz + 760, 250), at(GLx, GLz)], b: [up(GLx + 330, GLz + 500, 135), at(GLx, GLz, 6)] },
-    // 14 the same coast in the worst-case storm tide
-    { t: 129, tr: 1.5, a: [up(GLx + 300, GLz + 455, 122), at(GLx, GLz, 6)], b: [up(GLx + 120, GLz + 520, 150), at(GLx - 60, GLz - 40, 6)] },
-    // 15 back up over the island for the other worst cases
-    { t: 138, tr: 6, a: [[9000, 19000, 34000], [0, 0, 8500]], b: [[2000, 24000, 38500], [0, 0, 8500]] },
+    { t: 48, tr: 3, a: [up(hub.x + 330, hub.z + 430, 175), at(hub.x, hub.z, 12)], b: [up(hub.x - 260, hub.z + 420, 135), at(hub.x, hub.z, 12)] },
+    // 7 add-ons at the hub: the cistern under the square, the sand heat stores, the building yard next door
+    { t: 56, tr: 2, a: [up(YD.x - 150, YD.z + 250, 120), at((YD.x + hub.x) / 2, (YD.z + hub.z) / 2, 8)], b: [up(YD.x + 60, YD.z + 230, 95), at((YD.x * 2 + hub.x) / 3, (YD.z * 2 + hub.z) / 3, 8)] },
+    // 8 an underground shelter
+    { t: 62, tr: 3.5, a: [up(...front(R2, 26, 170), 64), [R2.x, R2.y + 6, R2.z]], b: [up(...front(R2, -10, 100), 36), [R2.x, R2.y + 5, R2.z]] },
+    // 9 homes, in the neighbourhood below refuge tower T07
+    { t: 70, tr: 4, a: [up(TW.x + 215, TW.z + 260, 70), at(TW.x + 70, TW.z + 85, 4)], b: [up(TW.x + 120, TW.z + 160, 46), at(TW.x + 35, TW.z + 45, 6)] },
+    // 10 add-ons between the homes: bike lanes, and the fire rule for homes beside kept forest
+    { t: 77, tr: 1.5, a: [up(TW.x + 105, TW.z + 150, 44), at(TW.x + 32, TW.z + 42, 6)], b: [up(TW.x + 60, TW.z + 165, 40), at(TW.x + 20, TW.z + 40, 6)] },
+    // 11 the refuge tower
+    { t: 83, tr: 2.5, a: [up(TW.x + 78, TW.z + 98, 52), [TW.x, TW.y + 10, TW.z]], b: [up(TW.x - 55, TW.z + 112, 46), [TW.x, TW.y + 11, TW.z]] },
+    // 12 the alarm: the same neighbourhood from further up, sirens sounding and walkway lights running to the tower
+    { t: 90, tr: 2.5, a: [up(TW.x + 170, TW.z + 210, 130), at(TW.x, TW.z, 6)], b: [up(TW.x + 70, TW.z + 255, 150), at(TW.x - 15, TW.z + 10, 6)] },
+    // 13 add-on: the farm land and the raised farm mound of the same village
+    { t: 98, tr: 3, a: [up(FM.x + 250, FM.z + 310, 150), at(FM.x, FM.z, 6)], b: [up(FM.x + 110, FM.z + 250, 100), at(FM.x, FM.z, 6)] },
+    // 14 a canopy viaduct, on the main road west of Village 01
+    { t: 104, tr: 4, a: [up(-7095, -1650, 44), at(-7414, -2024, 20)], b: [up(-7225, -2040, 31), at(-7470, -2030, 14)] },
+    // 15 Cloud 9 and its day-use tower
+    { t: 112, tr: 4.5, a: [up(D1.x + 330, D1.z + 390, 150), [D1.x, D1.y + 10, D1.z]], b: [up(D1.x + 260, D1.z + 120, 95), [D1.x, D1.y + 10, D1.z]] },
+    // 16 add-ons on the coast: the General Luna solar dock with its electric bancas, and the beaches kept dark
+    { t: 119, tr: 3, a: [up(DK.x + 330, DK.z + 420, 190), [DK.x, 6, DK.z]], b: [up(DK.x + 170, DK.z + 330, 130), [DK.x, 6, DK.z]] },
+    // 17 General Luna as a day-use place
+    { t: 126, tr: 2.5, a: [up(GLx + 520, GLz + 760, 250), at(GLx, GLz)], b: [up(GLx + 330, GLz + 500, 135), at(GLx, GLz, 6)] },
+    // 18 the same coast in the worst-case storm tide
+    { t: 133, tr: 1.5, a: [up(GLx + 300, GLz + 455, 122), at(GLx, GLz, 6)], b: [up(GLx + 120, GLz + 520, 150), at(GLx - 60, GLz - 40, 6)] },
+    // 19 back up over the island for the other worst cases
+    { t: 141, tr: 6, a: [[9000, 19000, 34000], [0, 0, 8500]], b: [[2000, 24000, 38500], [0, 0, 8500]] },
   ];
   const K = [];
   S.forEach((s, i) => {
@@ -91,47 +103,62 @@ export function initTour(app, ui) {
   const net = T.roads.total_plan_network, canopy = Math.floor(Math.min(...VIL.map((v) => v.canopy_kept_share)) * 100);
   const towers = app.picks.filter((p) => p.kind === 'tower').length, dayTowers = app.picks.filter((p) => p.kind === 'daytower').length;
   const DRAW = '<span class="chip draw">illustration</span>', W = ui.W;
+  // numbers for the add-on scenes, each read from the data its layer draws
+  const WL = app.data.water, MOB = app.data.mobility.summary, sand = T.village_props.V01.sand;
+  const cistern = WL.cisterns.find((c) => c.village === 'V01').volume_m3;
+  const bancas = docks.reduce((a, d) => a + d.data.bancas, 0), ferries = docks.reduce((a, d) => a + d.data.ferries, 0);
+  const OWN = (doc, label = 'own design') => ui.own(`data/siargao/${doc}`, label);
   const C = [
     [0, `<b>Siargao today.</b> ${num(T.stats.residents_2025)} residents. ${ui.CHECK}`],
     [6, `Every bright cell is a 100 m square where people live in 2025. ${ui.GRID}`],
-    [16, `General Luna. The belt within 300 m of the sea holds, island-wide: ${ui.fact('Coastal belt (300 m)')}`],
-    [26, `Inland is not safe either. ${today.Landslide} residents live in the landslide zone and ${today.Wildfire} in the wildfire zone. ${ui.CHECK}`],
-    [36, `The whole island shakes and nearly all of it can liquefy, so no site escapes that. The plan avoids what it can: nine village sites outside the landslide, wildfire, coastal flood and river flood zones. ${ui.SITES}`],
-    [45, `<b>The redesign.</b> Everyone moves inland. Landslide ${today.Landslide} → ${plan.Landslide}, wildfire ${today.Wildfire} → ${plan.Wildfire}, coastal flood ${today['Coastal flood']} → ${plan['Coastal flood']} residents in the zone. ${ui.CHECK} ${ui.SITES}`],
-    [55, `Village 01, the island hub: ${num(VIL[0].residents)} residents around a raised shelter-school, a hospital, a market, a battery hall and sand heat stores. ${ui.own('data/siargao/master_plan_v1.md', 'plan')} ${DRAW}`],
-    [65, `${F.shelters_total} shelters, ${F.shelters_within_1km_pct}% of residents within 1 km. This one is cut into limestone, for typhoons and heat. It closes on a tsunami alert. ${ui.own('data/siargao/shelters_v3.md')}`],
-    [75, `Homes are light and low, on stiff raft foundations that can be re-levelled after a quake. Solar on every roof, and at least ${canopy}% of the canopy stays in every village as drawn. ${ui.own('data/siargao/quake_liquefaction_design_v1.md', 'house standard')} ${DRAW}`],
-    [85, `After a strong quake: go up, on foot. ${towers} refuge towers and the raised shelters put a deck within a 400 m walk for ${num(T.tsunami.exposed_within_400m_after)} of ${num(T.tsunami.exposed_residents)} exposed residents. Tsunami is not a PangeAI layer: this rests on a cited study and own rules. ${ui.own('data/siargao/refuge_towers_v1.md', 'own estimate')}`],
-    [92, `<b>The island sounds its own alarm.</b> ${W.sensors_total} sensors, ${W.counts.siren} sirens, and walkway lights that run to the nearest refuge. A local tsunami leaves ${ui.LT.lead_time}. ${ui.PHIV} Own design, not a PangeAI layer. ${ui.WOWN}`],
-    [100, `Main roads stay where they are. Where they cross the landslide zone they are lifted above the forest: ${num(net.km_viaduct, 1)} of ${num(net.km, 1)} km. ${ui.own('analysis/twin/s03_roads.py', 'own measurement')} ${ui.GRID}`],
-    [110, `The surf stays. Cloud 9 becomes a day-use place, and each of the ${dayTowers} day-use places on the coast gets a refuge tower. ${ui.own('data/siargao/refuge_towers_v1.md')}`],
-    [119, `General Luna in the redesign. Nobody sleeps within 300 m of the sea, and ${F.replant_ha} ha of vacated land is replanted. ${ui.own('data/siargao/replanting_plan.md')}`],
-    [129, `Now the worst cases, on the redesigned island. <b>Coastal flood:</b> a 1-in-1000-year storm tide on 2100 sea level, drawn as ${ui.floodLevel.toFixed(2)} m of extra sea. ${today['Coastal flood']} → ${plan['Coastal flood']} residents in the zone. ${ui.SITES}`],
-    [138, `<b>Landslide.</b> ${today.Landslide} → ${plan.Landslide} residents in the zone. ${ui.SITES}`],
-    [146, `<b>Wildfire.</b> ${today.Wildfire} → ${plan.Wildfire} residents in the zone. ${ui.SITES}`],
-    [153, `<b>Heat.</b> ${today.Heat} → ${plan.Heat} residents in the zone. Answered with canopy, solar cooling and cool shelters. ${ui.SITES}`],
+    [14, `General Luna. The belt within 300 m of the sea holds, island-wide: ${ui.fact('Coastal belt (300 m)')}`],
+    [22, `Inland is not safe either. ${today.Landslide} residents live in the landslide zone and ${today.Wildfire} in the wildfire zone. ${ui.CHECK}`],
+    [30, `The whole island shakes and nearly all of it can liquefy, so no site escapes that. The plan avoids what it can: nine village sites outside the landslide, wildfire, coastal flood and river flood zones. ${ui.SITES}`],
+    [39, `<b>The redesign.</b> Everyone moves inland. Landslide ${today.Landslide} → ${plan.Landslide}, wildfire ${today.Wildfire} → ${plan.Wildfire}, coastal flood ${today['Coastal flood']} → ${plan['Coastal flood']} residents in the zone. ${ui.CHECK} ${ui.SITES}`],
+    [48, `Village 01, the island hub: ${num(VIL[0].residents)} residents around a raised shelter-school, a hospital, a market, a battery hall and sand heat stores. ${ui.own('data/siargao/master_plan_v1.md', 'plan')} ${DRAW}`],
+    [56, `<b>What the hub holds.</b> Roof rain fills a cistern under the square, ${num(cistern)} m³. ${sand.silos} sand silos keep ${sand.heat_mwh} MWh of spare solar as heat. The yard next door builds homes from bamboo and coconut wood. ${OWN('water_loop_v1.md', 'own sizing')} ${OWN('sand_battery_v1.md', 'own sizing')} ${OWN('building_yards_v1.md')}`],
+    [62, `${F.shelters_total} shelters, ${F.shelters_within_1km_pct}% of residents within 1 km. This one is cut into limestone, for typhoons and heat. It closes on a tsunami alert. ${ui.own('data/siargao/shelters_v3.md')}`],
+    [70, `Homes are light and low, on stiff raft foundations that can be re-levelled after a quake. Solar on every roof, and at least ${canopy}% of the canopy stays in every village as drawn. ${ui.own('data/siargao/quake_liquefaction_design_v1.md', 'house standard')} ${DRAW}`],
+    [77, `Between the homes: ${num(MOB.village_spine_km, 1)} km of bike lanes and free e-bikes at ${MOB.stations} stations. Homes stand beside kept forest, so each gets a metal roof and a strip with nothing that burns; the trees stay. ${OWN('mobility_v1.md')} ${OWN('village_fire_design_v1.md')}`],
+    [83, `After a strong quake: go up, on foot. ${towers} refuge towers and the raised shelters put a deck within a 400 m walk for ${num(T.tsunami.exposed_within_400m_after)} of ${num(T.tsunami.exposed_residents)} exposed residents. Tsunami is not a PangeAI layer: this rests on a cited study and own rules. ${ui.own('data/siargao/refuge_towers_v1.md', 'own estimate')}`],
+    [90, `<b>The island sounds its own alarm.</b> ${W.sensors_total} sensors, ${W.counts.siren} sirens, and walkway lights that run to the nearest refuge. A local tsunami leaves ${ui.LT.lead_time}. ${ui.PHIV} Own design, not a PangeAI layer. ${ui.WOWN}`],
+    [98, `Every village farms its own land: ${num(app.farms.F.total.farm_ha)} ha of fields and pasture island-wide, and a raised mound where the animals wait out a flood. ${OWN('farms_v1.md')}`],
+    [104, `Main roads stay where they are. Where they cross the landslide zone they are lifted above the forest: ${num(net.km_viaduct, 1)} of ${num(net.km, 1)} km. A bike path runs beside every plan road, ${num(MOB.bike_path_km, 1)} km. ${ui.own('analysis/twin/s03_roads.py', 'own measurement')} ${ui.GRID}`],
+    [112, `The surf stays. Cloud 9 becomes a day-use place, and each of the ${dayTowers} day-use places on the coast gets a refuge tower. ${ui.own('data/siargao/refuge_towers_v1.md')}`],
+    [119, `Boats go electric: ${num(bancas)} bancas and ${ferries} e-ferries charge at ${docks.length} solar docks. After dark the coast stays dark: ${app.dark.beaches.length} beach stretches are kept as turtle nesting zones, with no lamps on the sand and amber light only where a beach can see it. ${OWN('electric_bancas_v1.md')} ${OWN('dark_sky_coast_v1.md')}`],
+    [126, `General Luna in the redesign. Nobody sleeps within 300 m of the sea, and ${F.replant_ha} ha of vacated land is replanted. ${ui.own('data/siargao/replanting_plan.md')}`],
+    [133, `Now the worst cases, on the redesigned island. <b>Coastal flood:</b> a 1-in-1000-year storm tide on 2100 sea level, drawn as ${ui.floodLevel.toFixed(2)} m of extra sea. ${today['Coastal flood']} → ${plan['Coastal flood']} residents in the zone. ${ui.SITES}`],
+    [141, `<b>Landslide.</b> ${today.Landslide} → ${plan.Landslide} residents in the zone. ${ui.SITES}`],
+    [148, `<b>Wildfire.</b> ${today.Wildfire} → ${plan.Wildfire} residents in the zone. ${ui.SITES}`],
+    [154, `<b>Heat.</b> ${today.Heat} → ${plan.Heat} residents in the zone. Answered with canopy, solar cooling and cool shelters. ${ui.SITES}`],
     [160, `<b>Liquefaction.</b> ${today.Liquefaction} → ${plan.Liquefaction} residents in the zone. The only land outside it is land with no data, and nobody is placed there to game the count. ${ui.SITES}`],
     [167, `<b>Earthquake.</b> ${F.pga} of shaking, the whole island. It cannot be avoided, so everything is built for it. ${ui.GRID}`],
     [174, `Every hazard that siting can avoid is at zero. The rest is built for, and stated openly.`],
   ];
   const ev = [
-    [0, () => { app.warn.alarm(false); app.state.hazards.clear(); for (const l of ['vill', 'belt', 'pop', 'cover', 'reach', 'geo', 'warn']) app.state.layers.delete(l); app.setLayer('bound', true); app.setScenario('today', true); }],
+    [0, () => { app.warn.alarm(false); app.state.hazards.clear(); for (const l of ['vill', 'belt', 'pop', 'cover', 'reach', 'geo', 'warn', 'move', 'boat', 'water', 'yard', 'dark']) app.state.layers.delete(l); app.setLayer('bound', true); app.setScenario('today', true); }],
     [6, () => app.setLayer('pop', true)],
-    [16, () => { app.setLayer('pop', false); app.setLayer('belt', true); }],
-    [26, () => { app.setLayer('belt', false); app.setLayer('bound', false); app.setHazard('slide', true); app.setHazard('fire', true); }],
-    [36, () => app.setLayer('vill', true)],
-    [45, () => { app.setHazard('slide', false); app.setHazard('fire', false); }],
-    [48.5, (i) => app.setScenario('plan', i)],
-    [52.5, () => app.setLayer('vill', false)],
-    [87.5, () => app.setLayer('reach', true)],
-    // the alarm as it is `t - 92` seconds after the tsunami wail began, so a still frame taken later shows it under way
-    [92, (i, t) => { app.setLayer('reach', false); app.setLayer('warn', true); app.warn.alarm(true, Math.max(0, t - 92)); }],
-    [100, () => { app.warn.alarm(false); app.setLayer('warn', false); app.setHazard('slide', true); }],
-    [110, () => app.setHazard('slide', false)],
-    [119, () => app.setLayer('belt', true)],
-    [130.5, () => app.setHazard('flood', true)],
-    [138, () => { app.setLayer('belt', false); app.setHazard('slide', true); }],
-    [146, () => app.setHazard('fire', true)], [153, () => app.setHazard('heat', true)],
+    [14, () => { app.setLayer('pop', false); app.setLayer('belt', true); }],
+    [22, () => { app.setLayer('belt', false); app.setLayer('bound', false); app.setHazard('slide', true); app.setHazard('fire', true); }],
+    [30, () => app.setLayer('vill', true)],
+    [39, () => { app.setHazard('slide', false); app.setHazard('fire', false); }],
+    [42.5, (i) => app.setScenario('plan', i)],
+    [46.5, () => app.setLayer('vill', false)],
+    [56, () => app.setLayer('water', true)],
+    [62, () => app.setLayer('water', false)],
+    [77, () => app.setLayer('move', true)],
+    [83, () => app.setLayer('move', false)],
+    [85.5, () => app.setLayer('reach', true)],
+    // the alarm as it is `t - 90` seconds after the tsunami wail began, so a still frame taken later shows it under way
+    [90, (i, t) => { app.setLayer('reach', false); app.setLayer('warn', true); app.warn.alarm(true, Math.max(0, t - 90)); }],
+    [98, () => { app.warn.alarm(false); app.setLayer('warn', false); }],
+    [104, () => { app.setHazard('slide', true); app.setLayer('move', true); }],
+    [112, () => { app.setHazard('slide', false); app.setLayer('move', false); }],
+    [119, () => { app.setLayer('boat', true); app.setLayer('dark', true); }],
+    [126, () => { app.setLayer('boat', false); app.setLayer('dark', false); app.setLayer('belt', true); }],
+    [134.5, () => app.setHazard('flood', true)],
+    [141, () => { app.setLayer('belt', false); app.setHazard('slide', true); }],
+    [148, () => app.setHazard('fire', true)], [154, () => app.setHazard('heat', true)],
     [160, () => app.setHazard('liq', true)], [167, () => app.setHazard('quake', true)],
   ].map(([t, fn]) => ({ t, fn, done: false }));
 
