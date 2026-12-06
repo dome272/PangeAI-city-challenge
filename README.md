@@ -13,6 +13,17 @@ Nobody sleeps within 300 m of the coast any more. The coast becomes mangrove and
 
 ![Siargao before and after](docs/siargao_plan_v1.png)
 
+## For judges
+Team: **miau** (Annabell Sawyer and Dominic Rampas). PangeAI organization: **Dome's Organization**, id `ubdi2Bz3M7p3m8RbeDxPizAvW02422iV` (from PangeAI get_organization). GitHub: `dome272`. Data version 2026-12-02b.
+
+| What | PangeAI ref | GeoJSON in this repo |
+|---|---|---|
+| **Whole plan**: 9 home shapes (villages) with `residents` and `built_m2`, plus 25 shelters and 33 refuge towers as points | shapes ref `ea35cf00ccd78cbf` (save_shapes 617e51001738b8b1) | [data/siargao/plan_final_v1.geojson](data/siargao/plan_final_v1.geojson) |
+| Home shapes only (the same 9 polygons and attributes) | shapes ref `c62915ad2b5f9ced` (save_shapes 201072734ffd30c2) | [data/siargao/villages_v1.geojson](data/siargao/villages_v1.geojson) |
+| City boundary, Siargao Island | boundary ref `5956b0917ff56ff2` (find_place fadf453fe5ba136b) | [data/siargao/boundary_preview.geojson](data/siargao/boundary_preview.geojson) (simplified copy) |
+
+All 108,183 residents of 2025 are placed on the 9 home shapes (`residents` sums to 108,183; `built_m2` sums to 1,674,311, today's built surface). Baseline: check_city a6a427881d498520. Plan zone shares: read_sites b46d36d41950ceda. Today-versus-plan tables for residents and buildings: [data/siargao/README.md](data/siargao/README.md). Every call: [data/siargao/call_log.csv](data/siargao/call_log.csv), and the twin's own calls in [data/siargao/twin_call_log.csv](data/siargao/twin_call_log.csv).
+
 ## Index
 | What | Where |
 |---|---|
@@ -20,6 +31,7 @@ Nobody sleeps within 300 m of the coast any more. The coast becomes mangrove and
 | Every PangeAI call_id | [data/siargao/call_log.csv](data/siargao/call_log.csv) |
 | Energy and land readings per village | [data/siargao/energy_land_v1.md](data/siargao/energy_land_v1.md) |
 | Solar and battery microgrid sizing | [data/siargao/solar_microgrid_v1.md](data/siargao/solar_microgrid_v1.md) |
+| Sand heat stores (crop drying, kitchens, typhoon backup) | [data/siargao/sand_battery_v1.md](data/siargao/sand_battery_v1.md) |
 | Master plan: streets, hubs, airport, coast | [data/siargao/master_plan_v1.md](data/siargao/master_plan_v1.md) |
 | Emergency shelters: 25 sites, sized (master plan v3 map) | [data/siargao/shelters_v3.md](data/siargao/shelters_v3.md), first pass in [shelters_v2.md](data/siargao/shelters_v2.md) |
 | Tsunami check (outside sources, design response) | [data/siargao/tsunami_v1.md](data/siargao/tsunami_v1.md) |
@@ -36,4 +48,4 @@ Nobody sleeps within 300 m of the coast any more. The coast becomes mangrove and
 | 3D digital twin: fly, click for receipts, switch worst cases on, 3-minute fly-through | [twin/](twin/README.md). Run `cd twin && python3 -m http.server 8000`, then open http://localhost:8000 |
 | How the twin's data is built, its sources and our own measurements | [analysis/twin/README.md](analysis/twin/README.md) |
 | The twin's own PangeAI call_ids | [data/siargao/twin_call_log.csv](data/siargao/twin_call_log.csv) |
-| 1-minute film | to come |
+| 1-minute film (55 s, made with demoreel) | [film/siargao_film.zip](film/siargao_film.zip), receipts and how it was made in [film/README.md](film/README.md) |

@@ -16,6 +16,7 @@ const C = {
   lime: rgb('#d8d0b8'), lime2: rgb('#c9c0a6'), green: rgb('#3d7a36'), teal: rgb('#2f8f7a'), terra: rgb('#c0603c'),
   terra2: rgb('#a94f30'), blue: rgb('#3f6fb0'), glow: [1.0, 0.82, 0.42], lane: rgb('#bdb5a2'), path: rgb('#d3c8a6'),
   plaza: rgb('#d2c6a6'), plaza2: rgb('#c4b794'), shed: rgb('#9aa3a8'), cont: rgb('#eef0ee'),
+  sand: rgb('#e2cfa4'), sand2: rgb('#cdb688'),
 };
 const TINTS = ['#c9a57e', '#b98d62', '#dcc6a4', '#a8825b', '#e6dac2', '#c9a57e', '#b98d62', '#dcc6a4', '#8fb5a8', '#e7bd78', '#d9937c', '#a3bcd2']
   .map((h) => new THREE.Color(h));
@@ -250,7 +251,7 @@ export function refugeTower(b, glow, t, col = C.amber, col2 = C.amber2) {
 
 // The hub of a village: paved square with clinic, market hall and battery building (the island hub in V01 adds a
 // hospital, grid control and a depot). Where the hub has no raised shelter, a school stands in the middle.
-function hubBuildings(b, v, hubShelter, rot, batteryMwh) {
+function hubBuildings(b, v, hubShelter, rot, batteryMwh, sandSilos) {
   const { x, z } = v.hub, L = local(x, z, rot), island = v.id === 'V01';
   let hw = hubShelter ? hubShelter.w / 2 + 13.5 : 0;
   if (!hubShelter) { hall(b, x, z, rot, 38, 12, 6.8, C.wall, C.terra); hw = 9; }
@@ -277,6 +278,21 @@ function hubBuildings(b, v, hubShelter, rot, batteryMwh) {
     b.base = y;
     b.box(px, y - 1.5, pz, 2.5, y + 3.0, 6.1, C.cont, rot, C.concTop);
     b.box(px, y + 0.5, pz, 2.56, y + 1.1, 6.16, C.blue, rot);
+  }
+  // sand heat stores (data/siargao/sand_battery_v1.md): insulated silos at the real size of the Pornainen sand battery,
+  // 15 m wide and 13 m high; the count is the plan's. V01 sets its row behind the hospital, the others beside the battery building.
+  const silos = [];
+  if (island) for (let i = 0; i < sandSilos; i++) silos.push([(i - (sandSilos - 1) / 2) * 16, hw + 32]);
+  else for (let i = 0; i < sandSilos; i++) silos.push(i === 0 ? [-31, -(hw + 7)] : [u0 + n * 3.3 + 10 + (i - 1) * 16, -(hw + 7)]);
+  for (const [u, w] of silos) {
+    const [px, pz] = L(u, w), y = Y(px, pz);
+    b.base = y;
+    b.cyl(px, y - 1.0, pz, 7.9, y + 0.6, C.conc, 18, C.concTop);                    // foundation ring
+    b.cyl(px, y + 0.6, pz, 7.5, y + 12.0, C.sand, 18, C.sand2);                     // insulated wall
+    b.cyl(px, y + 4.2, pz, 7.56, y + 4.8, C.terra, 18);                             // two bands, so the silos read as one family
+    b.cyl(px, y + 8.6, pz, 7.56, y + 9.2, C.terra, 18);
+    b.cyl(px, y + 12.0, pz, 5.2, y + 13.0, C.sand2, 18, C.steel);                   // shallow roof
+    b.cyl(px + 2.2, y + 13.0, pz, 0.45, y + 15.0, C.steel, 6);                      // heater and air duct
   }
   return { grid };
 }
@@ -312,7 +328,7 @@ export function buildVillages(app) {
     const hubShelter = v.shelters.find((s) => s.at_hub);
     const hubRot = hubShelter ? flattest(v.hub.x, v.hub.z, hubShelter.d, hubShelter.w) : flattest(v.hub.x, v.hub.z, 60, 40);
     R.disc(v.hub.x, v.hub.z, v.hub.r * 0.98, Y, 0.3, C.plaza, C.plaza2);
-    const spots = hubBuildings(b, v, hubShelter, hubRot, parseFloat(props[v.id].microgrid.battery_mwh));
+    const spots = hubBuildings(b, v, hubShelter, hubRot, parseFloat(props[v.id].microgrid.battery_mwh), parseInt(props[v.id].sand.silos, 10));
     app.mark(v.hub.x, v.hub.z, v.hub.r);
     const hy = Y(v.hub.x, v.hub.z);
     picks.push({ kind: 'hub', id: v.id, x: v.hub.x, z: v.hub.z, y: hy, h: 14, r: v.hub.r * 0.9, village: v.id, rot: hubRot, half: hubShelter ? hubShelter.d / 2 : 19, grid: spots.grid });

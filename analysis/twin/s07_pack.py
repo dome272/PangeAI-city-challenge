@@ -86,6 +86,9 @@ def md_table(path, first_header, nth=0):
 energy = {c[0]: dict(pvout=c[2], wind_ms=c[3], wind_wm2=c[4], cdd=c[5], tree_share=c[6], biomass_mgc=c[7], substation_km=c[8], power_line_km=c[9])
           for c in md_table(D + 'energy_land_v1.md', 'Site') if re.match(r'V\d\d', c[0])}
 micro = {c[0]: dict(demand_mwh_day=c[3], solar_mwp=c[4], roof_mwp=c[5], battery_mwh=c[6], battery_mw=c[7]) for c in md_table(D + 'solar_microgrid_v1.md', 'Site')}
+sand = {c[0]: dict(heat_mwh=c[2], power_after_battery_mwh_max=c[3], spare_mwh_day=c[5], days_to_fill=c[6], silos=c[7], tonnes=c[8])
+        for c in md_table(D + 'sand_battery_v1.md', 'Site')}
+assert len(sand) == 10, 'sand_battery_v1.md: the sizing table changed'
 exposure = [dict(hazard=c[0], today=c[1], plan=c[2]) for c in md_table(D + 'README.md', 'Hazard', 1)]
 today_rows = [dict(hazard=c[0], residents=c[1]) for c in md_table(D + 'README.md', 'Hazard', 0)]
 replant_facts = [dict(fact=c[0], value=c[1], receipt=c[2]) for c in md_table(D + 'replanting_plan.md', 'Fact')]
@@ -147,6 +150,8 @@ facts = {
     'tower_deck_rule': grab('refuge_towers_v1.md', r'(Refuge deck at least .*?above the ground)'),
     'tower_walk_rule': grab('refuge_towers_v1.md', r'(Every exposed cell must be within 400 m[^.]*\.)'),
     'solar_result': grab('solar_microgrid_v1.md', r'\*\*Result:\*\* (.*?)\n'),
+    'sand_result': grab('sand_battery_v1.md', r'\*\*Result:\*\* (.*?)\n'),
+    'sand_role': grab('sand_battery_v1.md', r'\*\*(It works alongside the lithium batteries[^*]*)\*\*'),
     'tsunami_mw90_m': grab('tsunami_v1.md', r'\| Mw 9\.0 \| ([\d.]+ m) \|'),
     'tsunami_mw85_m': grab('tsunami_v1.md', r'\| Mw 8\.5 \| ([\d.]+ m) \|'),
     'tsunami_below_10m': grab('tsunami_v1.md', r'\| Residents below 10 m \| ([^|]*\|[^|]*) \|'),
@@ -247,9 +252,10 @@ out = {
     'grid': grid, 'stats': stats,
     'summary': json.load(open(D + 'safe_ground_summary.json')),
     'exposure': exposure, 'today_rows': today_rows,
-    'village_props': {f'V{i + 1:02d}': dict(v['properties'], energy=energy[f'V{i + 1:02d}'], microgrid=micro[f'V{i + 1:02d}'],
+    'village_props': {f'V{i + 1:02d}': dict(v['properties'], energy=energy[f'V{i + 1:02d}'], microgrid=micro[f'V{i + 1:02d}'], sand=sand[f'V{i + 1:02d}'],
                                               roads=redundancy.get(f'V{i + 1:02d}')) for i, v in enumerate(villages)},
     'microgrid_total': micro['All'],
+    'sand_total': sand['All'],
     'replant_facts': replant_facts,
     'hazard_check': hazcheck,
     'tsunami': dict(today_residents_below_m=tsu.get('today_residents_below_m'), exposed_residents=tow['exposed_residents_even_spread'],
