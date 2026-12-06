@@ -21,7 +21,7 @@ Needs Python 3 with `numpy`, `scipy`, `rasterio`, `shapely`, `pillow`, `pyarrow`
 python3 analysis/twin/fetch_open_data.py ../work/raw      # elevation, land cover, satellite scenes
 python3 analysis/twin/fetch_overture.py  ../work/raw      # today's roads and buildings
 export TWIN_RAW=../work/raw TWIN_CACHE=../work/cache
-for s in s01_terrain s02_basemap_today s03_roads s04_villages s05_plan_basemap s06_buildings_today s07_pack; do
+for s in s01_terrain s02_basemap_today s03_roads s04_villages s05_plan_basemap s06_buildings_today s07_pack s08_dark_sky; do
   python3 analysis/twin/$s.py
 done
 ```
@@ -39,6 +39,7 @@ The fetched rasters and the caches stay outside the repo. Only the packed result
 | `s05_plan_basemap.py` | land cover, coast belt, village layout, plan roads | `cover_today.png`, `cover_plan.png`, `zones.png`, `basemap_plan.webp` |
 | `s06_buildings_today.py` | Overture buildings | `buildings_today.json`: 36,636 boxes |
 | `s07_pack.py` | PangeAI grid, plan files, both call logs | `twin.json`: hazard grid, plan features, every number and receipt the twin shows |
+| `s08_dark_sky.py` | the files of `analysis/turtle_coast.py`, the lighting rules in `dark_sky_coast_v1.md`, both call logs | `darksky.json`: beaches, the lights a beach can see, rules and receipts. Kept apart from `twin.json`; the page loads it on its own |
 
 `s07_pack.py` copies table numbers out of the plan's own markdown and JSON files and stops with an error if a number
 it expects is no longer there, so the twin cannot drift from the plan documents without anyone noticing. It also stops

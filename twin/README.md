@@ -25,6 +25,7 @@ Firefox or Safari). The page loads about 11 MB.
 | Hazard switches, or key `H` for all | PangeAI's six worst-case layers on the 100 m grid. Coastal flood also raises the sea by the worst-case storm tide plus sea-level rise |
 | The `i` next to a hazard | The zone rule and data source, quoted from PangeAI `list_layers`, and the buildings in the zone |
 | **residents / buildings** above the hazard list | Count residents or building footprint in each zone, today against the redesign |
+| Map layer **Dark-sky coast** | The 64 open sand beaches the plan treats as turtle nesting zones, and (in the redesign) the village points and spine roads a beach can see, which may only carry amber light. A click on a beach opens its card |
 | Map layer **Warning system** | The island's own alarm: 38 sensors, 55 sirens, the warning centre and the walkway lights. Each pin opens a card |
 | **Tsunami alarm drill** (in the warning system's legend) | The alarm second by second: stations pick up the quake, sirens sound, walkway lights run to the nearest refuge |
 | Click a village, shelter, tower, road, the coast belt, the airport or any ground | A card with what the plan says about it, each number with its receipt |
@@ -33,7 +34,7 @@ Firefox or Safari). The page loads about 11 MB.
 | **Fly-through, 3 min** | The guided flight described below. A click or Esc hands the controls back |
 
 Address-bar options: `?s=plan` opens on the redesign, `?h=all` (or `?h=slide,fire`) switches hazards on,
-`?l=vill,belt,reach,warn` switches map layers on, `?u=built` counts buildings instead of residents, `?drill=1` opens on
+`?l=vill,belt,reach,warn,dark` switches map layers on, `?u=built` counts buildings instead of residents, `?drill=1` opens on
 the alarm drill, `?tour=0` starts the fly-through (`?tour=92` starts it at second 92), `?q=low` draws less for slow
 machines, `?ex=2` exaggerates heights (default is true scale), `?view=x,y,z,tx,ty,tz` opens on a camera position.
 

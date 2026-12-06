@@ -73,7 +73,9 @@ export function initUI(app) {
     { id: 'reach', name: 'Tsunami refuge within a 400 m walk' },
     { id: 'warn', name: 'Warning system: sensors, sirens, lights' },
     { id: 'geo', name: 'Rock type, for shelter siting only', u: 'uGeoMix' },
+    { id: 'dark', name: 'Dark-sky coast: turtle beaches, amber lights' },
   ];
+  const HELP = { pg, own, outside, open, DRAW, num, chips };        // chips for the dark-sky layer's legend and cards (darksky.js)
 
   // ------------------------------------------------------------------------------------------------ page skeleton
   ui.innerHTML = `
@@ -143,6 +145,7 @@ export function initUI(app) {
     if (state.layers.has('reach') && !reach) buildReach();
     if (reach) reach.visible = state.layers.has('reach') && state.scenario === 'plan';
     app.warn.setOn(state.layers.has('warn') && state.scenario === 'plan');
+    if (app.dark) app.dark.setOn(state.layers.has('dark'), state.scenario === 'plan');
     for (const b of $('scenario').children) b.classList.toggle('on', b.dataset.s === state.scenario);
     legend();
   }
@@ -214,6 +217,7 @@ export function initUI(app) {
     if (state.layers.has('reach')) parts.push(`<div class="lg"><b>Tsunami refuge within a 400 m walk</b><div class="swatches"><span><i style="background:#fbbf24"></i>refuge tower</span><span><i style="background:#f87171"></i>raised shelter</span></div>
       <p>${F.tower_walk_rule} ${own('data/siargao/refuge_towers_v1.md', 'own rule')} PangeAI has no tsunami layer ${RULES}; the wave heights behind the rule (Mw 8.5: ${F.tsunami_mw85_m}, Mw 9.0: ${F.tsunami_mw90_m} on the modelled coast) are from Heidarzadeh et al. 2025 ${outside('doi:10.1016/j.oceaneng.2025.120985', 'https://doi.org/10.1016/j.oceaneng.2025.120985')}, read through a summary.</p></div>`);
     if (state.layers.has('belt')) parts.push(`<div class="lg"><b>Coast belt, 300 m</b><p>${fact('Coastal belt (300 m)')}</p></div>`);
+    if (state.layers.has('dark') && app.dark) parts.push(app.dark.legend(HELP, state.scenario === 'plan'));
     $('legend').innerHTML = parts.join('');
     $('legend').classList.toggle('on', parts.length > 0);
   }
@@ -223,6 +227,7 @@ export function initUI(app) {
     if (!t) return;
     if (t.dataset.act === 'drill') { const d = app.warn.drill; if (d.step >= 0) d.stop(); else d.start(); }
     else if (t.dataset.act === 'warncard') showWarning();
+    else if (t.dataset.act === 'darkcard') { selected = { kind: 'darksky' }; card(app.dark.card(HELP)); }
   });
 
   // ------------------------------------------------------------------------------------------------- info cards
@@ -516,6 +521,7 @@ export function initUI(app) {
     else if (p.kind === 'road') { showRoad(p.hit); mark(p.x, Y(p.x, p.z), p.z, 22); }
     else if (p.kind === 'belt') { showBelt(); mark(p.x, Math.max(Y(p.x, p.z), 0), p.z, 40); }
     else if (p.kind === 'airport') { showAirport(); marker.visible = false; }
+    else if (p.kind === 'beach') { card(app.dark.card(HELP, p.b)); mark(p.x, Math.max(Y(p.x, p.z), 0), p.z, 40); }
     else if (p.kind === 'place') { showPlace(p.data); marker.visible = false; }
     else { showGround(p.x, p.z); mark(p.x, Math.max(Y(p.x, p.z), 0), p.z, 50); }
     if (fly) flyTo(p.x, p.y === undefined ? Math.max(Y(p.x, p.z), 0) : p.y, p.z, Math.max(260, (p.r || 60) * 5));
@@ -593,6 +599,7 @@ export function initUI(app) {
       const hit = app.roads.nearest(g.x, g.z, 16);
       if (hit) return { kind: 'road', hit, x: g.x, z: g.z };
     }
+    if (state.layers.has('dark') && app.dark) { const b = app.dark.nearest(g.x, g.z, 60); if (b) return { kind: 'beach', b, x: g.x, z: g.z }; }
     if (air > 100) return { kind: 'airport', x: g.x, z: g.z };
     const place = T.day_use.find((q) => Math.hypot(q.xz[0] - g.x, q.xz[1] - g.z) < 160);
     if (place && (planOn || true)) { const tw = planOn && T.day_use_towers.find((q) => Math.hypot(q.x - g.x, q.z - g.z) < 150); if (tw || !planOn) return { kind: 'place', data: place, x: g.x, z: g.z }; }
