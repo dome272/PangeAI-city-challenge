@@ -90,6 +90,11 @@ These are measured on the twin's detailed geometry. They are our numbers, not Pa
 - **Replanted land as drawn** (`s05_plan_basemap.py`): 205.5 ha back to forest inland and 282.0 ha to mangrove and
   beach forest in the coast belt, counted on the 10 m land cover. The coast figure includes the belt's grassland.
   The plan's 447 ha counts built-up and bare land only, from PangeAI's land-cover shares.
+- **Coast belt tint** (`s05_plan_basemap.py`): the plan's belt outline (`coastal_belt_300m.geojson`) is simplified and cuts
+  straight across some headlands, General Luna among them. For the tint and the click target the twin also counts the
+  land on the seaward side of that outline: 4,695 ha of land inside the outline plus 1,409 ha seaward of it, on the 10 m
+  land cover. The plan's belt numbers (5,049 ha, 36,164 residents, read_sites 4cc0f548470769ef) and the replanting drawn
+  in the twin still use the outline exactly as saved.
 - **Canopy kept in the villages as drawn** (`s04_villages.py`): 72% to 78% per village. The plan's rule is at least 70%.
   (It was 71% to 78% before the refuge towers were drawn at their planned sizes, which moved some homes.)
 
