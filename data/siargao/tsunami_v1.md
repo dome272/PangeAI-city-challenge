@@ -23,7 +23,7 @@ Heidarzadeh, Gusman, Mulia, Chua and Suppasri (2025), "Tsunami hazards and risks
 - Dapa is the only Siargao town modelled in detail, and it sits on the sheltered south coast. The east coast faces the
   trench directly and has no published site-level number that I found. No official PHIVOLCS tsunami hazard map for Siargao
   was found in this search either.
-- These figures were read through an automated summary of the paper. Check them against the PDF before the film.
+- These figures were re-read at quote level, see [source_checks.md](source_checks.md).
 
 ## How the plan compares (own measurements)
 

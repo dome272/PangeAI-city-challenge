@@ -1,0 +1,25 @@
+{
+  "source": "PangeAI read_sites b46d36d41950ceda (sites_ref c62915ad2b5f9ced, boundary_ref 5956b0917ff56ff2, data_version 2026-12-02b)",
+  "note": "zone_share = share of each village polygon inside the hazard zone. residents and built_m2 are the attributes saved on the shapes. read_sites' own residents_in_zone / built_m2_in_zone fields count what stands on the polygon TODAY (GHSL 2025), not the planned village, so they are not used here.",
+  "today_source": "PangeAI check_city a6a427881d498520 (boundary_ref 5956b0917ff56ff2)",
+  "today": {
+    "quake_pga":    {"residents": 108183.09448948536, "built_m2": 1674311.5667293752},
+    "liquefaction": {"residents": 93143.43525771458,  "built_m2": 1402206.2882430358},
+    "hot_days":     {"residents": 90941.00178970586,  "built_m2": 1446724.185588478},
+    "wildfire":     {"residents": 77926.74496963464,  "built_m2": 1565493.4103190885},
+    "landslide":    {"residents": 43319.6016261904,   "built_m2": 541414.0039727245},
+    "flood_coast":  {"residents": 5352.441467755866,  "built_m2": 121915.04381668424},
+    "flood_river":  {"residents": 0, "built_m2": 0}
+  },
+  "sites": {
+    "V01": {"residents": 62345, "built_m2": 964825, "zone_share": {"quake_pga": 1, "liquefaction": 1, "hot_days": 1, "wildfire": 0, "landslide": 0, "flood_coast": 0, "flood_river": 0}},
+    "V02": {"residents": 13559, "built_m2": 209848, "zone_share": {"quake_pga": 1, "liquefaction": 0.7417207879340884, "hot_days": 1, "wildfire": 0, "landslide": 0, "flood_coast": 0, "flood_river": 0}},
+    "V03": {"residents": 7321, "built_m2": 113319, "zone_share": {"quake_pga": 1, "liquefaction": 1, "hot_days": 1, "wildfire": 0, "landslide": 0, "flood_coast": 0, "flood_river": 0}},
+    "V04": {"residents": 6448, "built_m2": 99803, "zone_share": {"quake_pga": 1, "liquefaction": 0.9948192364004955, "hot_days": 1, "wildfire": 0, "landslide": 0, "flood_coast": 0, "flood_river": 0}},
+    "V05": {"residents": 5049, "built_m2": 78156, "zone_share": {"quake_pga": 1, "liquefaction": 1, "hot_days": 0.4320125427594071, "wildfire": 0, "landslide": 0, "flood_coast": 0, "flood_river": 0}},
+    "V06": {"residents": 3670, "built_m2": 56801, "zone_share": {"quake_pga": 1, "liquefaction": 1, "hot_days": 1, "wildfire": 0, "landslide": 0, "flood_coast": 0, "flood_river": 0}},
+    "V07": {"residents": 4094, "built_m2": 63373, "zone_share": {"quake_pga": 1, "liquefaction": 0.8882582476055338, "hot_days": 1, "wildfire": 0, "landslide": 0, "flood_coast": 0, "flood_river": 0}},
+    "V08": {"residents": 3085, "built_m2": 47760, "zone_share": {"quake_pga": 1, "liquefaction": 1, "hot_days": 1, "wildfire": 0, "landslide": 0, "flood_coast": 0, "flood_river": 0}},
+    "V09": {"residents": 2612, "built_m2": 40426, "zone_share": {"quake_pga": 1, "liquefaction": 1, "hot_days": 1, "wildfire": 0, "landslide": 0, "flood_coast": 0, "flood_river": 0}}
+  }
+}

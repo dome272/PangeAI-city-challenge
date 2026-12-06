@@ -20,7 +20,7 @@ One rooftop-solar and battery microgrid per village, because PangeAI finds no su
 
 ## Where each number comes from
 - **PVOUT, residents, built_m2:** PangeAI read_sites e32fc3739effef99, dbbd32207c6b18b8, ec9576c8ba9e6172 and save_shapes 201072734ffd30c2.
-- **Demand:** 153,624 MWh a year and 24.42 MW peak, the 2030 forecast in the SIARELCO 2021-2030 Power Supply Procurement Plan (Philippine DOE): https://legacy.doe.gov.ph/sites/default/files/pdf/du_csp/SIARELCO_2021-2030_PSPP.pdf . The yearly figures are sums of the plan's monthly forecasts and were read through an automated summary of the PDF, so check them against the PDF before citing. Demand is shared between villages by residents.
+- **Demand:** 153,624 MWh a year and 24.42 MW peak, the 2030 forecast in the SIARELCO 2021-2030 Power Supply Procurement Plan (Philippine DOE): https://legacy.doe.gov.ph/sites/default/files/pdf/du_csp/SIARELCO_2021-2030_PSPP.pdf . The yearly figures are sums of the plan's monthly forecasts and were re-read month by month and sum correctly, see [source_checks.md](source_checks.md). Demand is shared between villages by residents.
 - **Cooling:** PangeAI projects about 4,350 cooling degree-days a year for 2041-2060 at the sites. The DOE forecast stops at 2030 and does not include that extra cooling, which is what the rooftop headroom is for. It is not yet turned into MWh.
 
 ## Design assumptions (ours, not PangeAI's)

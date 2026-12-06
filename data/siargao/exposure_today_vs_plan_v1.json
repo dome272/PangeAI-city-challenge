@@ -1,0 +1,44 @@
+{
+ "quake_pga": {
+  "residents_today": 108183,
+  "residents_plan": 108183,
+  "built_m2_today": 1674312,
+  "built_m2_plan": 1674311
+ },
+ "liquefaction": {
+  "residents_today": 93143,
+  "residents_plan": 104190,
+  "built_m2_today": 1402206,
+  "built_m2_plan": 1612513
+ },
+ "hot_days": {
+  "residents_today": 90941,
+  "residents_plan": 105315,
+  "built_m2_today": 1446724,
+  "built_m2_plan": 1629919
+ },
+ "wildfire": {
+  "residents_today": 77927,
+  "residents_plan": 0,
+  "built_m2_today": 1565493,
+  "built_m2_plan": 0
+ },
+ "landslide": {
+  "residents_today": 43320,
+  "residents_plan": 0,
+  "built_m2_today": 541414,
+  "built_m2_plan": 0
+ },
+ "flood_coast": {
+  "residents_today": 5352,
+  "residents_plan": 0,
+  "built_m2_today": 121915,
+  "built_m2_plan": 0
+ },
+ "flood_river": {
+  "residents_today": 0,
+  "residents_plan": 0,
+  "built_m2_today": 0,
+  "built_m2_plan": 0
+ }
+}

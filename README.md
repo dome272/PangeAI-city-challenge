@@ -7,7 +7,7 @@ Siargao is a difficult place to make safe. PangeAI's data puts **the whole islan
 
 So this design does not pretend. It does two things:
 1. **Moves people out of every hazard that siting can avoid.** All 108,183 residents move inland to 9 village sites that are outside the landslide, wildfire, coastal flood and river flood zones (landslide 43,320 to 0, wildfire 77,927 to 0, coastal flood 5,352 to 0).
-2. **Builds for the hazards that siting cannot avoid.** Light timber and bamboo homes on stiff raft foundations that float and can be re-levelled, with ground improvement and deep piles under critical buildings, for quakes and liquefaction, and shade, canopy and solar-powered cooling for heat. On PangeAI's zone counts, liquefaction and heat exposure go **up** (about 93k to 104k and 91k to 105k), because the only land outside those zones today is missing data. We report that openly.
+2. **Builds for the hazards that siting cannot avoid.** Light timber and bamboo homes on stiff raft foundations that float and can be re-levelled, with ground improvement and deep piles under critical buildings, for quakes and liquefaction, and shade, canopy and solar-powered cooling for heat. On PangeAI's zone counts, liquefaction and heat exposure go **up** (about 93k to 104k and 91k to 105k), because the only land outside those zones today is missing data. We report that openly. Buildings follow the same pattern: built surface in the wildfire, landslide and coastal flood zones goes from 1,565,493, 541,414 and 121,915 m2 to 0, while liquefaction and heat rise ([table](data/siargao/README.md#buildings-in-the-zone-today-vs-plan)).
 
 Nobody sleeps within 300 m of the coast any more. The coast becomes mangrove and beach forest, and the surf stays.
 
@@ -25,6 +25,8 @@ Nobody sleeps within 300 m of the coast any more. The coast becomes mangrove and
 | Tsunami check (outside sources, design response) | [data/siargao/tsunami_v1.md](data/siargao/tsunami_v1.md) |
 | Tsunami refuge towers (29 village, 4 day-use coast) | [data/siargao/refuge_towers_v1.md](data/siargao/refuge_towers_v1.md) |
 | Shelter and tower hazard check (PangeAI receipts) | [data/siargao/shelter_hazard_check_v1.csv](data/siargao/shelter_hazard_check_v1.csv) |
+| Offshore solar check (rejected) | [data/siargao/offshore_solar_v1.md](data/siargao/offshore_solar_v1.md) |
+| Check log for outside-source figures | [data/siargao/source_checks.md](data/siargao/source_checks.md) |
 | Design brief for the 3D twin | [docs/design_brief_3d.md](docs/design_brief_3d.md) |
 | Rock under villages and shelters (outside geology data) | [data/siargao/geology_v1.md](data/siargao/geology_v1.md) |
 | Building for quakes and liquefaction | [data/siargao/quake_liquefaction_design_v1.md](data/siargao/quake_liquefaction_design_v1.md) |

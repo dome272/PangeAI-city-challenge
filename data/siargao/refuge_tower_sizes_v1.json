@@ -1,0 +1,306 @@
+{
+ "standard": "at least 1 m2 per evacuee: Japan FDMA guidance, March 2013, as quoted at https://www.weather.gov/itic-car/vertical_evacucation_guidance",
+ "assumptions": "residents spread evenly inside each village; each exposed resident goes to the nearest raised shelter deck or tower; visitors not counted",
+ "exposed_residents": 34950,
+ "mean_walk_km": 0.21,
+ "max_walk_km": 0.5,
+ "share_within_400m": 0.983,
+ "refuges": [
+  {
+   "id": "H-V02",
+   "kind": "raised shelter deck",
+   "exposed_residents": 1254,
+   "deck_m2": 1260,
+   "farthest_km": 0.39
+  },
+  {
+   "id": "H-V04",
+   "kind": "raised shelter deck",
+   "exposed_residents": 1355,
+   "deck_m2": 1360,
+   "farthest_km": 0.34
+  },
+  {
+   "id": "H-V07",
+   "kind": "raised shelter deck",
+   "exposed_residents": 465,
+   "deck_m2": 470,
+   "farthest_km": 0.33
+  },
+  {
+   "id": "H-V08",
+   "kind": "raised shelter deck",
+   "exposed_residents": 303,
+   "deck_m2": 310,
+   "farthest_km": 0.27
+  },
+  {
+   "id": "H-V09",
+   "kind": "raised shelter deck",
+   "exposed_residents": 774,
+   "deck_m2": 780,
+   "farthest_km": 0.35
+  },
+  {
+   "id": "N03",
+   "kind": "raised shelter deck",
+   "exposed_residents": 500,
+   "deck_m2": 510,
+   "farthest_km": 0.49
+  },
+  {
+   "id": "N04",
+   "kind": "raised shelter deck",
+   "exposed_residents": 744,
+   "deck_m2": 750,
+   "farthest_km": 0.36
+  },
+  {
+   "id": "N05",
+   "kind": "raised shelter deck",
+   "exposed_residents": 841,
+   "deck_m2": 850,
+   "farthest_km": 0.41
+  },
+  {
+   "id": "N10",
+   "kind": "raised shelter deck",
+   "exposed_residents": 596,
+   "deck_m2": 600,
+   "farthest_km": 0.36
+  },
+  {
+   "id": "N12",
+   "kind": "raised shelter deck",
+   "exposed_residents": 597,
+   "deck_m2": 600,
+   "farthest_km": 0.3
+  },
+  {
+   "id": "N14",
+   "kind": "raised shelter deck",
+   "exposed_residents": 597,
+   "deck_m2": 600,
+   "farthest_km": 0.39
+  },
+  {
+   "id": "T01",
+   "kind": "tower",
+   "exposed_residents": 977,
+   "deck_m2": 980,
+   "farthest_km": 0.36
+  },
+  {
+   "id": "T02",
+   "kind": "tower",
+   "exposed_residents": 1300,
+   "deck_m2": 1310,
+   "farthest_km": 0.36
+  },
+  {
+   "id": "T03",
+   "kind": "tower",
+   "exposed_residents": 1792,
+   "deck_m2": 1800,
+   "farthest_km": 0.36
+  },
+  {
+   "id": "T04",
+   "kind": "tower",
+   "exposed_residents": 1852,
+   "deck_m2": 1860,
+   "farthest_km": 0.4
+  },
+  {
+   "id": "T05",
+   "kind": "tower",
+   "exposed_residents": 1442,
+   "deck_m2": 1450,
+   "farthest_km": 0.5
+  },
+  {
+   "id": "T06",
+   "kind": "tower",
+   "exposed_residents": 1613,
+   "deck_m2": 1620,
+   "farthest_km": 0.42
+  },
+  {
+   "id": "T07",
+   "kind": "tower",
+   "exposed_residents": 1261,
+   "deck_m2": 1270,
+   "farthest_km": 0.36
+  },
+  {
+   "id": "T08",
+   "kind": "tower",
+   "exposed_residents": 726,
+   "deck_m2": 730,
+   "farthest_km": 0.41
+  },
+  {
+   "id": "T09",
+   "kind": "tower",
+   "exposed_residents": 1246,
+   "deck_m2": 1250,
+   "farthest_km": 0.36
+  },
+  {
+   "id": "T10",
+   "kind": "tower",
+   "exposed_residents": 626,
+   "deck_m2": 630,
+   "farthest_km": 0.42
+  },
+  {
+   "id": "T11",
+   "kind": "tower",
+   "exposed_residents": 1141,
+   "deck_m2": 1150,
+   "farthest_km": 0.41
+  },
+  {
+   "id": "T12",
+   "kind": "tower",
+   "exposed_residents": 901,
+   "deck_m2": 910,
+   "farthest_km": 0.4
+  },
+  {
+   "id": "T13",
+   "kind": "tower",
+   "exposed_residents": 781,
+   "deck_m2": 790,
+   "farthest_km": 0.36
+  },
+  {
+   "id": "T14",
+   "kind": "tower",
+   "exposed_residents": 1192,
+   "deck_m2": 1200,
+   "farthest_km": 0.36
+  },
+  {
+   "id": "T15",
+   "kind": "tower",
+   "exposed_residents": 698,
+   "deck_m2": 700,
+   "farthest_km": 0.36
+  },
+  {
+   "id": "T16",
+   "kind": "tower",
+   "exposed_residents": 717,
+   "deck_m2": 720,
+   "farthest_km": 0.36
+  },
+  {
+   "id": "T17",
+   "kind": "tower",
+   "exposed_residents": 708,
+   "deck_m2": 710,
+   "farthest_km": 0.36
+  },
+  {
+   "id": "T18",
+   "kind": "tower",
+   "exposed_residents": 601,
+   "deck_m2": 610,
+   "farthest_km": 0.36
+  },
+  {
+   "id": "T19",
+   "kind": "tower",
+   "exposed_residents": 759,
+   "deck_m2": 760,
+   "farthest_km": 0.36
+  },
+  {
+   "id": "T20",
+   "kind": "tower",
+   "exposed_residents": 597,
+   "deck_m2": 600,
+   "farthest_km": 0.28
+  },
+  {
+   "id": "T21",
+   "kind": "tower",
+   "exposed_residents": 896,
+   "deck_m2": 900,
+   "farthest_km": 0.36
+  },
+  {
+   "id": "T22",
+   "kind": "tower",
+   "exposed_residents": 607,
+   "deck_m2": 610,
+   "farthest_km": 0.4
+  },
+  {
+   "id": "T23",
+   "kind": "tower",
+   "exposed_residents": 300,
+   "deck_m2": 310,
+   "farthest_km": 0.3
+  },
+  {
+   "id": "T24",
+   "kind": "tower",
+   "exposed_residents": 1493,
+   "deck_m2": 1500,
+   "farthest_km": 0.36
+  },
+  {
+   "id": "T25",
+   "kind": "tower",
+   "exposed_residents": 791,
+   "deck_m2": 800,
+   "farthest_km": 0.36
+  },
+  {
+   "id": "T26",
+   "kind": "tower",
+   "exposed_residents": 629,
+   "deck_m2": 630,
+   "farthest_km": 0.36
+  },
+  {
+   "id": "T27",
+   "kind": "tower",
+   "exposed_residents": 375,
+   "deck_m2": 380,
+   "farthest_km": 0.31
+  },
+  {
+   "id": "T28",
+   "kind": "tower",
+   "exposed_residents": 419,
+   "deck_m2": 420,
+   "farthest_km": 0.4
+  },
+  {
+   "id": "T29",
+   "kind": "tower",
+   "exposed_residents": 484,
+   "deck_m2": 490,
+   "farthest_km": 0.31
+  }
+ ],
+ "towers_total_deck_m2": 27090,
+ "towers_residents": 26924,
+ "largest_tower": {
+  "id": "T04",
+  "kind": "tower",
+  "exposed_residents": 1852,
+  "deck_m2": 1860,
+  "farthest_km": 0.4
+ },
+ "smallest_tower": {
+  "id": "T23",
+  "kind": "tower",
+  "exposed_residents": 300,
+  "deck_m2": 310,
+  "farthest_km": 0.3
+ }
+}

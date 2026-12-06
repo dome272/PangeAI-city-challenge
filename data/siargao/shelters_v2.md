@@ -45,8 +45,8 @@ read_sites a9abf3541073640d and 65222308466c14b3, all eight points (R1 to R4, P1
 - **Sinkholes are the main risk for digging here.** The same paper counts 498 ground-checked sinkholes: 297 in Siargao
   Limestone, 196 in alluvium, 5 in ophiolite, 0 in the Sapao Formation. Most sit on low, gentle ground (up to about 16 m
   elevation, slopes up to about 8 degrees) and 200 to 400 m from lineaments. Our shelter spots are at 15 to 37 m on slopes
-  of 1 to 7 degrees, so they are close to that profile. The paper has no inventory data for Dapa, Del Carmen and Santa Monica.
-  These figures were read through an automated summary of the paper and should be checked against the PDF before the film.
+  of 1 to 7 degrees, so they are close to that profile. The paper says inventory data is missing for some municipalities (it lists them inconsistently; Dapa and Del Carmen appear
+  in both lists). These figures were re-read at quote level, see [source_checks.md](source_checks.md).
 - Until boreholes and a void survey are done, treat "in rock" as a hypothesis. Keep shelters and their entrances at least
   400 m from mapped lineaments, as the paper recommends buffers of 200 to 400 m.
 - Positions were read off the sketch image and are good to about 300 to 500 m (the sketch says so itself).
