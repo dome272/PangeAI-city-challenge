@@ -31,6 +31,7 @@ Firefox or Safari). The page loads about 11 MB.
 | Click a village, shelter, tower, road, the coast belt, the airport or any ground | A card with what the plan says about it, each number with its receipt |
 | **Receipts** | Every PangeAI call the plan and the twin made, searchable. A click on a call_id chip jumps to its row |
 | **Sources** | Datasets, licences, and the list of what is illustration |
+| **–** at the top of the details panel on the right | Puts the panel away for more room on the map. **Details** brings it back, and so does a click on anything on the map |
 | **Fly-through, 3 min** | The guided flight described below. **Pause** or the space bar holds it so a caption can be read; **Stop the fly-through** or Esc ends it |
 
 Address-bar options: `?s=plan` opens on the redesign, `?h=all` (or `?h=slide,fire`) switches hazards on,
