@@ -77,12 +77,14 @@ export function initUI(app) {
     { id: 'water', name: 'Water loop: cisterns and wetland parks' },
     { id: 'geo', name: 'Rock type, for shelter siting only', u: 'uGeoMix' },
     { id: 'yard', name: 'Bamboo groves on grassland (option)' },
+    { id: 'dark', name: 'Dark-sky coast: turtle beaches, amber lights' },
   ];
+  const HELP = { pg, own, outside, open, DRAW, num, chips };        // chips for the dark-sky layer's legend and cards (darksky.js)
 
   // ------------------------------------------------------------------------------------------------ page skeleton
   ui.innerHTML = `
     <div id="top">
-      <div class="panel brand"><h1>Siargao, rebuilt on honest ground</h1><p>3D digital twin. Every number carries its receipt.</p></div>
+      <div class="panel brand"><h1>Siargao, Philippines</h1></div>
       <div class="panel seg" id="scenario" role="group" aria-label="Scenario">
         <button data-s="today">Today<small>2025</small></button><button data-s="plan">Redesign<small>9 villages inland</small></button>
       </div>
@@ -106,6 +108,7 @@ export function initUI(app) {
     </div>
     <div class="panel" id="compass" title="Turn the view north"><span>N</span><i></i></div>
     <div class="panel" id="right"><div class="card" id="card"></div></div>
+    <button class="panel btn" id="cardopen" title="Show the details panel again">Details</button>
     <div class="panel" id="legend"></div>
     <div class="panel" id="caption"></div>
     <div class="panel" id="bottom">
@@ -152,6 +155,7 @@ export function initUI(app) {
     app.boats.setOn(state.layers.has('boat') && state.scenario === 'plan');
     app.waterloop.setOn(state.layers.has('water') && state.scenario === 'plan');
     app.yards.setOption(state.layers.has('yard') && state.scenario === 'plan');
+    if (app.dark) app.dark.setOn(state.layers.has('dark'), state.scenario === 'plan');
     for (const b of $('scenario').children) b.classList.toggle('on', b.dataset.s === state.scenario);
     legend();
   }
@@ -237,6 +241,7 @@ export function initUI(app) {
     if (state.layers.has('belt')) parts.push(`<div class="lg"><b>Coast belt, 300 m</b><p>${fact('Coastal belt (300 m)')}</p></div>`);
     if (state.layers.has('move')) { const m = MOB.summary, k = m.stations_by_kind; parts.push(`<div class="lg"><b>Bike paths, free e-bikes, charging</b><div class="swatches"><span><i style="background:#34d399"></i>bike path beside the plan roads</span><span><i style="background:#a7f3d0"></i>bike lane in a village</span></div>
       <p>${num(m.bike_path_km, 1)} km of bike path, ${num(m.bike_path_lifted_km, 1)} km of it lifted with the road onto the viaducts ${MOWN}. ${num(m.village_spine_km, 1)} km of bike lanes in the villages, from each hub to every shelter and tower ${DRAW}. ${m.stations} stations: ${k.hub} at the village hubs, ${k.gate} where a village spine meets the road, ${k.airport} at the airport, ${k.coast} at the day-use coast ${MDES}. Click a station.</p></div>`); }
+    if (state.layers.has('dark') && app.dark) parts.push(app.dark.legend(HELP, state.scenario === 'plan'));
     $('legend').innerHTML = parts.join('');
     $('legend').classList.toggle('on', parts.length > 0);
   }
@@ -249,6 +254,7 @@ export function initUI(app) {
     else if (t.dataset.act === 'warncard') showWarning();
     else if (t.dataset.act === 'boatcard') showBoats();
     else if (t.dataset.act === 'watercard') showWater(null);
+    else if (t.dataset.act === 'darkcard') { selected = { kind: 'darksky' }; card(app.dark.card(HELP)); }
   });
 
   // ------------------------------------------------------------------------------------------------- info cards
@@ -256,11 +262,15 @@ export function initUI(app) {
   const BH = { own, outside, chips, num, DRAW };                     // receipt chips for the boats module (boats.js)
   function showBoats() { if (!state.layers.has('boat')) boatOn(); selected = { kind: 'boats' }; marker.visible = false; card(app.boats.card(selected, BH)); }
   const cardEl = $('card');
+  // the details panel can be put away for more room on the map; a small Details button brings it back
+  function hideCard(on) { document.body.classList.toggle('card-hidden', on); }
+  $('cardopen').onclick = () => hideCard(false);
   function card({ kicker, title, sub, lead = '', rows = [], notes = [], extra = '', closable = true }) {
-    cardEl.innerHTML = `<div class="card-head"><div><div class="kicker">${kicker}</div><h2>${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}</div>${closable ? '<button class="x" data-act="close" title="Back to the overview">×</button>' : ''}</div>${lead}
+    cardEl.innerHTML = `<div class="card-head"><div><div class="kicker">${kicker}</div><h2>${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}</div><div class="card-btns"><button class="x" data-act="hide" title="Hide this panel for more room on the map">–</button>${closable ? '<button class="x" data-act="close" title="Back to the overview">×</button>' : ''}</div></div>${lead}
       <div class="rows">${rows.map((r) => r.head ? `<h3>${r.head} ${r.src || ''}</h3>` : `<div class="row"><div class="k">${r.k}</div><div class="v">${r.v}</div>${r.src ? `<div class="s">${r.src}</div>` : ''}</div>`).join('')}</div>
       ${notes.map((n) => `<p class="note${n.startsWith('!') ? ' honest' : ''}">${n.replace(/^!/, '')}</p>`).join('')}${extra}`;
     $('right').scrollTop = 0;
+    if (closable) hideCard(false);                                    // a card for something just clicked brings the panel back
   }
   const HC = T.hazard_check;
   const yn = (v) => v === 'no' ? '<span class="ok">outside</span>' : v === 'yes' ? '<span class="warn">inside</span>' : `<span class="muted">${v}</span>`;
@@ -618,6 +628,7 @@ export function initUI(app) {
     else if (p.kind === 'road') { showRoad(p.hit); mark(p.x, Y(p.x, p.z), p.z, 22); }
     else if (p.kind === 'belt') { showBelt(); mark(p.x, Math.max(Y(p.x, p.z), 0), p.z, 40); }
     else if (p.kind === 'airport') { showAirport(); marker.visible = false; }
+    else if (p.kind === 'beach') { card(app.dark.card(HELP, p.b)); mark(p.x, Math.max(Y(p.x, p.z), 0), p.z, 40); }
     else if (p.kind === 'place') { showPlace(p.data); marker.visible = false; }
     else { showGround(p.x, p.z); mark(p.x, Math.max(Y(p.x, p.z), 0), p.z, 50); }
     if (fly) flyTo(p.x, p.y === undefined ? Math.max(Y(p.x, p.z), 0) : p.y, p.z, Math.max(260, (p.r || 60) * 5));
@@ -631,6 +642,7 @@ export function initUI(app) {
     e.preventDefault();
     if (t.dataset.unit) setUnit(t.dataset.unit);
     else if (t.dataset.act === 'close') overview();
+    else if (t.dataset.act === 'hide') hideCard(true);
     else if (t.dataset.act === 'warn') { warnOn(); showWarning(); }
     else if (t.dataset.act === 'boatcard') showBoats();
     else if (t.dataset.act === 'water' || t.dataset.act === 'watermap') { waterOn(); showWater(null); }
@@ -697,6 +709,7 @@ export function initUI(app) {
       const hit = app.roads.nearest(g.x, g.z, 16);
       if (hit) return { kind: 'road', hit, x: g.x, z: g.z };
     }
+    if (state.layers.has('dark') && app.dark) { const b = app.dark.nearest(g.x, g.z, 60); if (b) return { kind: 'beach', b, x: g.x, z: g.z }; }
     if (air > 100) return { kind: 'airport', x: g.x, z: g.z };
     const place = T.day_use.find((q) => Math.hypot(q.xz[0] - g.x, q.xz[1] - g.z) < 160);
     if (place && (planOn || true)) { const tw = planOn && T.day_use_towers.find((q) => Math.hypot(q.x - g.x, q.z - g.z) < 150); if (tw || !planOn) return { kind: 'place', data: place, x: g.x, z: g.z }; }
