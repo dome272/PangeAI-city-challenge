@@ -37,7 +37,7 @@ The fetched rasters and the caches stay outside the repo. Only the packed result
 | `s03_roads.py` | Overture roads, the plan's road list, PangeAI landslide band | `roads.json`: every road sampled each 10 m, plan roles, lifted stretches |
 | `s04_villages.py` | village sites, shelters, towers, hubs from the plan | `villages.json`: lanes, 25,000 homes, hubs, shelters, towers |
 | `s05_plan_basemap.py` | land cover, coast belt, village layout, plan roads | `cover_today.png`, `cover_plan.png`, `zones.png`, `basemap_plan.webp` |
-| `s06_buildings_today.py` | Overture buildings | `buildings_today.bin`: 36,636 boxes |
+| `s06_buildings_today.py` | Overture buildings | `buildings_today.json`: 36,636 boxes |
 | `s07_pack.py` | PangeAI grid, plan files, both call logs | `twin.json`: hazard grid, plan features, every number and receipt the twin shows |
 
 `s07_pack.py` copies table numbers out of the plan's own markdown and JSON files and stops with an error if a number

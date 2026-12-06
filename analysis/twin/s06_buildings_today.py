@@ -4,9 +4,10 @@ Source: Overture Maps 2026-11-18.0 building footprints in the scene box (36,636;
 serves). The data carries no heights here, so every box is drawn one storey high; that height is a drawing choice.
 Each footprint is reduced to its smallest enclosing rotated rectangle.
 
-Output: twin/data/buildings_today.bin (float32: x, z, width, depth, rotation per building), count in buildings_today.json
+Output: twin/data/buildings_today.json (count, source, and the boxes as base64 little-endian float32:
+x, z, width, depth, rotation, in_city per building)
 """
-import json, math
+import base64, json, math
 import numpy as np
 from shapely.geometry import shape
 from common import *
@@ -35,9 +36,9 @@ for f in feats:
     n_city += city
     rows.append((cx, cz, w, d, math.atan2(e0[1], e0[0]), 1.0 if city else 0.0))
 a = np.array(rows, '<f4')
-a.tofile(f'{OUT}/buildings_today.bin')
 json.dump({'count': len(a), 'in_city_cells': int(n_city), 'fields': ['x', 'z', 'width', 'depth', 'rotation', 'in_city'],
            'footprint_m2_in_city': float((a[:, 2] * a[:, 3] * a[:, 5]).sum()),
-           'source': 'Overture Maps 2026-11-18.0 buildings, clipped to the scene box; boxes are minimum rotated rectangles'},
+           'source': 'Overture Maps 2026-11-18.0 buildings, clipped to the scene box; boxes are minimum rotated rectangles',
+           'data_b64': base64.b64encode(a.tobytes()).decode()},
           open(f'{OUT}/buildings_today.json', 'w'))
 print('buildings', len(a), 'in city cells', n_city, 'rect footprint in city m2', round(float((a[:, 2] * a[:, 3] * a[:, 5]).sum())))
