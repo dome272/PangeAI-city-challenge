@@ -191,3 +191,12 @@ table.log tr.hit td { background: rgba(125, 211, 252, .16); }
 
 @media (max-width: 1180px) { #right { width: 320px; } #left { width: 290px; } #legend { left: 14px; bottom: 70px; max-width: 420px; } #compass { right: 346px; } }
 @media (max-width: 860px) { .brand p { display: none; } #right { top: auto; bottom: 70px; max-height: 42%; left: 14px; width: auto; } #left { max-height: 38%; } #compass { display: none; } }
+
+/* the details panel put away: a small button in its corner brings it back, and the compass moves out to the edge */
+.card-btns { display: flex; gap: 6px; flex: none; }
+#cardopen { display: none; position: absolute; right: 14px; top: 12px; padding: 8px 14px; }
+body.card-hidden #right { display: none; }
+body.card-hidden #cardopen { display: block; }
+body.card-hidden #compass { right: 112px; }
+body.touring #cardopen { opacity: 0; pointer-events: none; }
+@media (max-width: 860px) { #cardopen { top: auto; bottom: 70px; } }

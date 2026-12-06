@@ -81,7 +81,7 @@ export function initUI(app) {
   // ------------------------------------------------------------------------------------------------ page skeleton
   ui.innerHTML = `
     <div id="top">
-      <div class="panel brand"><h1>Siargao, rebuilt on honest ground</h1><p>3D digital twin. Every number carries its receipt.</p></div>
+      <div class="panel brand"><h1>Siargao, Philippines</h1></div>
       <div class="panel seg" id="scenario" role="group" aria-label="Scenario">
         <button data-s="today">Today<small>2025</small></button><button data-s="plan">Redesign<small>9 villages inland</small></button>
       </div>
@@ -105,6 +105,7 @@ export function initUI(app) {
     </div>
     <div class="panel" id="compass" title="Turn the view north"><span>N</span><i></i></div>
     <div class="panel" id="right"><div class="card" id="card"></div></div>
+    <button class="panel btn" id="cardopen" title="Show the details panel again">Details</button>
     <div class="panel" id="legend"></div>
     <div class="panel" id="caption"></div>
     <div class="panel" id="bottom">
@@ -252,11 +253,15 @@ export function initUI(app) {
   const BH = { own, outside, chips, num, DRAW };                     // receipt chips for the boats module (boats.js)
   function showBoats() { if (!state.layers.has('boat')) boatOn(); selected = { kind: 'boats' }; marker.visible = false; card(app.boats.card(selected, BH)); }
   const cardEl = $('card');
+  // the details panel can be put away for more room on the map; a small Details button brings it back
+  function hideCard(on) { document.body.classList.toggle('card-hidden', on); }
+  $('cardopen').onclick = () => hideCard(false);
   function card({ kicker, title, sub, lead = '', rows = [], notes = [], extra = '', closable = true }) {
-    cardEl.innerHTML = `<div class="card-head"><div><div class="kicker">${kicker}</div><h2>${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}</div>${closable ? '<button class="x" data-act="close" title="Back to the overview">×</button>' : ''}</div>${lead}
+    cardEl.innerHTML = `<div class="card-head"><div><div class="kicker">${kicker}</div><h2>${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}</div><div class="card-btns"><button class="x" data-act="hide" title="Hide this panel for more room on the map">–</button>${closable ? '<button class="x" data-act="close" title="Back to the overview">×</button>' : ''}</div></div>${lead}
       <div class="rows">${rows.map((r) => r.head ? `<h3>${r.head} ${r.src || ''}</h3>` : `<div class="row"><div class="k">${r.k}</div><div class="v">${r.v}</div>${r.src ? `<div class="s">${r.src}</div>` : ''}</div>`).join('')}</div>
       ${notes.map((n) => `<p class="note${n.startsWith('!') ? ' honest' : ''}">${n.replace(/^!/, '')}</p>`).join('')}${extra}`;
     $('right').scrollTop = 0;
+    if (closable) hideCard(false);                                    // a card for something just clicked brings the panel back
   }
   const HC = T.hazard_check;
   const yn = (v) => v === 'no' ? '<span class="ok">outside</span>' : v === 'yes' ? '<span class="warn">inside</span>' : `<span class="muted">${v}</span>`;
@@ -626,6 +631,7 @@ export function initUI(app) {
     e.preventDefault();
     if (t.dataset.unit) setUnit(t.dataset.unit);
     else if (t.dataset.act === 'close') overview();
+    else if (t.dataset.act === 'hide') hideCard(true);
     else if (t.dataset.act === 'warn') { warnOn(); showWarning(); }
     else if (t.dataset.act === 'boatcard') showBoats();
     else if (t.dataset.act === 'water' || t.dataset.act === 'watermap') { waterOn(); showWater(null); }
