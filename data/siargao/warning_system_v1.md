@@ -64,7 +64,7 @@ read_sites (5ae5236b36a8a0f1, 1259033e4722ddee, 7f4a28b8fda0b4d7); the per-point
 ## Predict: one warning centre (own design)
 
 The centre sits in the V01 island hub next to grid control and the hospital, with a mirror copy in the V05
-(V05) underground shelter R1. It takes in PAGASA bulletins (wind signals, surge, rainfall, heat index), PHIVOLCS earthquake
+underground shelter R1. It takes in PAGASA bulletins (wind signals, surge, rainfall, heat index), PHIVOLCS earthquake
 and tsunami information, and the national Handa platform, which PHIVOLCS announced for launch on 30 March 2026 and which
 combines PHIVOLCS, PAGASA and MGB advisories. It runs four rules:
 
