@@ -354,6 +354,8 @@ export function initUI(app) {
         { k: 'Homes', v: `${num(v.homes)}, two storeys, ${T.homes.house.footprint_m2} m² footprint, raft foundation, solar roof` },
         { k: 'Lanes', v: `${num(v.lane_km, 1)} km in ${v.blocks} forest blocks` },
         { k: 'Canopy kept', v: `${Math.round(v.canopy_kept_share * 100)}% (plan rule: at least 70%)`, src: own('data/siargao/replanting_plan.md', 'plan rule') },
+        { head: 'Fire: homes beside kept forest', src: own('data/siargao/village_fire_design_v1.md', 'own design') },
+        { k: 'Design answer', v: 'The zone share above is 0, but the zone is fixed and cannot see the forest the plan keeps. So: metal roofs, ember mesh on vents, a strip with nothing that burns around every home, raked ground and pruned branches under the nearest trees, lanes as breaks, smoke cameras on the ridges. The trees stay. <span class="warn">Not sized, and not checked by a fire engineer.</span>' },
         { head: 'Water: rain to tap', src: own('data/siargao/water_loop_v1.md', 'own sizing') },
         { k: 'Cistern and wetland', v: `${num(WL.villages[id].cistern_m3)} m³ under the hub, ${num(WL.villages[id].wetland_m2)} m² wetland park. <a href="#" data-pick="W-${id}">Water loop</a>` },
         { head: 'Power: one microgrid' },
