@@ -31,7 +31,8 @@
       "kicker": "The move",
       "caption": "Everyone moves *inland*, to nine villages",
       "frame": "panel",
-      "sketch": "coast towns give way to forest villages"
+      "sketch": "coast towns give way to forest villages",
+      "dur": 5
     },
     {
       "id": "g_zones",
@@ -40,7 +41,8 @@
       "kicker": "Landslide · Wildfire",
       "caption": "Villages sit *outside* both zones",
       "frame": "panel",
-      "sketch": "landslide and wildfire zones with the village sites between them"
+      "sketch": "landslide and wildfire zones with the village sites between them",
+      "dur": 4.2
     },
     {
       "id": "d_viaduct",
@@ -67,7 +69,8 @@
       "kicker": "Tsunami",
       "caption": "Sirens sound. Everyone walks *up.*",
       "frame": "panel",
-      "sketch": "refuge tower among homes"
+      "sketch": "refuge tower among homes",
+      "dur": 4.5
     },
     {
       "id": "h_homes",
@@ -88,13 +91,54 @@
       "sketch": "village hub with solar roofs and battery hall"
     },
     {
+      "id": "j_hubaddons",
+      "kind": "clip",
+      "src": "clips/j_hubaddons.mp4",
+      "kicker": "Extras · our own design",
+      "caption": "Sand heat stores, cisterns, *bamboo yards*",
+      "frame": "panel",
+      "sketch": "hub with sand heat stores, cistern, building yard",
+      "dur": 2.6
+    },
+    {
+      "id": "k_bikes",
+      "kind": "clip",
+      "src": "clips/k_bikes.mp4",
+      "kicker": "Extras · our own design",
+      "caption": "Bike paths and *e-bike* stations",
+      "frame": "panel",
+      "sketch": "bike paths between homes",
+      "dur": 2.6
+    },
+    {
+      "id": "l_farm",
+      "kind": "clip",
+      "src": "clips/l_farm.mp4",
+      "kicker": "Extras · our own design",
+      "caption": "Raised farms with *animal refuges*",
+      "frame": "panel",
+      "sketch": "farm mound and fields",
+      "dur": 2.6
+    },
+    {
+      "id": "n_dock",
+      "kind": "clip",
+      "src": "clips/n_dock.mp4",
+      "kicker": "Extras · our own design",
+      "caption": "Electric bancas, *dark-sky* beaches",
+      "frame": "panel",
+      "sketch": "solar dock, electric boats, dark-sky coast",
+      "dur": 2.8
+    },
+    {
       "id": "b_receipts",
       "kind": "clip",
       "src": "clips/b_receipts.mp4",
       "kicker": "Receipts",
       "caption": "Every number has a *receipt*",
       "frame": "panel",
-      "sketch": "click a call_id chip, receipts log opens"
+      "sketch": "click a call_id chip, receipts log opens",
+      "dur": 4.3
     },
     {
       "id": "f_worst",
@@ -103,7 +147,8 @@
       "kicker": "Worst case",
       "caption": "All six worst cases, *switched on*",
       "frame": "panel",
-      "sketch": "click All worst cases on"
+      "sketch": "click All worst cases on",
+      "dur": 5.3
     },
     {
       "id": "result",

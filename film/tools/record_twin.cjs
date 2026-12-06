@@ -35,7 +35,7 @@ const clock = () => {
   p.on('console', (m) => { if (m.type() === 'error') console.error('page:', m.text()); });
   p.on('pageerror', (e) => console.error('pageerror:', e.message));
   await p.addInitScript(clock);
-  await p.goto('http://localhost:8000/' + (S.query || ''), { waitUntil: 'load' });
+  await p.goto((S.base || 'http://localhost:8000/') + (S.query || ''), { waitUntil: 'load' });
   await p.waitForFunction(() => window.twin && window.twin.tour && window.twin.frames > 3 && !document.getElementById('loading'), null, { timeout: 300000 });
   await p.addStyleTag({ content: (S.hideUI ? '#ui{display:none!important}' : '') + (S.css || '') +
     '#__cur{position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none;transform:translate(-200px,-200px)}' });
