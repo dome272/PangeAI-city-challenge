@@ -25,6 +25,7 @@ Firefox or Safari). The page loads about 11 MB.
 | Hazard switches, or key `H` for all | PangeAI's six worst-case layers on the 100 m grid. Coastal flood also raises the sea by the worst-case storm tide plus sea-level rise |
 | The `i` next to a hazard | The zone rule and data source, quoted from PangeAI `list_layers`, and the buildings in the zone |
 | **residents / buildings** above the hazard list | Count residents or building footprint in each zone, today against the redesign |
+| Map layer **Dark-sky coast** | The 64 open sand beaches the plan treats as turtle nesting zones, and (in the redesign) the village points and spine roads a beach can see, which may only carry amber light. A click on a beach opens its card |
 | Map layer **Warning system** | The island's own alarm: 38 sensors, 55 sirens, the warning centre and the walkway lights. Each pin opens a card |
 | Map layer **Bike paths, e-bikes, charging** | The bike path beside every plan road (lifted with the road on the viaducts), bike lanes in the villages, and 17 stations with free e-bikes and chargers. Each station opens a card |
 | Map layer **Water loop** | The cistern under each village hub, the wetland park below each village and the flow between them. Click either for the village's water card |
@@ -36,7 +37,7 @@ Firefox or Safari). The page loads about 11 MB.
 | **Fly-through, 3 min** | The guided flight described below. **Pause** or the space bar holds it so a caption can be read; **Stop the fly-through** or Esc ends it |
 
 Address-bar options: `?s=plan` opens on the redesign, `?h=all` (or `?h=slide,fire`) switches hazards on,
-`?l=vill,belt,reach,warn,move,boat,water` switches map layers on, `?u=built` counts buildings instead of residents, `?drill=1` opens on
+`?l=vill,belt,reach,warn,move,boat,water,dark` switches map layers on, `?u=built` counts buildings instead of residents, `?drill=1` opens on
 the alarm drill, `?tour=0` starts the fly-through (`?tour=92` starts it at second 92), `?q=low` draws less for slow
 machines, `?ex=2` exaggerates heights (default is true scale), `?view=x,y,z,tx,ty,tz` opens on a camera position.
 

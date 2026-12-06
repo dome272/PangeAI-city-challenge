@@ -11,6 +11,7 @@ import { buildFarms } from './farm.js';
 import { buildMobility } from './mobility.js';
 import { buildBoats } from './boats.js';
 import { buildWaterLoop } from './waterloop.js';
+import { buildDarkSky } from './darksky.js';
 import { initUI } from './ui.js';
 import { initTour } from './tour.js';
 
@@ -127,6 +128,10 @@ export async function initWorld(app) {
   };
   app.state.scenario = mix ? 'plan' : 'today';
   apply();
+
+  // the dark-sky, turtle-safe coast (shown when its layer is on); its own data file, loaded before the receipts are listed
+  app.dark = await buildDarkSky(app);
+  if (app.dark) app.scene.add(app.dark.group);
 
   const ui = initUI(app);
   initTour(app, ui);

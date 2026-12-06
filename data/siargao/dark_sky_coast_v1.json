@@ -1,0 +1,87 @@
+{
+ "method": "analysis/turtle_coast.py (own estimate on open data); see dark_sky_coast_v1.md",
+ "beach_stretches": 64,
+ "beach_length_km": 46.3,
+ "beach_area_ha": 95.1,
+ "beach_points_tested": 424,
+ "light_reach_km_counted": 18.0,
+ "turtle_eye_m": 0.5,
+ "lamp_m": 4.0,
+ "villages": [
+  {
+   "village": "V01",
+   "points": 875,
+   "points_seen_from_a_beach": 0,
+   "share_seen_pct": 0.0,
+   "nearest_seen_km": null,
+   "nearest_beach_km": 3.78
+  },
+  {
+   "village": "V02",
+   "points": 201,
+   "points_seen_from_a_beach": 30,
+   "share_seen_pct": 14.9,
+   "nearest_seen_km": 15.52,
+   "nearest_beach_km": 1.16
+  },
+  {
+   "village": "V03",
+   "points": 113,
+   "points_seen_from_a_beach": 3,
+   "share_seen_pct": 2.7,
+   "nearest_seen_km": 12.76,
+   "nearest_beach_km": 0.93
+  },
+  {
+   "village": "V04",
+   "points": 97,
+   "points_seen_from_a_beach": 31,
+   "share_seen_pct": 32.0,
+   "nearest_seen_km": 2.22,
+   "nearest_beach_km": 0.23
+  },
+  {
+   "village": "V05",
+   "points": 73,
+   "points_seen_from_a_beach": 0,
+   "share_seen_pct": 0.0,
+   "nearest_seen_km": null,
+   "nearest_beach_km": 1.92
+  },
+  {
+   "village": "V06",
+   "points": 76,
+   "points_seen_from_a_beach": 0,
+   "share_seen_pct": 0.0,
+   "nearest_seen_km": null,
+   "nearest_beach_km": 3.99
+  },
+  {
+   "village": "V07",
+   "points": 65,
+   "points_seen_from_a_beach": 15,
+   "share_seen_pct": 23.1,
+   "nearest_seen_km": 2.68,
+   "nearest_beach_km": 0.24
+  },
+  {
+   "village": "V08",
+   "points": 46,
+   "points_seen_from_a_beach": 0,
+   "share_seen_pct": 0.0,
+   "nearest_seen_km": null,
+   "nearest_beach_km": 2.12
+  },
+  {
+   "village": "V09",
+   "points": 45,
+   "points_seen_from_a_beach": 28,
+   "share_seen_pct": 62.2,
+   "nearest_seen_km": 1.68,
+   "nearest_beach_km": 1.55
+  }
+ ],
+ "village_points_seen_pct": 6.7,
+ "spine_roads_km": 147.2,
+ "spine_roads_seen_from_a_beach_km": 48.0
+}

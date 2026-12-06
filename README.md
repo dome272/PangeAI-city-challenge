@@ -48,6 +48,7 @@ All 108,183 residents of 2025 are placed on the 9 home shapes (`residents` sums 
 | Building for quakes and liquefaction | [data/siargao/quake_liquefaction_design_v1.md](data/siargao/quake_liquefaction_design_v1.md) |
 | Replanting plan and green/carbon balance | [data/siargao/replanting_plan.md](data/siargao/replanting_plan.md) |
 | Farms: fields, pasture and a raised farm mound (animal refuge) per village | [data/siargao/farms_v1.md](data/siargao/farms_v1.md) |
+| Dark-sky, turtle-safe coast: open sand beaches as nesting zones, amber lighting rules | [data/siargao/dark_sky_coast_v1.md](data/siargao/dark_sky_coast_v1.md) |
 | Analysis code | [analysis/](analysis/) |
 | 3D digital twin: fly, click for receipts, switch worst cases on, 3-minute fly-through | [twin/](twin/README.md). Run `cd twin && python3 -m http.server 8000`, then open http://localhost:8000 |
 | How the twin's data is built, its sources and our own measurements | [analysis/twin/README.md](analysis/twin/README.md) |

@@ -1,0 +1,39 @@
+{
+ "source": "PangeAI read_sites call_id cc3c14b690163246, data_version 2026-12-02b, boundary_ref 5956b0917ff56ff2, site = data/siargao/turtle_beaches_receipt_v1.geojson. Fields copied as returned (rounded).",
+ "area_m2": 1598216,
+ "outside_boundary": true,
+ "land_cover_shares": {
+  "water": 0.609,
+  "tree cover": 0.29,
+  "bare": 0.045,
+  "grassland": 0.023,
+  "built-up": 0.017,
+  "cropland": 0.013,
+  "mangroves": 0.003
+ },
+ "elevation_m": {
+  "min": 0,
+  "mean": 2.3,
+  "p90": 9,
+  "max": 22
+ },
+ "distance_to_protected_areas_km": 0,
+ "zone_share": {
+  "flood_coast": 0.798,
+  "quake_pga": 1.0,
+  "liquefaction": 0.534,
+  "liquefaction_unmodelled_share": 0.466,
+  "landslide": 0.187,
+  "wildfire": 0.178,
+  "hot_days": 0.818,
+  "flood_river": 0
+ },
+ "residents_in_zone_today": {
+  "flood_coast": 1469,
+  "quake_pga": 1918
+ },
+ "notes": [
+  "outside_boundary is true because parts of the padded footprint lie seaward of the city outline; the beaches were kept only where their centre is within 200 m of it.",
+  "61% water: WorldCover labels much of the sand as water, which is why the beaches were found in the Sentinel-2 image instead."
+ ]
+}

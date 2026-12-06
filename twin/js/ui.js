@@ -76,7 +76,9 @@ export function initUI(app) {
     { id: 'boat', name: 'Electric bancas and solar docks' },
     { id: 'water', name: 'Water loop: cisterns and wetland parks' },
     { id: 'geo', name: 'Rock type, for shelter siting only', u: 'uGeoMix' },
+    { id: 'dark', name: 'Dark-sky coast: turtle beaches, amber lights' },
   ];
+  const HELP = { pg, own, outside, open, DRAW, num, chips };        // chips for the dark-sky layer's legend and cards (darksky.js)
 
   // ------------------------------------------------------------------------------------------------ page skeleton
   ui.innerHTML = `
@@ -151,6 +153,7 @@ export function initUI(app) {
     app.mobility.setOn(state.layers.has('move') && state.scenario === 'plan');
     app.boats.setOn(state.layers.has('boat') && state.scenario === 'plan');
     app.waterloop.setOn(state.layers.has('water') && state.scenario === 'plan');
+    if (app.dark) app.dark.setOn(state.layers.has('dark'), state.scenario === 'plan');
     for (const b of $('scenario').children) b.classList.toggle('on', b.dataset.s === state.scenario);
     legend();
   }
@@ -234,6 +237,7 @@ export function initUI(app) {
     if (state.layers.has('belt')) parts.push(`<div class="lg"><b>Coast belt, 300 m</b><p>${fact('Coastal belt (300 m)')}</p></div>`);
     if (state.layers.has('move')) { const m = MOB.summary, k = m.stations_by_kind; parts.push(`<div class="lg"><b>Bike paths, free e-bikes, charging</b><div class="swatches"><span><i style="background:#34d399"></i>bike path beside the plan roads</span><span><i style="background:#a7f3d0"></i>bike lane in a village</span></div>
       <p>${num(m.bike_path_km, 1)} km of bike path, ${num(m.bike_path_lifted_km, 1)} km of it lifted with the road onto the viaducts ${MOWN}. ${num(m.village_spine_km, 1)} km of bike lanes in the villages, from each hub to every shelter and tower ${DRAW}. ${m.stations} stations: ${k.hub} at the village hubs, ${k.gate} where a village spine meets the road, ${k.airport} at the airport, ${k.coast} at the day-use coast ${MDES}. Click a station.</p></div>`); }
+    if (state.layers.has('dark') && app.dark) parts.push(app.dark.legend(HELP, state.scenario === 'plan'));
     $('legend').innerHTML = parts.join('');
     $('legend').classList.toggle('on', parts.length > 0);
   }
@@ -246,6 +250,7 @@ export function initUI(app) {
     else if (t.dataset.act === 'warncard') showWarning();
     else if (t.dataset.act === 'boatcard') showBoats();
     else if (t.dataset.act === 'watercard') showWater(null);
+    else if (t.dataset.act === 'darkcard') { selected = { kind: 'darksky' }; card(app.dark.card(HELP)); }
   });
 
   // ------------------------------------------------------------------------------------------------- info cards
@@ -618,6 +623,7 @@ export function initUI(app) {
     else if (p.kind === 'road') { showRoad(p.hit); mark(p.x, Y(p.x, p.z), p.z, 22); }
     else if (p.kind === 'belt') { showBelt(); mark(p.x, Math.max(Y(p.x, p.z), 0), p.z, 40); }
     else if (p.kind === 'airport') { showAirport(); marker.visible = false; }
+    else if (p.kind === 'beach') { card(app.dark.card(HELP, p.b)); mark(p.x, Math.max(Y(p.x, p.z), 0), p.z, 40); }
     else if (p.kind === 'place') { showPlace(p.data); marker.visible = false; }
     else { showGround(p.x, p.z); mark(p.x, Math.max(Y(p.x, p.z), 0), p.z, 50); }
     if (fly) flyTo(p.x, p.y === undefined ? Math.max(Y(p.x, p.z), 0) : p.y, p.z, Math.max(260, (p.r || 60) * 5));
@@ -698,6 +704,7 @@ export function initUI(app) {
       const hit = app.roads.nearest(g.x, g.z, 16);
       if (hit) return { kind: 'road', hit, x: g.x, z: g.z };
     }
+    if (state.layers.has('dark') && app.dark) { const b = app.dark.nearest(g.x, g.z, 60); if (b) return { kind: 'beach', b, x: g.x, z: g.z }; }
     if (air > 100) return { kind: 'airport', x: g.x, z: g.z };
     const place = T.day_use.find((q) => Math.hypot(q.xz[0] - g.x, q.xz[1] - g.z) < 160);
     if (place && (planOn || true)) { const tw = planOn && T.day_use_towers.find((q) => Math.hypot(q.x - g.x, q.z - g.z) < 150); if (tw || !planOn) return { kind: 'place', data: place, x: g.x, z: g.z }; }
