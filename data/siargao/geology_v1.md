@@ -27,13 +27,9 @@ All numbers below are own measurements from that overlay. With a 300 to 500 m po
 | Dinagat Ophiolite | 40 km2 (11%) | 13,407 | 70% | 94% | 10.7 deg |
 | Sapao Formation | 3 km2 (1%) | 356 | 18% | 68% | 9.5 deg |
 
-Two things stand out:
-
-1. **The PangeAI liquefaction map does not follow the rock.** It puts 94 to 98% of the limestone and ophiolite in the
-   liquefaction zone, although solid rock does not liquefy. The map is a global 1 km product. Our scored numbers still use
-   it, because it is the judges' yardstick, but the real liquefaction risk is likely concentrated on the alluvium.
-2. **The safe flat land is the soft land.** Alluvium is flat and mostly outside the landslide zone. Limestone and ophiolite
-   are firmer but about 70% landslide zone.
+The safe flat land is the soft land: alluvium is flat and mostly outside the landslide zone, while limestone and
+ophiolite are about 70% landslide zone. PangeAI rates nearly all of every unit as liquefiable, and this plan accepts that
+rating everywhere. The geology is used only to site shelters, not to argue any resident out of the liquefaction zone.
 
 ## The plan by rock unit
 
@@ -69,9 +65,7 @@ and about 19,200 on limestone. So the liquefaction design in
 R1 and R3 are robust to the tracing error. R2, P3 and P4 are near a contact with alluvium and could fall on soft ground.
 Every raised hub shelter (V01, V02, V03, V04, V07, V08, V09) sits on alluvium, as expected.
 
-## Is there safe rock to build on instead?
+## Decision
 
-Land outside the landslide, wildfire and coastal flood zones and outside the 300 m coast belt:
-limestone about 38 km2, alluvium about 46 km2, ophiolite about 6.6 km2. The villages need 14.5 km2.
-So a limestone-first village layout looks possible on area alone. It has not been tested for slope, patch size, forest
-loss or sinkholes, and it would not change the PangeAI liquefaction count. Open decision.
+Decided by Dominic on 2026-12-05: the villages stay at their v1 positions, and the plan does not argue against the PangeAI
+liquefaction data. The traced geology is used for shelter siting only.
