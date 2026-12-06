@@ -1,0 +1,2 @@
+{"fps": 30, "dur": 5.2, "hideUI": false, "setup": ["(() => { const t = window.twin; t.tour.seek(60); t.tour.stop(false); })()"], "warm": 150,
+ "cursorStart": [1150, 760], "acts": [{"at": 0.3, "to": [1642, 197], "dur": 1.0}, {"at": 1.5, "click": true}]}

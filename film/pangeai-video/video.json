@@ -1,0 +1,123 @@
+{
+  "project": "Siargao Island",
+  "team": [
+    "Claude",
+    "Annabell Sawyer",
+    "Dominic Rampas"
+  ],
+  "one_liner": "",
+  "event": "MomenTUM x PangeAI",
+  "music": "music/honolulu.mp3",
+  "music_start": "auto",
+  "beats": [
+    {
+      "id": "open",
+      "kind": "title",
+      "dur": 2.5,
+      "eyebrow": "MomenTUM x PangeAI",
+      "text": "Siargao Island, *Philippines*"
+    },
+    {
+      "id": "problem",
+      "kind": "title",
+      "dur": 3,
+      "eyebrow": "The big problem",
+      "text": "No safe zones from *earthquakes* and liquefaction"
+    },
+    {
+      "id": "a_redesign",
+      "kind": "clip",
+      "src": "clips/a_redesign.mp4",
+      "kicker": "The move",
+      "caption": "Everyone moves *inland*, to nine villages",
+      "frame": "panel",
+      "sketch": "coast towns give way to forest villages"
+    },
+    {
+      "id": "g_zones",
+      "kind": "clip",
+      "src": "clips/g_zones.mp4",
+      "kicker": "Landslide · Wildfire",
+      "caption": "Villages sit *outside* both zones",
+      "frame": "panel",
+      "sketch": "landslide and wildfire zones with the village sites between them"
+    },
+    {
+      "id": "d_viaduct",
+      "kind": "clip",
+      "src": "clips/d_viaduct.mp4",
+      "kicker": "Landslide",
+      "caption": "Roads lifted *over* landslide ground",
+      "frame": "panel",
+      "sketch": "canopy viaduct over the landslide zone"
+    },
+    {
+      "id": "e_coast",
+      "kind": "clip",
+      "src": "clips/e_coast.mp4",
+      "kicker": "Coastal flood",
+      "caption": "No beds within *300 m* of the sea",
+      "frame": "panel",
+      "sketch": "General Luna, coast belt"
+    },
+    {
+      "id": "c_tower",
+      "kind": "clip",
+      "src": "clips/c_tower.mp4",
+      "kicker": "Tsunami",
+      "caption": "Sirens sound. Everyone walks *up.*",
+      "frame": "panel",
+      "sketch": "refuge tower among homes"
+    },
+    {
+      "id": "h_homes",
+      "kind": "clip",
+      "src": "clips/h_homes.mp4",
+      "kicker": "Earthquake · Liquefaction",
+      "caption": "Light homes on stiff *raft foundations*",
+      "frame": "panel",
+      "sketch": "homes close up"
+    },
+    {
+      "id": "i_hub",
+      "kind": "clip",
+      "src": "clips/i_hub.mp4",
+      "kicker": "Heat · Extra",
+      "caption": "*Solar* and batteries in every village",
+      "frame": "panel",
+      "sketch": "village hub with solar roofs and battery hall"
+    },
+    {
+      "id": "b_receipts",
+      "kind": "clip",
+      "src": "clips/b_receipts.mp4",
+      "kicker": "Receipts",
+      "caption": "Every number has a *receipt*",
+      "frame": "panel",
+      "sketch": "click a call_id chip, receipts log opens"
+    },
+    {
+      "id": "f_worst",
+      "kind": "clip",
+      "src": "clips/f_worst.mp4",
+      "kicker": "Worst case",
+      "caption": "All six worst cases, *switched on*",
+      "frame": "panel",
+      "sketch": "click All worst cases on"
+    },
+    {
+      "id": "result",
+      "kind": "title",
+      "dur": 3,
+      "eyebrow": "The result",
+      "text": "Landslide, wildfire, coastal flood: *0*",
+      "sub": "Quake and liquefaction: safe by engineering."
+    },
+    {
+      "id": "team",
+      "kind": "team",
+      "dur": 3.5,
+      "eyebrow": "MomenTUM x PangeAI"
+    }
+  ]
+}
