@@ -1,4 +1,4 @@
-"""Step 8: farm land and the raised farm mounds for the twin (data/siargao/farms_v1.md).
+"""Step 9: farm land and the raised farm mounds for the twin (data/siargao/farms_v1.md).
 
 Reads the plan's farms_v1.json / .geojson (built by analysis/farms_v1.py), today's 10 m cover (twin/data/cover_today.png)
 and the call log. Writes twin/data/farms.json:
@@ -6,7 +6,7 @@ and the call log. Writes twin/data/farms.json:
           2 = either, on upland (>= 20 m) cells
   mounds  one per village, scene position plus the plan's numbers
   call_log the call-log rows this layer shows (the twin adds the ones twin.json does not already hold)
-Run from the repo root after s05 (it needs cover_today.png). Does not touch twin.json.
+Run from the repo root after s05 (any order with s08) (it needs cover_today.png). Does not touch twin.json.
 """
 import csv, json
 import numpy as np
