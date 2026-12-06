@@ -1,0 +1,341 @@
+{
+ "standard": "FEMA P-361 (2015) Table B5-2: 20 sq ft (1.86 m2) usable floor per standing or seated person, hurricane community safe room",
+ "assumptions": "residents spread evenly inside each v1 village polygon; everyone walks to the nearest shelter; 1 km service radius; visitors not counted",
+ "shelters": [
+  {
+   "id": "R1",
+   "kind": "underground in limestone",
+   "lon": 126.0531,
+   "lat": 10.00082,
+   "villages": [
+    "V05"
+   ],
+   "residents": 5049,
+   "usable_floor_m2": 9380,
+   "farthest_resident_km": 0.96,
+   "limestone_share_within_400m": 1.0
+  },
+  {
+   "id": "R2",
+   "kind": "underground in limestone",
+   "lon": 126.03093,
+   "lat": 9.92779,
+   "villages": [
+    "V01"
+   ],
+   "residents": 4625,
+   "usable_floor_m2": 8590,
+   "farthest_resident_km": 0.76,
+   "limestone_share_within_400m": 0.62
+  },
+  {
+   "id": "R3",
+   "kind": "underground in limestone",
+   "lon": 126.00774,
+   "lat": 9.89875,
+   "villages": [
+    "V01"
+   ],
+   "residents": 10571,
+   "usable_floor_m2": 19640,
+   "farthest_resident_km": 1.05,
+   "limestone_share_within_400m": 1.0
+  },
+  {
+   "id": "R4",
+   "kind": "underground in limestone",
+   "lon": 126.02189,
+   "lat": 9.88716,
+   "villages": [
+    "V01",
+    "V06"
+   ],
+   "residents": 2563,
+   "usable_floor_m2": 4760,
+   "farthest_resident_km": 1.06,
+   "limestone_share_within_400m": 0.88
+  },
+  {
+   "id": "H-V01",
+   "kind": "raised at hub",
+   "lon": 126.03283,
+   "lat": 9.91803,
+   "villages": [
+    "V01"
+   ],
+   "residents": 9730,
+   "usable_floor_m2": 18080,
+   "farthest_resident_km": 1.0,
+   "limestone_share_within_400m": 0.0
+  },
+  {
+   "id": "H-V02",
+   "kind": "raised at hub",
+   "lon": 125.97604,
+   "lat": 9.88745,
+   "villages": [
+    "V02"
+   ],
+   "residents": 6033,
+   "usable_floor_m2": 11210,
+   "farthest_resident_km": 0.88,
+   "limestone_share_within_400m": 0.0
+  },
+  {
+   "id": "H-V03",
+   "kind": "raised at hub",
+   "lon": 126.09965,
+   "lat": 9.90168,
+   "villages": [
+    "V03"
+   ],
+   "residents": 5205,
+   "usable_floor_m2": 9670,
+   "farthest_resident_km": 0.92,
+   "limestone_share_within_400m": 0.0
+  },
+  {
+   "id": "H-V04",
+   "kind": "raised at hub",
+   "lon": 126.11344,
+   "lat": 9.87475,
+   "villages": [
+    "V04"
+   ],
+   "residents": 3847,
+   "usable_floor_m2": 7150,
+   "farthest_resident_km": 0.9,
+   "limestone_share_within_400m": 0.0
+  },
+  {
+   "id": "H-V07",
+   "kind": "raised at hub",
+   "lon": 126.11079,
+   "lat": 9.91043,
+   "villages": [
+    "V03",
+    "V07"
+   ],
+   "residents": 1546,
+   "usable_floor_m2": 2870,
+   "farthest_resident_km": 0.93,
+   "limestone_share_within_400m": 0.0
+  },
+  {
+   "id": "H-V08",
+   "kind": "raised at hub",
+   "lon": 126.07273,
+   "lat": 9.94952,
+   "villages": [
+    "V08"
+   ],
+   "residents": 3085,
+   "usable_floor_m2": 5730,
+   "farthest_resident_km": 0.82,
+   "limestone_share_within_400m": 0.0
+  },
+  {
+   "id": "H-V09",
+   "kind": "raised at hub",
+   "lon": 126.09378,
+   "lat": 9.87787,
+   "villages": [
+    "V09"
+   ],
+   "residents": 2612,
+   "usable_floor_m2": 4850,
+   "farthest_resident_km": 0.99,
+   "limestone_share_within_400m": 0.46
+  },
+  {
+   "id": "N01",
+   "kind": "raised neighbourhood shelter",
+   "lon": 126.05115,
+   "lat": 9.93582,
+   "villages": [
+    "V01"
+   ],
+   "residents": 6607,
+   "usable_floor_m2": 12280,
+   "farthest_resident_km": 0.84,
+   "limestone_share_within_400m": 0.0
+  },
+  {
+   "id": "N02",
+   "kind": "raised neighbourhood shelter",
+   "lon": 126.0242,
+   "lat": 9.90348,
+   "villages": [
+    "V01"
+   ],
+   "residents": 7508,
+   "usable_floor_m2": 13950,
+   "farthest_resident_km": 1.05,
+   "limestone_share_within_400m": 0.0
+  },
+  {
+   "id": "N03",
+   "kind": "raised neighbourhood shelter",
+   "lon": 126.00713,
+   "lat": 9.88371,
+   "villages": [
+    "V01",
+    "V06"
+   ],
+   "residents": 3649,
+   "usable_floor_m2": 6780,
+   "farthest_resident_km": 1.13,
+   "limestone_share_within_400m": 0.0
+  },
+  {
+   "id": "N04",
+   "kind": "raised neighbourhood shelter",
+   "lon": 126.10325,
+   "lat": 9.91875,
+   "villages": [
+    "V03",
+    "V07"
+   ],
+   "residents": 3063,
+   "usable_floor_m2": 5690,
+   "farthest_resident_km": 0.97,
+   "limestone_share_within_400m": 0.76
+  },
+  {
+   "id": "N05",
+   "kind": "raised neighbourhood shelter",
+   "lon": 126.06013,
+   "lat": 9.93671,
+   "villages": [
+    "V01"
+   ],
+   "residents": 4565,
+   "usable_floor_m2": 8480,
+   "farthest_resident_km": 0.98,
+   "limestone_share_within_400m": 0.0
+  },
+  {
+   "id": "N06",
+   "kind": "raised neighbourhood shelter",
+   "lon": 126.04127,
+   "lat": 9.93132,
+   "villages": [
+    "V01"
+   ],
+   "residents": 5766,
+   "usable_floor_m2": 10710,
+   "farthest_resident_km": 0.99,
+   "limestone_share_within_400m": 0.1
+  },
+  {
+   "id": "N07",
+   "kind": "raised neighbourhood shelter",
+   "lon": 126.04486,
+   "lat": 9.94839,
+   "villages": [
+    "V01"
+   ],
+   "residents": 2463,
+   "usable_floor_m2": 4580,
+   "farthest_resident_km": 0.85,
+   "limestone_share_within_400m": 0.0
+  },
+  {
+   "id": "N08",
+   "kind": "raised neighbourhood shelter",
+   "lon": 126.03947,
+   "lat": 9.91156,
+   "villages": [
+    "V01"
+   ],
+   "residents": 4625,
+   "usable_floor_m2": 8590,
+   "farthest_resident_km": 0.99,
+   "limestone_share_within_400m": 0.0
+  },
+  {
+   "id": "N09",
+   "kind": "underground in limestone (candidate)",
+   "lon": 125.99815,
+   "lat": 9.91156,
+   "villages": [
+    "V01"
+   ],
+   "residents": 1802,
+   "usable_floor_m2": 3350,
+   "farthest_resident_km": 1.09,
+   "limestone_share_within_400m": 1.0
+  },
+  {
+   "id": "N10",
+   "kind": "raised neighbourhood shelter",
+   "lon": 126.11224,
+   "lat": 9.88641,
+   "villages": [
+    "V04"
+   ],
+   "residents": 2601,
+   "usable_floor_m2": 4830,
+   "farthest_resident_km": 0.99,
+   "limestone_share_within_400m": 0.0
+  },
+  {
+   "id": "N11",
+   "kind": "underground in limestone (candidate)",
+   "lon": 126.09337,
+   "lat": 9.8909,
+   "villages": [
+    "V03"
+   ],
+   "residents": 1601,
+   "usable_floor_m2": 2980,
+   "farthest_resident_km": 0.71,
+   "limestone_share_within_400m": 1.0
+  },
+  {
+   "id": "N12",
+   "kind": "raised neighbourhood shelter",
+   "lon": 125.97479,
+   "lat": 9.89629,
+   "villages": [
+    "V02"
+   ],
+   "residents": 4121,
+   "usable_floor_m2": 7660,
+   "farthest_resident_km": 0.91,
+   "limestone_share_within_400m": 0.0
+  },
+  {
+   "id": "N13",
+   "kind": "underground in limestone (candidate)",
+   "lon": 126.02151,
+   "lat": 9.87832,
+   "villages": [
+    "V06"
+   ],
+   "residents": 1543,
+   "usable_floor_m2": 2870,
+   "farthest_resident_km": 0.89,
+   "limestone_share_within_400m": 1.0
+  },
+  {
+   "id": "N14",
+   "kind": "raised neighbourhood shelter",
+   "lon": 125.97839,
+   "lat": 9.88371,
+   "villages": [
+    "V02"
+   ],
+   "residents": 3405,
+   "usable_floor_m2": 6330,
+   "farthest_resident_km": 1.15,
+   "limestone_share_within_400m": 0.18
+  }
+ ],
+ "total_residents": 108183,
+ "total_usable_floor_m2": 201010,
+ "residents_in_rock_shelters": 27754,
+ "residents_share_within_1km": 0.993,
+ "max_distance_km": 1.15,
+ "mean_distance_km": 0.49
+}
