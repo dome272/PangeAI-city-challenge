@@ -14,6 +14,8 @@ Nobody sleeps within 300 m of the coast any more. The coast becomes mangrove and
 ![Siargao before and after](docs/siargao_plan_v1.png)
 
 ## For judges
+Live 3D twin: https://dome272.github.io/PangeAI-city-challenge/twin/
+
 Team: **miau** (Annabell Sawyer and Dominic Rampas). PangeAI organization: **Dome's Organization**, id `ubdi2Bz3M7p3m8RbeDxPizAvW02422iV` (from PangeAI get_organization). GitHub: `dome272`. Data version 2026-12-02b.
 
 | What | PangeAI ref | GeoJSON in this repo |
@@ -59,7 +61,7 @@ All 108,183 residents of 2025 are placed on the 9 home shapes (`residents` sums 
 | Farms: fields, pasture and a raised farm mound (animal refuge) for 8 of the 9 villages (Village 02 has no room for one) | [data/siargao/farms_v1.md](data/siargao/farms_v1.md) |
 | Dark-sky, turtle-safe coast: open sand beaches as nesting zones, amber lighting rules | [data/siargao/dark_sky_coast_v1.md](data/siargao/dark_sky_coast_v1.md) |
 | Analysis code | [analysis/](analysis/) |
-| 3D digital twin: fly, click for receipts, switch worst cases on, 3-minute fly-through | [twin/](twin/README.md). Run `cd twin && python3 -m http.server 8000`, then open http://localhost:8000 |
+| 3D digital twin: fly, click for receipts, switch worst cases on, 3-minute fly-through | **Open it in the browser: https://dome272.github.io/PangeAI-city-challenge/twin/** (GitHub Pages, from main). Guide: [twin/](twin/README.md). Or run it locally: `cd twin && python3 -m http.server 8000`, then open http://localhost:8000 |
 | How the twin's data is built, its sources and our own measurements | [analysis/twin/README.md](analysis/twin/README.md) |
 | The twin's own PangeAI call_ids | [data/siargao/twin_call_log.csv](data/siargao/twin_call_log.csv) |
 | 1-minute film (61 s, made with demoreel) | [film/siargao_film.zip](film/siargao_film.zip), receipts and how it was made in [film/README.md](film/README.md) |
