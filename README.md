@@ -31,6 +31,7 @@ All 108,183 residents of 2025 are placed on the 9 home shapes (`residents` sums 
 - Farms: Village 02 has no room for a farm mound, the mounds are not in the whole-plan shapes ref (they hold no residents), and herds and harvests are not sized ([farms_v1.md](data/siargao/farms_v1.md)).
 - Mobility: no bus service is sized for the eastern villages ([mobility_v1.md](data/siargao/mobility_v1.md)).
 - Building yards: the island's bamboo groves cover about 118 homes a year, so the first rebuild needs bamboo brought in ([building_yards_v1.md](data/siargao/building_yards_v1.md)).
+- Coast belt: re-measured from the real shoreline on the last day (8,533 ha, 53,334 residents today); the farm, yard, wetland and lighting layers and the twin's tint were drawn against the first, simplified outline ([replanting_plan.md](data/siargao/replanting_plan.md)).
 - Water loop: the wetlands take 21.5 ha, about 12.7 ha of it tree cover today ([water_loop_v1.md](data/siargao/water_loop_v1.md)).
 
 ## Index

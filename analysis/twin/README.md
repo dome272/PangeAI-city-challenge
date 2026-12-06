@@ -21,7 +21,7 @@ Needs Python 3 with `numpy`, `scipy`, `rasterio`, `shapely`, `pillow`, `pyarrow`
 python3 analysis/twin/fetch_open_data.py ../work/raw      # elevation, land cover, satellite scenes
 python3 analysis/twin/fetch_overture.py  ../work/raw      # today's roads and buildings
 export TWIN_RAW=../work/raw TWIN_CACHE=../work/cache
-for s in s01_terrain s02_basemap_today s03_roads s04_villages s05_plan_basemap s06_buildings_today s07_pack s08_mobility s09_farms s10_bancas s11_water s12_dark_sky s13_yards s14_narration; do
+for s in s01_terrain s02_basemap_today s03_roads s04_villages s05_plan_basemap s06_buildings_today s07_pack s08_mobility s09_farms s10_bancas s11_water s12_dark_sky s13_yards s14_narration s15_coast_belt; do
   python3 analysis/twin/$s.py
 done
 ```
@@ -46,6 +46,7 @@ The fetched rasters and the caches stay outside the repo. Only the packed result
 | `s11_water.py` | `data/siargao/water_loop_v1.*`, `water_loop_check_v1.csv`, `call_log.csv` | `water.json`: wetlands, cisterns, water balance and their receipts (stops if a call id is not logged) |
 | `s12_dark_sky.py` | the files of `analysis/turtle_coast.py`, the lighting rules in `dark_sky_coast_v1.md`, both call logs | `darksky.json`: beaches, the lights a beach can see, rules and receipts. Kept apart from `twin.json`; the page loads it on its own |
 | `s14_narration.py` | `twin.json`, `twin/js/tour.js`; Kokoro model files in `KOKORO_DIR`, ffmpeg | `narration.json` and `twin/audio/NN.mp3`: one spoken line per fly-through scene, voice Kokoro `af_heart` at speed 1.05 as in the film. Stops if the scene seconds differ from `tour.js` or a line is longer than its scene. `--text` only prints the lines |
+| `s15_coast_belt.py` | ESA WorldCover, PangeAI's boundary cells, the plan's first belt outline | `data/siargao/coastal_belt_300m_v2.geojson`: the 300 m coast belt measured from the real shoreline, in 10 tiles for save_shapes (ref 420a221c37c499c5) |
 
 `s07_pack.py` copies table numbers out of the plan's own markdown and JSON files and stops with an error if a number
 it expects is no longer there, so the twin cannot drift from the plan documents without anyone noticing. It also stops
@@ -94,8 +95,10 @@ These are measured on the twin's detailed geometry. They are our numbers, not Pa
 - **Coast belt tint** (`s05_plan_basemap.py`): the plan's belt outline (`coastal_belt_300m.geojson`) is simplified and cuts
   straight across some headlands, General Luna among them. For the tint and the click target the twin also counts the
   land on the seaward side of that outline: 4,695 ha of land inside the outline plus 1,409 ha seaward of it, on the 10 m
-  land cover. The plan's belt numbers (5,049 ha, 36,164 residents, read_sites 4cc0f548470769ef) and the replanting drawn
-  in the twin still use the outline exactly as saved.
+  land cover. The plan's belt numbers now come from a belt measured again from the real
+  shoreline (`s15_coast_belt.py`, `coastal_belt_300m_v2.geojson`, shapes ref 420a221c37c499c5: 8,533 ha and 53,334
+  residents, read_sites 71e491c14a2ed9b0 and 919713829cafba08). It counts tidal mangrove as sea, so it is wider than
+  the tint in mangrove country. The tint and the replanting drawn in the twin still use the first outline.
 - **Canopy kept in the villages as drawn** (`s04_villages.py`): 72% to 78% per village. The plan's rule is at least 70%.
   (It was 71% to 78% before the refuge towers were drawn at their planned sizes, which moved some homes.)
 
