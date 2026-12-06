@@ -46,6 +46,7 @@ const clock = () => {
     window.__cur = (x, y, s) => { c.style.transform = `translate(${x - 4}px,${y - 2}px)`; c.firstChild.style.transform = `scale(${s || 1})`; };
   });
   for (const e of S.setup || []) await p.evaluate(e);
+  if (S.setupFile) await p.evaluate(fs.readFileSync(path.join(path.dirname(shotFile), S.setupFile), 'utf8'));
   await p.evaluate(() => window.__freeze());
   const tick = (n = 1) => p.evaluate((n) => { for (let i = 0; i < n; i++) window.__tick(1000 / 60 * 60 / (window.__fps || 60)); }, n);
   await p.evaluate((f) => { window.__fps = f; }, FPS);
@@ -81,6 +82,7 @@ const clock = () => {
       const u = i / Math.max(1, N - 1), e = u * u * (3 - 2 * u), a = S.drift.a, z = S.drift.b, v = a.map((x, k) => x + (z[k] - x) * e);
       await p.evaluate((v) => window.twin.setView(v.slice(0, 3), v.slice(3)), v);
     }
+    if (S.setupFile) await p.evaluate((t) => window.__marks && window.__marks(t), t);
     await tick(1);
     const r = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 94 });
     fs.writeFileSync(path.join(frames, String(i).padStart(6, '0') + '.jpg'), Buffer.from(r.data, 'base64'));

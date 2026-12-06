@@ -1,0 +1,1 @@
+{"fps": 30, "tour": 52.2, "dur": 7.6, "hideUI": true, "base": "http://localhost:8001/", "setupFile": "marks_hub.js", "acts": [{"at": 4.4, "eval": "window.__marksStart = 4.4"}]}

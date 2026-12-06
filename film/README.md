@@ -47,10 +47,14 @@ not renders made for the film.
    npm, because the CDN it normally loads from is unreachable in the cloud sandbox this was made in.
    The cuts used: `a_redesign --ss 0.2 --to 6.2`, `b_receipts --ss 0.1 --to 5.2 --crop 1500:844:420:0`,
    `c_tower --ss 0.1 --to 5.6`, `d_viaduct --ss 1.0 --to 5.2`, `e_coast --ss 1.4 --to 4.8`, `f_worst --ss 0.2 --to 6.5`, `g_zones --ss 0.2 --to 5.0`,
-   `h_homes --ss 0.8 --to 5.2`, `i_hub --ss 1.4 --to 5.0 --crop 1440:810:240:200`, and the extras `j_hubaddons`, `k_bikes`,
-   `l_farm`, `n_dock` at `--ss 0.1` (beat lengths are set by `dur` in video.json). Build with `--no-music`.
-   The extras shots (`shots/j_*` to `n_*`) were recorded from the twin's fly-through with the add-ons (twin PR 21), served
-   on port 8001; the other shots are from the earlier twin on `main`.
+   `h_homes --ss 0.8 --to 5.2`, and the extras `k_bikes`, `l_farm`, `n_dock` at `--ss 0.1` (beat lengths are set by
+   `dur` in video.json). The solar beat and the first own-design beat are one continuous shot of the Village 01 hub,
+   `shots/i_hub2.json`, cut `i_hub --ss 0.2 --to 3.2` and `j_hubaddons --ss 3.2 --to 7.5`, both `--crop 1600:900:160:110`.
+   Its outlines on the sand heat stores, the cistern (under the square) and the bamboo yard are drawn over the recording
+   by [shots/marks_hub.js](shots/marks_hub.js), placed from the twin's own scene data and following the camera.
+   Build with `--no-music`.
+   The move, coast, hub and extras shots (`m_move`, `e_coast2`, `i_hub2`, `k_*` to `n_*`) were recorded from the twin with
+   the add-ons (twin PR 21, now on `main`), served on port 8001; the other shots are from the earlier twin on `main`.
 4. Voice: `python3 film/tools/voiceover.py film/pangeai-video af_heart 1.05` (Kokoro model files in `KOKORO_DIR`).
 5. Finish: `python3 film/tools/finish_vo.py film/pangeai-video <build.mp4> film/siargao_film.mp4 <song.mp3> 0` cuts the
    plugin's intro and outro, places each voice line at its beat and ducks the song under it (the song is not committed).

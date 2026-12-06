@@ -71,7 +71,7 @@
       "frame": "panel",
       "sketch": "refuge tower among homes",
       "dur": 3.5,
-      "vo": "When the sirens sound, everyone walks up."
+      "vo": "When the tsunami sirens sound, everyone walks up."
     },
     {
       "id": "h_homes",
@@ -100,7 +100,7 @@
       "caption": "Own design: sand heat stores, cisterns, bamboo yards",
       "frame": "panel",
       "sketch": "hub with sand heat stores, cistern, building yard",
-      "dur": 2.6,
+      "dur": 4.2,
       "vo": "Plus our own ideas: sand heat stores, cisterns, bamboo yards, bike paths, raised farms with animal refuges, electric boats, and dark beaches for turtles."
     },
     {
@@ -110,7 +110,7 @@
       "caption": "Own design: bike paths and e-bike stations",
       "frame": "panel",
       "sketch": "bike paths between homes",
-      "dur": 2.6
+      "dur": 2.1
     },
     {
       "id": "l_farm",
@@ -119,7 +119,7 @@
       "caption": "Own design: raised farms with animal refuges",
       "frame": "panel",
       "sketch": "farm mound and fields",
-      "dur": 2.6
+      "dur": 2.1
     },
     {
       "id": "n_dock",
@@ -128,7 +128,7 @@
       "caption": "Own design: electric bancas, dark-sky beaches",
       "frame": "panel",
       "sketch": "solar dock, electric boats, dark-sky coast",
-      "dur": 2.8
+      "dur": 2.4
     },
     {
       "id": "b_receipts",
