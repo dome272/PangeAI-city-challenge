@@ -107,6 +107,7 @@ export function initUI(app) {
     <div class="panel" id="caption"></div>
     <div class="panel" id="bottom">
       <button class="btn primary" id="tour">▶ Fly-through, 3 min</button>
+      <button class="btn" id="pause" title="Pause or resume the fly-through (space bar)"><i class="pz"></i>Pause</button>
       <button class="btn" id="home">Whole island</button>
       <button class="btn" id="receipts">Receipts (${T.call_log.length})</button>
       <button class="btn" id="src">Sources</button>
@@ -631,13 +632,13 @@ export function initUI(app) {
   }
   let down = null;
   const cv = app.renderer.domElement;
-  cv.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; if (app.tour && app.tour.playing) app.tour.stop(); });
+  cv.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
   cv.addEventListener('pointerup', (e) => {
+    if (app.tour && app.tour.playing) return;             // during the fly-through a touch on the map pauses it (tour.js) and selects nothing
     if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5 || performance.now() - down.t > 500) return;
     const p = pickAt(e.clientX, e.clientY);
     if (p) select(p, false);
   });
-  cv.addEventListener('wheel', () => { if (app.tour && app.tour.playing) app.tour.stop(); }, { passive: true });
 
   // ---------------------------------------------------------------------------------------------- camera moves
   let fly = null;
@@ -708,9 +709,13 @@ export function initUI(app) {
   window.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT' && e.target.type === 'text') return;
     if (e.key === 'Escape') { $('drawer').classList.remove('on'); $('sources').classList.remove('on'); if (app.tour && app.tour.playing) app.tour.stop(); }
+    else if (e.key === ' ' || e.code === 'Space') { if (app.tour && app.tour.playing) { e.preventDefault(); if (!e.repeat) app.tour.toggle(); } }
     else if (e.key === 't' || e.key === 'T') app.setScenario(state.scenario === 'plan' ? 'today' : 'plan');
     else if (e.key === 'h' || e.key === 'H') { if (state.hazards.size) state.hazards.clear(); else HAZ.forEach((h) => state.hazards.add(h.id)); sync(); }
   });
+
+  // the space bar belongs to the fly-through while it is on: it must not also press a button that still has the focus
+  window.addEventListener('keyup', (e) => { if ((e.key === ' ' || e.code === 'Space') && app.tour && app.tour.playing) e.preventDefault(); });
 
   // ------------------------------------------------------------------------------------------------------ labels
   const box = document.getElementById('labels');
@@ -720,6 +725,7 @@ export function initUI(app) {
     el.innerHTML = `<b>${l.text}</b>${l.sub ? `<i>${l.sub}</i>` : ''}`;
     el.style.display = 'none';
     el.addEventListener('click', () => {
+      if (app.tour && app.tour.playing) return;           // during the fly-through a touch on a label pauses it (tour.js)
       if (l.kind === 'village') select({ kind: 'village', id: l.id }, true);
       else if (l.kind === 'place') { if (l.id === 'airport') select({ kind: 'airport', x: l.x, z: l.z }, true); else select({ kind: 'place', data: T.day_use.find((d) => d.name === l.id), x: l.x, z: l.z, r: 80 }, true); }
       else select(byId(l.id), true);

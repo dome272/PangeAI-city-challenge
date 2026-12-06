@@ -31,7 +31,7 @@ Firefox or Safari). The page loads about 11 MB.
 | Click a village, shelter, tower, road, the coast belt, the airport or any ground | A card with what the plan says about it, each number with its receipt |
 | **Receipts** | Every PangeAI call the plan and the twin made, searchable. A click on a call_id chip jumps to its row |
 | **Sources** | Datasets, licences, and the list of what is illustration |
-| **Fly-through, 3 min** | The guided flight described below. A click or Esc hands the controls back |
+| **Fly-through, 3 min** | The guided flight described below. **Pause** or the space bar holds it so a caption can be read; **Stop the fly-through** or Esc ends it |
 
 Address-bar options: `?s=plan` opens on the redesign, `?h=all` (or `?h=slide,fire`) switches hazards on,
 `?l=vill,belt,reach,warn,move` switches map layers on, `?u=built` counts buildings instead of residents, `?drill=1` opens on
@@ -92,6 +92,11 @@ Illustration (also listed under **Sources** in the twin):
 ## The fly-through
 
 Three minutes, made for the live demo. It ends with all six worst-case layers on.
+
+While it plays, a **Pause** button sits next to the stop button. Pause, or the space bar, holds the flight and its
+clock, and the caption stays up for as long as needed. A click, drag or scroll on the map pauses too and frees the
+view for a look around; **Resume**, or the space bar again, flies back to where the flight stopped and goes on.
+**Stop the fly-through** or Esc ends it.
 
 | Second | Scene |
 |---|---|
