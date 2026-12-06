@@ -32,8 +32,9 @@ Script: [analysis/refuge_towers.py](../../analysis/refuge_towers.py). Data: [ref
 - Refuge deck at least 22 m above sea level and never less than 8 m above the ground (own design assumption, set above
   the 17.4 m worst case in the cited study). Deck height above ground per tower is in the table.
 - Open ground level so water and debris pass through. Wide ramp plus stairs, usable by wheelchairs and at night.
-- Deck space about 1 m2 per person (own assumption for a short stay of a few hours, to be checked against a tsunami
-  refuge standard). Roof with solar, light, siren, water and first aid.
+- Deck space at least 1 m2 per person, the minimum in Japan's FDMA guidance for tsunami evacuation buildings (March 2013),
+  as quoted on the [NOAA/NWS vertical evacuation guidance page](https://www.weather.gov/itic-car/vertical_evacucation_guidance).
+  Roof with solar, light, siren, water and first aid.
 - Everyday use: lookout, shaded meeting deck, water tank, market roof underneath.
 
 ## Towers
@@ -75,3 +76,47 @@ Surface elevation is the PangeAI value at the point. It includes trees, so real 
 | D02 | General Luna (day use) | 126.15625, 9.7831 | visitors, not counted | 7 | 0.3 | 15 |
 | D03 | Dapa (day use) | 126.05205, 9.75705 | visitors, not counted | 4 | 0.4 | 18 |
 | D04 | Del Carmen (day use) | 125.9712, 9.87024 | visitors, not counted | 15 | 0.4 | 8 |
+
+## Tower sizes
+
+Script [analysis/size_towers.py](../../analysis/size_towers.py), data [refuge_tower_sizes_v1.json](refuge_tower_sizes_v1.json).
+Each exposed resident goes to the nearest raised shelter deck or tower (own estimate, residents spread evenly, visitors not
+counted). This differs from the "within 400 m" column above, which counts everyone near a tower even if another refuge is closer.
+
+- 34,950 exposed residents: 26,924 go to the 29 towers, the rest to raised shelter decks.
+- Towers hold 300 to 1,852 people each, so decks are 310 to 1,860 m2. The bigger ones need two or three stacked decks.
+- All tower decks together: 27,090 m2.
+- Mean walk 0.21 km, farthest 0.5 km, 98% within 400 m.
+- The four day-use coast towers are not sized: there is no visitor count in the data.
+
+| Tower | Residents assigned | Deck m2 | Farthest resident km |
+|---|---|---|---|
+| T01 | 977 | 980 | 0.36 |
+| T02 | 1,300 | 1,310 | 0.36 |
+| T03 | 1,792 | 1,800 | 0.36 |
+| T04 | 1,852 | 1,860 | 0.4 |
+| T05 | 1,442 | 1,450 | 0.5 |
+| T06 | 1,613 | 1,620 | 0.42 |
+| T07 | 1,261 | 1,270 | 0.36 |
+| T08 | 726 | 730 | 0.41 |
+| T09 | 1,246 | 1,250 | 0.36 |
+| T10 | 626 | 630 | 0.42 |
+| T11 | 1,141 | 1,150 | 0.41 |
+| T12 | 901 | 910 | 0.4 |
+| T13 | 781 | 790 | 0.36 |
+| T14 | 1,192 | 1,200 | 0.36 |
+| T15 | 698 | 700 | 0.36 |
+| T16 | 717 | 720 | 0.36 |
+| T17 | 708 | 710 | 0.36 |
+| T18 | 601 | 610 | 0.36 |
+| T19 | 759 | 760 | 0.36 |
+| T20 | 597 | 600 | 0.28 |
+| T21 | 896 | 900 | 0.36 |
+| T22 | 607 | 610 | 0.4 |
+| T23 | 300 | 310 | 0.3 |
+| T24 | 1,493 | 1,500 | 0.36 |
+| T25 | 791 | 800 | 0.36 |
+| T26 | 629 | 630 | 0.36 |
+| T27 | 375 | 380 | 0.31 |
+| T28 | 419 | 420 | 0.4 |
+| T29 | 484 | 490 | 0.31 |

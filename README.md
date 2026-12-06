@@ -25,6 +25,8 @@ Nobody sleeps within 300 m of the coast any more. The coast becomes mangrove and
 | Tsunami check (outside sources, design response) | [data/siargao/tsunami_v1.md](data/siargao/tsunami_v1.md) |
 | Tsunami refuge towers (29 village, 4 day-use coast) | [data/siargao/refuge_towers_v1.md](data/siargao/refuge_towers_v1.md) |
 | Shelter and tower hazard check (PangeAI receipts) | [data/siargao/shelter_hazard_check_v1.csv](data/siargao/shelter_hazard_check_v1.csv) |
+| Offshore solar check (rejected) | [data/siargao/offshore_solar_v1.md](data/siargao/offshore_solar_v1.md) |
+| Check log for outside-source figures | [data/siargao/source_checks.md](data/siargao/source_checks.md) |
 | Design brief for the 3D twin | [docs/design_brief_3d.md](docs/design_brief_3d.md) |
 | Rock under villages and shelters (outside geology data) | [data/siargao/geology_v1.md](data/siargao/geology_v1.md) |
 | Building for quakes and liquefaction | [data/siargao/quake_liquefaction_design_v1.md](data/siargao/quake_liquefaction_design_v1.md) |
