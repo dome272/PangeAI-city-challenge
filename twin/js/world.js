@@ -9,6 +9,7 @@ import { buildToday } from './today.js';
 import { buildWarning } from './warn.js';
 import { buildFarms } from './farm.js';
 import { buildMobility } from './mobility.js';
+import { buildBoats } from './boats.js';
 import { initUI } from './ui.js';
 import { initTour } from './tour.js';
 
@@ -79,6 +80,11 @@ export async function initWorld(app) {
   app.plan.add(warn.group);
   app.picks.push(...warn.picks); app.labels.push(...warn.labels);
 
+  // redesign: electric bancas, the mainland e-ferry and the four solar docks (shown when its layer is on)
+  const boats = app.boats = await buildBoats(app);
+  app.plan.add(boats.group);
+  app.picks.push(...boats.picks); app.labels.push(...boats.labels);
+
   // today: the buildings that stand now
   const standing = { value: 1 };
   const today = app.today = buildToday(app, standing);
@@ -125,5 +131,6 @@ export async function initWorld(app) {
     villages.update(app.camera);
     app.forest.update(app.camera);
     warn.update(dt);
+    boats.update(dt);
   });
 }

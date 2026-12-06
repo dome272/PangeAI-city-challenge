@@ -1,0 +1,89 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "K01",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     126.05205,
+     9.75705
+    ]
+   },
+   "properties": {
+    "id": "K01",
+    "name": "Dapa port",
+    "role": "mainland e-ferry terminal and fishing landing",
+    "bancas": 60,
+    "ferries": 11,
+    "charge_kwh_day": 5220.0,
+    "solar_kwp": 1615.0,
+    "battery_kwh": 5220.0
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "K02",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     126.15625,
+     9.7831
+    ]
+   },
+   "properties": {
+    "id": "K02",
+    "name": "General Luna",
+    "role": "fishing and island-hopping landing",
+    "bancas": 80,
+    "ferries": 0,
+    "charge_kwh_day": 667.0,
+    "solar_kwp": 201.0,
+    "battery_kwh": 667.0
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "K03",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     126.16837,
+     9.81057
+    ]
+   },
+   "properties": {
+    "id": "K03",
+    "name": "Cloud 9",
+    "role": "surf-boat landing at the boardwalk",
+    "bancas": 20,
+    "ferries": 0,
+    "charge_kwh_day": 167.0,
+    "solar_kwp": 50.0,
+    "battery_kwh": 167.0
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "K04",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     125.9712,
+     9.87024
+    ]
+   },
+   "properties": {
+    "id": "K04",
+    "name": "Del Carmen",
+    "role": "fishing landing and mangrove tours",
+    "bancas": 60,
+    "ferries": 0,
+    "charge_kwh_day": 500.0,
+    "solar_kwp": 161.0,
+    "battery_kwh": 500.0
+   }
+  }
+ ]
+}
