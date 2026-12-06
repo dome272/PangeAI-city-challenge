@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { G, Y } from './geo.js';
 import { Builder, Ribbons, rgb, roundRect, ring, nearer, buildingMaterial } from './geom.js';
 import { b64bytes } from './loader.js';
+import { withAlarm } from './alarmfx.js';
 
 const CHUNK = 420;
 const C = {
@@ -204,34 +205,47 @@ function undergroundShelter(b, glow, s, candidate) {
   return { y: y0, h: 16, r: 30, rot };
 }
 
-// Refuge tower: open frame, spiral ramp, roofed deck at the height given in refuge_towers_v1.md.
+// Refuge tower: open frame, spiral ramp, roofed refuge decks.
+// From the plan: the position, the deck height above ground (refuge_towers_v1.md) and the deck area, 1 m2 per evacuee
+// (refuge_tower_sizes_v1.json). The drawing shows that area as round decks of at most 650 m2 each, stacked 3.6 m apart
+// from the plan's deck height upwards (t.decks, t.deck_r from analysis/twin/s04_villages.py): the plan says the bigger
+// towers need two or three stacked decks. Day-use towers have no size in the plan and keep one small deck.
 export function refugeTower(b, glow, t, col = C.amber, col2 = C.amber2) {
-  const y0 = Y(t.x, t.z), h = t.deck_above_ground_m, pad = ring(t.x, t.z, 9, 12);
+  const R = t.deck_r || 7.7, n = t.decks || 1, gap = 3.6, seg = R > 11 ? 18 : 12;
+  const y0 = Y(t.x, t.z), h = t.deck_above_ground_m, top = h + (n - 1) * gap;
+  const pad = ring(t.x, t.z, R + 1.3, seg);
   b.base = y0;
   b.prism(pad, spanY(pad).lo - 3, y0 + 0.3, C.conc, C.plaza);
-  for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + 0.3; b.cyl(t.x + Math.cos(a) * 7.1, y0, t.z + Math.sin(a) * 7.1, 0.36, y0 + h + 3.3, col, 6); }
-  b.cyl(t.x, y0, t.z, 1.4, y0 + h, C.wall, 8);
-  const turns = h / 3.0, segs = Math.ceil(turns * 16), r0 = 1.4, r1 = 6.3;
+  const nc = Math.max(6, Math.round(R * 0.8)), rc = R - 0.6;
+  for (let i = 0; i < nc; i++) { const a = i * 6.2832 / nc + 0.3; b.cyl(t.x + Math.cos(a) * rc, y0, t.z + Math.sin(a) * rc, 0.3 + R * 0.014, y0 + top + 3.3, col, 6); }
+  const core = 1.2 + R * 0.07;
+  b.cyl(t.x, y0, t.z, core, y0 + top + 3.3, C.wall, 8);
+  // spiral ramp inside the columns, about 4.5 m wide, 3 m up per turn, to the top deck
+  const turns = top / 3.0, segs = Math.ceil(turns * 18), r1 = R - 1.3, r0 = Math.max(core, r1 - 4.5);
+  const P = (a, r, y) => [t.x + Math.cos(a) * r, y, t.z + Math.sin(a) * r];
   for (let i = 0; i < segs; i++) {
-    const a0 = i / segs * turns * 6.2832, a1 = (i + 1) / segs * turns * 6.2832, ya = y0 + 0.3 + (h - 0.3) * i / segs, yb = y0 + 0.3 + (h - 0.3) * (i + 1) / segs;
-    const P = (a, r, y) => [t.x + Math.cos(a) * r, y, t.z + Math.sin(a) * r];
+    const a0 = i / segs * turns * 6.2832, a1 = (i + 1) / segs * turns * 6.2832, ya = y0 + 0.3 + (top - 0.3) * i / segs, yb = y0 + 0.3 + (top - 0.3) * (i + 1) / segs;
     b.quad(P(a0, r0, ya), P(a0, r1, ya), P(a1, r1, yb), P(a1, r0, yb), C.concTop);
-    b.quad(P(a0, r1, ya), P(a0, r1, ya + 1.05), P(a1, r1, yb + 1.05), P(a1, r1, yb), col2);
+    b.quad(P(a0, r1, ya), P(a0, r1, ya + 0.95), P(a1, r1, yb + 0.95), P(a1, r1, yb), C.steel);
+    if (r0 > core + 0.5) b.quad(P(a0, r0, ya), P(a0, r0, ya + 0.95), P(a1, r0, yb + 0.95), P(a1, r0, yb), C.steel);
   }
-  const deck = ring(t.x, t.z, 7.7, 12);
-  b.poly(deck, y0 + h - 0.45, C.wall2);
-  b.prism(deck, y0 + h - 0.45, y0 + h, C.wall2, C.concTop);
-  b.prism(deck, y0 + h, y0 + h + 1.1, col, col, false);
-  const eave = ring(t.x, t.z, 8.6, 12), inner = ring(t.x, t.z, 4.4, 12), ye = y0 + h + 3.3, yi = ye + 0.75, ya = ye + 1.5;
+  const deck = ring(t.x, t.z, R, seg);
+  for (let k = 0; k < n; k++) {
+    const yd = y0 + h + k * gap;
+    b.poly(deck, yd - 0.45, C.wall2);
+    b.prism(deck, yd - 0.45, yd, C.wall2, C.concTop);
+    b.prism(deck, yd, yd + 1.1, col, col, false);
+  }
+  const eave = ring(t.x, t.z, R + 0.9, seg), inner = ring(t.x, t.z, R * 0.57, seg), ye = y0 + top + 3.3, yi = ye + 0.3 + R * 0.06, ya = yi + 0.3 + R * 0.06;
   b.prism(eave, ye - 0.22, ye, col2, col2, false);
-  for (let i = 0; i < 12; i++) {
-    const j = (i + 1) % 12;
+  for (let i = 0; i < seg; i++) {
+    const j = (i + 1) % seg;
     b.quad([eave[i][0], ye, eave[i][1]], [eave[j][0], ye, eave[j][1]], [inner[j][0], yi, inner[j][1]], [inner[i][0], yi, inner[i][1]], col);
     b.tri([t.x, ya, t.z], [inner[i][0], yi, inner[i][1]], [inner[j][0], yi, inner[j][1]], i % 2 ? C.pv : C.pv2);
   }
   glow.base = y0;
   glow.box(t.x, ya - 0.1, t.z, 0.9, ya + 0.9, 0.9, [1.0, 0.75, 0.3]);
-  return { y: y0, h: h + 6, r: 9 };
+  return { y: y0, h: top + 6, r: R + 1.3, top: ya + 0.9 };
 }
 
 // The hub of a village: paved square with clinic, market hall and battery building (the island hub in V01 adds a
@@ -241,12 +255,14 @@ function hubBuildings(b, v, hubShelter, rot, batteryMwh) {
   let hw = hubShelter ? hubShelter.w / 2 + 13.5 : 0;
   if (!hubShelter) { hall(b, x, z, rot, 38, 12, 6.8, C.wall, C.terra); hw = 9; }
   const put = (u, vv, len, wid, h, wall, roof, o) => { const [px, pz] = L(u, vv); return hall(b, px, pz, rot, len, wid, h, wall, roof, o); };
+  let grid = null;
   if (island) {
     put(-16, hw + 13, 46, 20, 10.2, C.white, C.concTop, { flat: true, stripe: C.teal });          // hospital
     const [hx, hz] = L(-16, hw + 13); b.cyl(hx + 0, Y(hx, hz) + 11.3, hz, 5.5, Y(hx, hz) + 11.5, C.teal, 14, C.teal);
     put(30, hw + 10, 28, 14, 5.2, C.wall, C.terra, { open: true });                                // market hall
     put(-24, -(hw + 10), 36, 14, 5.4, C.cont, C.concTop, { flat: true, stripe: C.blue });          // battery building
-    put(8, -(hw + 9), 14, 12, 6.8, C.wall, C.roof, { stripe: C.blue });                            // grid control
+    const gt = put(8, -(hw + 9), 14, 12, 6.8, C.wall, C.roof, { stripe: C.blue });                 // grid control (the warning centre sits here)
+    grid = [...L(8, -(hw + 9)), gt];
     put(34, -(hw + 11), 30, 16, 6.0, C.shed, C.roofEdge, {});                                      // depot
   } else {
     put(-15, hw + 7.5, 20, 11, 6.8, C.white, C.teal, { stripe: C.teal });                           // clinic
@@ -262,6 +278,7 @@ function hubBuildings(b, v, hubShelter, rot, batteryMwh) {
     b.box(px, y - 1.5, pz, 2.5, y + 3.0, 6.1, C.cont, rot, C.concTop);
     b.box(px, y + 0.5, pz, 2.56, y + 1.1, 6.16, C.blue, rot);
   }
+  return { grid };
 }
 
 // ------------------------------------------------------------------------------------------------------ assembly
@@ -270,8 +287,8 @@ export function buildVillages(app) {
   const grow = { value: 1 };
   const group = new THREE.Group();
   group.name = 'villages';
-  const mat = buildingMaterial(grow), matGlow = buildingMaterial(grow, {}, true);
-  const matGround = nearer(new THREE.MeshLambertMaterial({ vertexColors: true }));
+  const mat = withAlarm(buildingMaterial(grow)), matGlow = buildingMaterial(grow, {}, true);
+  const matGround = withAlarm(nearer(new THREE.MeshLambertMaterial({ vertexColors: true })));
   const picks = [], labels = [];
   const chunks = new Map();
 
@@ -295,10 +312,10 @@ export function buildVillages(app) {
     const hubShelter = v.shelters.find((s) => s.at_hub);
     const hubRot = hubShelter ? flattest(v.hub.x, v.hub.z, hubShelter.d, hubShelter.w) : flattest(v.hub.x, v.hub.z, 60, 40);
     R.disc(v.hub.x, v.hub.z, v.hub.r * 0.98, Y, 0.3, C.plaza, C.plaza2);
-    hubBuildings(b, v, hubShelter, hubRot, parseFloat(props[v.id].microgrid.battery_mwh));
+    const spots = hubBuildings(b, v, hubShelter, hubRot, parseFloat(props[v.id].microgrid.battery_mwh));
     app.mark(v.hub.x, v.hub.z, v.hub.r);
     const hy = Y(v.hub.x, v.hub.z);
-    picks.push({ kind: 'hub', id: v.id, x: v.hub.x, z: v.hub.z, y: hy, h: 14, r: v.hub.r * 0.9, village: v.id });
+    picks.push({ kind: 'hub', id: v.id, x: v.hub.x, z: v.hub.z, y: hy, h: 14, r: v.hub.r * 0.9, village: v.id, rot: hubRot, half: hubShelter ? hubShelter.d / 2 : 19, grid: spots.grid });
     labels.push({ kind: 'village', id: v.id, text: v.name, sub: `${v.residents.toLocaleString('en-US')} residents`, x: v.hub.x, y: hy + 46, z: v.hub.z });
 
     // shelters
@@ -313,7 +330,7 @@ export function buildVillages(app) {
     // refuge towers
     for (const t of v.towers) {
       const box = refugeTower(b, glow, t);
-      app.mark(t.x, t.z, 9.5);
+      app.mark(t.x, t.z, box.r + 0.5);
       picks.push({ kind: 'tower', id: t.id, x: t.x, z: t.z, village: v.id, data: t, ...box });
       labels.push({ kind: 'tower', id: t.id, text: t.id, x: t.x, y: box.y + box.h + 5, z: t.z });
     }
