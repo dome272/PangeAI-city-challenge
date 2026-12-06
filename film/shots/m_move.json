@@ -1,0 +1,1 @@
+{"fps": 30, "dur": 15.6, "hideUI": true, "base": "http://localhost:8001/", "acts": [{"at": 0, "eval": "window.twin.moveScene.start()"}]}

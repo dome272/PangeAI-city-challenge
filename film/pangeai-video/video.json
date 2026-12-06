@@ -15,108 +15,155 @@
       "kind": "title",
       "dur": 2.5,
       "eyebrow": "MomenTUM x PangeAI",
-      "text": "Siargao Island, *Philippines*"
+      "text": "Siargao Island, Philippines",
+      "vo": "Siargao Island, in the Philippines."
     },
     {
       "id": "problem",
       "kind": "title",
-      "dur": 3,
+      "dur": 4,
       "eyebrow": "The big problem",
-      "text": "No safe zones from *earthquakes* and liquefaction"
+      "text": "No safe zones from earthquakes and liquefaction",
+      "vo": "Here, there is no safe ground from earthquakes or liquefaction."
     },
     {
-      "id": "a_redesign",
+      "id": "m_move",
       "kind": "clip",
-      "src": "clips/a_redesign.mp4",
-      "kicker": "The move",
-      "caption": "Everyone moves *inland*, to nine villages",
+      "src": "clips/m_move.mp4",
+      "caption": "Everyone moves inland, out of the hazard zones",
       "frame": "panel",
-      "sketch": "coast towns give way to forest villages"
-    },
-    {
-      "id": "g_zones",
-      "kind": "clip",
-      "src": "clips/g_zones.mp4",
-      "kicker": "Landslide · Wildfire",
-      "caption": "Villages sit *outside* both zones",
-      "frame": "panel",
-      "sketch": "landslide and wildfire zones with the village sites between them"
+      "sketch": "whole island: residents today, cross-fade to after the move, then landslide and wildfire zones on",
+      "vo": [
+        [
+          0.2,
+          "So everyone moves inland, into nine new villages."
+        ],
+        [
+          5.9,
+          "And not one home sits in a landslide or wildfire zone."
+        ]
+      ]
     },
     {
       "id": "d_viaduct",
       "kind": "clip",
       "src": "clips/d_viaduct.mp4",
-      "kicker": "Landslide",
-      "caption": "Roads lifted *over* landslide ground",
+      "caption": "Landslide: roads lifted on pillars",
       "frame": "panel",
-      "sketch": "canopy viaduct over the landslide zone"
+      "sketch": "canopy viaduct over the landslide zone",
+      "vo": "Roads rise on pillars above the landslide slopes.",
+      "dur": 3.4
     },
     {
       "id": "e_coast",
       "kind": "clip",
-      "src": "clips/e_coast.mp4",
-      "kicker": "Coastal flood",
-      "caption": "No beds within *300 m* of the sea",
+      "src": "clips/e_coast2.mp4",
+      "caption": "Old towns become day-use areas where nobody sleeps",
       "frame": "panel",
-      "sketch": "General Luna, coast belt"
+      "sketch": "General Luna, coast belt",
+      "vo": "Old coastal towns become day-use areas. Nobody sleeps there."
     },
     {
       "id": "c_tower",
       "kind": "clip",
       "src": "clips/c_tower.mp4",
-      "kicker": "Tsunami",
-      "caption": "Sirens sound. Everyone walks *up.*",
+      "caption": "Tsunami: sirens, then everyone walks up",
       "frame": "panel",
-      "sketch": "refuge tower among homes"
+      "sketch": "refuge tower among homes",
+      "dur": 3.5,
+      "vo": "When the sirens sound, everyone walks up."
     },
     {
       "id": "h_homes",
       "kind": "clip",
       "src": "clips/h_homes.mp4",
-      "kicker": "Earthquake · Liquefaction",
-      "caption": "Light homes on stiff *raft foundations*",
+      "caption": "Quake and liquefaction: homes on stiff rafts",
       "frame": "panel",
-      "sketch": "homes close up"
+      "sketch": "homes close up",
+      "vo": "Light homes on stiff rafts ride out quakes and liquefaction.",
+      "dur": 3.8
     },
     {
       "id": "i_hub",
       "kind": "clip",
       "src": "clips/i_hub.mp4",
-      "kicker": "Heat · Extra",
-      "caption": "*Solar* and batteries in every village",
+      "caption": "Heat: solar and batteries in every village",
       "frame": "panel",
-      "sketch": "village hub with solar roofs and battery hall"
+      "sketch": "village hub with solar roofs and battery hall",
+      "vo": "Every village runs on sun and batteries.",
+      "dur": 3.0
+    },
+    {
+      "id": "j_hubaddons",
+      "kind": "clip",
+      "src": "clips/j_hubaddons.mp4",
+      "caption": "Own design: sand heat stores, cisterns, bamboo yards",
+      "frame": "panel",
+      "sketch": "hub with sand heat stores, cistern, building yard",
+      "dur": 2.6,
+      "vo": "Plus our own ideas: sand heat stores, cisterns, bamboo yards, bike paths, raised farms with animal refuges, electric boats, and dark beaches for turtles."
+    },
+    {
+      "id": "k_bikes",
+      "kind": "clip",
+      "src": "clips/k_bikes.mp4",
+      "caption": "Own design: bike paths and e-bike stations",
+      "frame": "panel",
+      "sketch": "bike paths between homes",
+      "dur": 2.6
+    },
+    {
+      "id": "l_farm",
+      "kind": "clip",
+      "src": "clips/l_farm.mp4",
+      "caption": "Own design: raised farms with animal refuges",
+      "frame": "panel",
+      "sketch": "farm mound and fields",
+      "dur": 2.6
+    },
+    {
+      "id": "n_dock",
+      "kind": "clip",
+      "src": "clips/n_dock.mp4",
+      "caption": "Own design: electric bancas, dark-sky beaches",
+      "frame": "panel",
+      "sketch": "solar dock, electric boats, dark-sky coast",
+      "dur": 2.8
     },
     {
       "id": "b_receipts",
       "kind": "clip",
       "src": "clips/b_receipts.mp4",
-      "kicker": "Receipts",
-      "caption": "Every number has a *receipt*",
+      "caption": "Every number has a PangeAI receipt",
       "frame": "panel",
-      "sketch": "click a call_id chip, receipts log opens"
+      "sketch": "click a call_id chip, receipts log opens",
+      "dur": 3.2,
+      "vo": "Every number is backed by a PangeAI receipt."
     },
     {
       "id": "f_worst",
       "kind": "clip",
       "src": "clips/f_worst.mp4",
-      "kicker": "Worst case",
-      "caption": "All six worst cases, *switched on*",
+      "caption": "All six worst cases switched on",
       "frame": "panel",
-      "sketch": "click All worst cases on"
+      "sketch": "click All worst cases on",
+      "dur": 4.5,
+      "vo": "Now switch on all six worst cases."
     },
     {
       "id": "result",
-      "kind": "title",
-      "dur": 3,
-      "eyebrow": "The result",
-      "text": "Landslide, wildfire, coastal flood: *0*",
-      "sub": "Quake and liquefaction: safe by engineering."
+      "kind": "custom",
+      "dur": 6.0,
+      "html": "custom/result.html",
+      "css": "custom/result.css",
+      "js": "custom/result.js",
+      "sketch": "five hazards listed with their outcome",
+      "vo": "Landslide, wildfire, coastal flood: zero. Quake and liquefaction: safe by engineering."
     },
     {
       "id": "team",
       "kind": "team",
-      "dur": 3.5,
+      "dur": 3,
       "eyebrow": "MomenTUM x PangeAI"
     }
   ]
