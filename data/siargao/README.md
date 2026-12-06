@@ -32,6 +32,10 @@ Re-run with `python3 analysis/safe_ground.py` (needs rasterio, scipy, shapely, m
 | Heat | 90,941 | about 105,315 (worse) |
 
 v1 residents x zone_share assumes residents spread evenly over each site.
+This is the same measure the organizers' re-run uses (their answer to Dominic on 2026-12-05): the `residents` attribute of each
+site, scaled by the share of the site inside the zone. The sites carry `residents` (sum 108,183) and `built_m2` (sum 1,674,311)
+in PangeAI shapes ref c62915ad2b5f9ced. The wildfire zone in the re-run is fixed (WUI 2020 plus 2017 to 2024 burns). Our
+wildfire figure of 0 comes from where the villages sit, not from firebreaks, so it needs no separate case and no clearing.
 Open issue: v1 raises the liquefaction and heat counts, because today some residents live on cells with no liquefaction data or hot_days = 0.
 
 ## Decision (2026-12-05)
