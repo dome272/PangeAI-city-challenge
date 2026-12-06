@@ -36,7 +36,7 @@ village sites are mostly forest, so real ground is lower than these values, poss
 | Residents below 5 m | 19,452 | about 300 |
 | Residents below 10 m | 54,683 | about 13,500 |
 | Residents below 20 m | 83,189 | about 75,800 |
-| Residents within 300 m of the coast | 36,164 | 0 |
+| Residents within 300 m of the coast | 53,334 | 0 |
 
 - Moving inland takes everyone out of the first 300 m, which is beyond the 250 m flooding distance modelled at Dapa.
   It cuts the number of people below 10 m by about three quarters.

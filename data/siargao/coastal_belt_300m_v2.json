@@ -1,0 +1,138 @@
+{
+ "note": "The 300 m coast belt measured from the real shoreline (coastal_belt_300m_v2.geojson, built by analysis/twin/s15_coast_belt.py). Per tile: PangeAI read_sites values as returned. Totals: own sums over the 10 tiles; land-cover hectares are share x tile area.",
+ "shapes_ref": "420a221c37c499c5",
+ "save_shapes": "a0e7c5c1bd5c108e",
+ "read_sites": [
+  "71e491c14a2ed9b0",
+  "919713829cafba08"
+ ],
+ "data_version": "2026-12-02b",
+ "tiles": [
+  {
+   "id": "belt_00_00",
+   "area_m2": 8910080.569014952,
+   "residents": 2311.378033031151,
+   "built_m2": 28322.0045001134,
+   "share_built_up": 0.008919156414762743,
+   "share_grassland": 0.013104130052724077,
+   "share_bare": 0.006777240773286467,
+   "share_mangroves": 0.3609072934973638,
+   "read_sites": "71e491c14a2ed9b0"
+  },
+  {
+   "id": "belt_00_01",
+   "area_m2": 15172458.464838108,
+   "residents": 5312.524457909027,
+   "built_m2": 127396.63309651501,
+   "share_built_up": 0.0253808415583076,
+   "share_grassland": 0.02391098332226642,
+   "share_bare": 0.00018050890618049602,
+   "share_mangroves": 0.526673414261493,
+   "read_sites": "71e491c14a2ed9b0"
+  },
+  {
+   "id": "belt_00_02",
+   "area_m2": 6467390.884797873,
+   "residents": 2313.078161869077,
+   "built_m2": 50756.44823688966,
+   "share_built_up": 0.02538163314756482,
+   "share_grassland": 0.009328810273806639,
+   "share_bare": 0.0009389386963896293,
+   "share_mangroves": 0.5069814635328326,
+   "read_sites": "71e491c14a2ed9b0"
+  },
+  {
+   "id": "belt_00_03",
+   "area_m2": 28132.679533436894,
+   "residents": 0.0,
+   "built_m2": 0.0,
+   "share_built_up": 0.0,
+   "share_grassland": 0.0,
+   "share_bare": 0.0,
+   "share_mangroves": 0.9337539432176656,
+   "read_sites": "71e491c14a2ed9b0"
+  },
+  {
+   "id": "belt_01_00",
+   "area_m2": 10410989.334304014,
+   "residents": 12014.870084593967,
+   "built_m2": 262577.18830619956,
+   "share_built_up": 0.06306170655273337,
+   "share_grassland": 0.018247522609423965,
+   "share_bare": 0.0028514694949228784,
+   "share_mangroves": 0.3053236841362306,
+   "read_sites": "71e491c14a2ed9b0"
+  },
+  {
+   "id": "belt_01_01",
+   "area_m2": 22050433.73549138,
+   "residents": 7850.33086915376,
+   "built_m2": 149018.86276850512,
+   "share_built_up": 0.01987433774393653,
+   "share_grassland": 0.017300746341506704,
+   "share_bare": 0.0007765146472848611,
+   "share_mangroves": 0.40105872225624095,
+   "read_sites": "71e491c14a2ed9b0"
+  },
+  {
+   "id": "belt_01_02",
+   "area_m2": 6454402.664274579,
+   "residents": 2740.299105976952,
+   "built_m2": 42068.77731328501,
+   "share_built_up": 0.019349551545687706,
+   "share_grassland": 0.012854172673880383,
+   "share_bare": 0.004218961042902888,
+   "share_mangroves": 0.13491569665973624,
+   "read_sites": "919713829cafba08"
+  },
+  {
+   "id": "belt_01_03",
+   "area_m2": 4436523.002435317,
+   "residents": 8460.084780857136,
+   "built_m2": 164975.72478364754,
+   "share_built_up": 0.08783948025545267,
+   "share_grassland": 0.012993613683070736,
+   "share_bare": 0.0039776368417563475,
+   "share_mangroves": 0.07880140543168408,
+   "read_sites": "919713829cafba08"
+  },
+  {
+   "id": "belt_02_00",
+   "area_m2": 7248807.246879717,
+   "residents": 8731.820150036661,
+   "built_m2": 151620.27668435834,
+   "share_built_up": 0.05340074896240317,
+   "share_grassland": 0.03159431653800917,
+   "share_bare": 0.000513728724195271,
+   "share_mangroves": 0.19936730251862267,
+   "read_sites": "919713829cafba08"
+  },
+  {
+   "id": "belt_02_01",
+   "area_m2": 4151041.448465956,
+   "residents": 3599.58636561266,
+   "built_m2": 48278.30627271078,
+   "share_built_up": 0.03283328615907161,
+   "share_grassland": 0.03877724313614492,
+   "share_bare": 0.0006368525332578545,
+   "share_mangroves": 0.28339937729974524,
+   "read_sites": "919713829cafba08"
+  }
+ ],
+ "totals": {
+  "area_ha": 8533.0,
+  "residents": 53334.0,
+  "built_m2": 1025014.2,
+  "built_up_ha": 276.1,
+  "grassland_ha": 164.2,
+  "bare_ha": 16.7,
+  "mangroves_ha": 3037.6
+ },
+ "first_outline": {
+  "file": "coastal_belt_300m.geojson",
+  "read_sites": "4cc0f548470769ef",
+  "area_ha": 5049,
+  "residents": 36164,
+  "built_m2": 770376
+ }
+}
