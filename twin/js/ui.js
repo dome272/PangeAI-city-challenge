@@ -512,6 +512,7 @@ export function initUI(app) {
     if (p.kind === 'shelter') { showShelter(p); mark(p.x, p.y, p.z, p.r + 8); }
     else if (p.kind === 'sensor') { showSensor(p); mark(p.x, p.y, p.z, Math.max(p.r, 5) + 5); }
     else if (p.kind === 'tower' || p.kind === 'daytower') { showTower(p); mark(p.x, p.y, p.z, 14); }
+    else if (p.kind === 'farm') { app.farms.show(p, { card, chips, own, outside, DRAW, num }); mark(p.x, p.top, p.z, p.r); }
     else if (p.kind === 'hub' || p.kind === 'village') { showVillage(p.id); const v = VIL.find((q) => q.id === p.id); mark(v.hub.x, Y(v.hub.x, v.hub.z), v.hub.z, v.hub.r + 6); p = { ...p, x: v.hub.x, z: v.hub.z, y: Y(v.hub.x, v.hub.z), r: 260 }; }
     else if (p.kind === 'road') { showRoad(p.hit); mark(p.x, Y(p.x, p.z), p.z, 22); }
     else if (p.kind === 'belt') { showBelt(); mark(p.x, Math.max(Y(p.x, p.z), 0), p.z, 40); }
@@ -667,10 +668,12 @@ export function initUI(app) {
       <li>The warning system's device shapes, the exact spot of a device on its host building, the rings of the alarm drill (siren rings travel at the speed of sound and fade at the assumed reach), the walkway lights and the way along the drawn lanes that their pulses run, and the speed of the drill.</li>
       <li>${num(T.homes.homes_total)} homes is the count in the plan's house standard (a design proposal), shared between the villages by residents. It is not a PangeAI number.</li>
       <li>Viaduct deck height, pier spacing and ramps. Which stretches are lifted follows the landslide rule.</li>
+      <li>On the farm mounds: barn, solar roof, water tank, seed beds, ramp and animals, and the crop rows on the farm land. Where the farm land and the mounds are, the mound heights and top sizes are the plan's (farms_v1.md).</li>
       <li>Tree shapes and sizes, roof colours, the sea floor.</li></ul>
     <h3>Outside sources</h3><ul>
       <li>Rock types: Pacle, Arizala, Salisid, Cauba Jr. 2026, ISPRS Annals X-5/W4-2025, 353-359, doi:10.5194/isprs-annals-X-5-W4-2025-353-2026, CC BY 4.0, Fig. 1 traced by hand. Used for shelter siting only.</li>
-      <li>Tsunami heights: Heidarzadeh et al. 2025, Ocean Engineering 329, 120985. Read through a summary; not a PangeAI layer and not a scored number.</li></ul>
+      <li>Tsunami heights: Heidarzadeh et al. 2025, Ocean Engineering 329, 120985. Read through a summary; not a PangeAI layer and not a scored number.</li>
+      <li>Farms: Banglapedia "Killa" and Dialogue Earth (raised earth mounds for livestock), DA SAAD Surigao del Norte (crops and livestock in the province), CGIAR 2021 (root crops after typhoon Ompong), Faria et al. 2023, Animals 13(3):329 (solar panel shade for cattle). Read through summaries; see farms_v1.md.</li></ul>
     <h3>Software</h3><p>three.js r170, MIT licence. Build scripts: <a href="${REPO}analysis/twin/README.md" target="_blank" rel="noopener">analysis/twin</a>.</p>`;
   $('src').onclick = () => { $('sources').classList.add('on'); $('drawer').classList.remove('on'); };
   window.addEventListener('keydown', (e) => {
@@ -695,7 +698,7 @@ export function initUI(app) {
     box.appendChild(el);
     return { ...l, el, shown: false, w: Math.max(l.text.length * 7.6 + 18, (l.sub || '').length * 5.6) };
   });
-  const rank = { village: 0, place: 1, warn: 2, raised: 3, under: 3, tower: 4 };
+  const rank = { village: 0, place: 1, warn: 2, raised: 3, under: 3, tower: 4, farm: 4 };
   labs.sort((a, b) => rank[a.kind] - rank[b.kind]);
   const v3 = new THREE.Vector3();
 

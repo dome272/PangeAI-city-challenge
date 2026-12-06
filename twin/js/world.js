@@ -7,6 +7,7 @@ import { buildVillages, refugeTower } from './village.js';
 import { buildRoads } from './roads.js';
 import { buildToday } from './today.js';
 import { buildWarning } from './warn.js';
+import { buildFarms } from './farm.js';
 import { initUI } from './ui.js';
 import { initTour } from './tour.js';
 
@@ -48,6 +49,11 @@ export async function initWorld(app) {
   const villages = app.villages = buildVillages(app);
   app.plan.add(villages.group);
   app.picks.push(...villages.picks); app.labels.push(...villages.labels);
+
+  // redesign: farm land and one raised farm mound per village (data/siargao/farms_v1.md)
+  const farms = app.farms = await buildFarms(app, villages);
+  app.plan.add(farms.group);
+  app.picks.push(...farms.picks); app.labels.push(...farms.labels);
 
   const roads = app.roads = buildRoads(app, villages.grow);
   app.plan.add(roads.plan);
