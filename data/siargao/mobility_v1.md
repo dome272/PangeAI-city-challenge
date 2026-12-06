@@ -8,6 +8,10 @@ measurements on the road lines the twin already uses (Overture Maps 2026-11-18.0
 [mobility_v1.json](mobility_v1.json) (numbers) and [mobility_v1.geojson](mobility_v1.geojson) (stations, village bike
 lanes, bike path lines). The twin shows it under the map layer **Bike paths, e-bikes, charging**.
 
+| ![Bike path lifted with the road on a canopy viaduct](../../docs/twin/bike_viaduct.jpg) | ![Mobility station at the Village 01 hub](../../docs/twin/bike_station.jpg) |
+|---|---|
+| Bike path lifted with the road over the landslide zone | Mobility station at the Village 01 hub (bikes and chargers drawn as an illustration) |
+
 ## The idea
 
 Everyone moves inland to nine villages, and the coast becomes day-use only. That puts daily trips between villages, to
