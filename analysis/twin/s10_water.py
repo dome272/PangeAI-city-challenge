@@ -8,7 +8,7 @@ Reads only plan files (the plan owns them; the twin does not change them):
   data/siargao/call_log.csv           receipts for every call id shown (the build stops if one is missing)
 
 Kept apart from twin.json (s07_pack.py) so the water loop can change without repacking the rest.
-Run from the repo root: python3 analysis/twin/s08_water.py
+Run from the repo root: python3 analysis/twin/s10_water.py
 """
 import csv, json, re, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
@@ -46,7 +46,7 @@ assert len(wetlands) == 9 and len(cisterns) == 9, 'water_loop_v1.geojson: expect
 
 links = dict(re.findall(r'\[([^\]]+)\]\((https?://[^)]+)\)', md))
 out = dict(
-    note='Packed by analysis/twin/s08_water.py from data/siargao/water_loop_v1.* (plan files). Own sizing, not PangeAI numbers, except the read_sites checks.',
+    note='Packed by analysis/twin/s10_water.py from data/siargao/water_loop_v1.* (plan files). Own sizing, not PangeAI numbers, except the read_sites checks.',
     result=grab(r'\*\*Result:\*\* (.*?)\n\n'),
     cost=grab(r'\*\*Honest cost:\*\* (.*?)\n\n'),
     why=grab(r'\*\*Why this matters on Siargao\.\*\* (.*?)\(\['),

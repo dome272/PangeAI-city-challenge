@@ -58,7 +58,7 @@ async function texture(bytes, type, maxSize) {
 
 const FILES = {           // name: approximate size in bytes, for the progress bar
   'twin.json': 1.9e6, 'villages.json': 6e5, 'roads.json': 1.06e6, 'height.png': 1e6, 'cover_today.png': 2.7e5,
-  'cover_plan.png': 2.9e5, 'zones.png': 4e4, 'basemap_today.webp': 1.7e6, 'basemap_plan.webp': 1.7e6, 'buildings_today.json': 1.17e6,
+  'cover_plan.png': 2.9e5, 'zones.png': 4e4, 'basemap_today.webp': 1.7e6, 'basemap_plan.webp': 1.7e6, 'buildings_today.json': 1.17e6, 'mobility.json': 1.6e5,
   'water.json': 2e4,
 };
 
@@ -69,7 +69,7 @@ export async function loadAll(onProgress, maxTex) {
   const raw = {};
   await Promise.all(Object.keys(FILES).map(async (f) => { raw[f] = await fetchWithProgress(f, bump); }));
   const text = (f) => JSON.parse(new TextDecoder().decode(raw[f]));
-  const out = { twin: text('twin.json'), villages: text('villages.json'), roads: text('roads.json') };
+  const out = { twin: text('twin.json'), villages: text('villages.json'), roads: text('roads.json'), mobility: text('mobility.json') };
   out.height = await pixels(raw['height.png'], 'image/png');
   const ct = await pixels(raw['cover_today.png'], 'image/png');
   out.coverToday = channel(ct);
@@ -79,7 +79,7 @@ export async function loadAll(onProgress, maxTex) {
   out.texToday = await texture(raw['basemap_today.webp'], 'image/webp', maxTex);
   out.texPlan = await texture(raw['basemap_plan.webp'], 'image/webp', maxTex);
   out.buildings = new Float32Array(b64bytes(text('buildings_today.json').data_b64).buffer);
-  out.water = text('water.json');                              // water loop (analysis/twin/s08_water.py); its receipts join the list
+  out.water = text('water.json');                              // water loop (analysis/twin/s10_water.py); its receipts join the list
   for (const c of out.water.calls) if (!out.twin.call_log.some((x) => x.call_id === c.call_id)) out.twin.call_log.push(c);
   onProgress(1);
   return out;

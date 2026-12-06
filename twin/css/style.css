@@ -143,6 +143,14 @@ img.pin { width: 15px; height: 15px; vertical-align: -3px; margin-right: 4px; }
 #caption small { display: block; font-size: 12px; color: var(--mute); margin-top: 4px; }
 #tourbar { height: 3px; background: rgba(255, 255, 255, .15); border-radius: 2px; margin-top: 9px; overflow: hidden; }
 #tourbar i { display: block; height: 100%; width: 0; background: var(--accent); }
+/* the pause button takes the place of "Whole island" while the fly-through is on */
+#pause { display: none; }
+body.touring #pause { display: inline-block; }
+body.touring #home { display: none; }
+.pz { display: inline-block; box-sizing: border-box; width: 9px; height: 11px; border: solid currentColor; border-width: 0 3px; margin-right: 7px; vertical-align: -1px; }
+#caption .hint { display: none; font-size: 12px; color: var(--mute); margin-top: 6px; }
+body.tour-paused #caption .hint { display: block; }
+body.tour-paused #tourbar i { background: #fbbf24; }
 body.touring #left, body.touring #right, body.touring #legend { opacity: 0; pointer-events: none; }
 #left, #right, #legend { transition: opacity .4s; }
 #compass { position: absolute; right: 398px; top: 14px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
