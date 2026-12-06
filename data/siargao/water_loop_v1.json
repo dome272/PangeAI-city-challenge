@@ -1,0 +1,490 @@
+{
+ "note": "Rain-to-tap water loop, v1. Own sizing from PAGASA rainfall normals and the plan files; see water_loop_v1.md.",
+ "rain_mm": {
+  "Jan": 661.5,
+  "Feb": 468.1,
+  "Mar": 354.8,
+  "Apr": 210.5,
+  "May": 120.0,
+  "Jun": 158.3,
+  "Jul": 158.4,
+  "Aug": 142.9,
+  "Sep": 181.0,
+  "Oct": 250.3,
+  "Nov": 454.2,
+  "Dec": 597.3
+ },
+ "rain_annual_mm": 3757.3,
+ "driest_three_months": [
+  "May",
+  "Jun",
+  "Jul"
+ ],
+ "drought_rain_mm": {
+  "Jan": 661.5,
+  "Feb": 468.1,
+  "Mar": 354.8,
+  "Apr": 210.5,
+  "May": 48.0,
+  "Jun": 63.3,
+  "Jul": 63.4,
+  "Aug": 142.9,
+  "Sep": 181.0,
+  "Oct": 250.3,
+  "Nov": 454.2,
+  "Dec": 597.3
+ },
+ "assumptions": {
+  "runoff_coefficient": 0.8,
+  "supply_l_pp_day": 50.0,
+  "basic_l_pp_day": 20.0,
+  "sphere_l_pp_day": 15.0,
+  "cistern_days_full_supply": 30,
+  "wetland_m2_per_person": 2.0,
+  "wastewater_share": 0.8,
+  "cistern_footprint_share_of_hub": 0.7
+ },
+ "villages": [
+  {
+   "id": "V01",
+   "residents": 62345,
+   "roof_m2": 964825,
+   "harvest_m3_yr": 2900110,
+   "harvest_l_pp_day": 127.4,
+   "driest_month_l_pp_day": 47.9,
+   "cistern_m3": 93518,
+   "cistern_depth_m": 4.7,
+   "hub_lon": 126.03283,
+   "hub_lat": 9.91803,
+   "wetland_m2": 125050,
+   "wetland_cells": 19,
+   "wetland_elev_m": 4.4,
+   "village_median_elev_m": 17.0,
+   "hub_elev_m": 18.2,
+   "wetland_tree_share": 0.48,
+   "wastewater_m3_day": 2493.8,
+   "normal": {
+    "lowest_fill": 0.957,
+    "days_at_50": 365,
+    "days_at_20": 0,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "drought": {
+    "lowest_fill": 0.483,
+    "days_at_50": 308,
+    "days_at_20": 57,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "typhoon_30d": {
+    "lowest_fill": 0.28,
+    "days_at_50": 343,
+    "days_at_20": 22,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "drought_after_typhoon": {
+    "lowest_fill": 0.279,
+    "days_at_50": 289,
+    "days_at_20": 76,
+    "days_at_15": 0,
+    "days_empty": 0
+   }
+  },
+  {
+   "id": "V02",
+   "residents": 13559,
+   "roof_m2": 209848,
+   "harvest_m3_yr": 630770,
+   "harvest_l_pp_day": 127.5,
+   "driest_month_l_pp_day": 47.9,
+   "cistern_m3": 20338,
+   "cistern_depth_m": 2.4,
+   "hub_lon": 125.97604,
+   "hub_lat": 9.88745,
+   "wetland_m2": 26582,
+   "wetland_cells": 5,
+   "wetland_elev_m": 5.9,
+   "village_median_elev_m": 11.9,
+   "hub_elev_m": 6.6,
+   "wetland_tree_share": 0.94,
+   "wastewater_m3_day": 542.4,
+   "normal": {
+    "lowest_fill": 0.957,
+    "days_at_50": 365,
+    "days_at_20": 0,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "drought": {
+    "lowest_fill": 0.483,
+    "days_at_50": 308,
+    "days_at_20": 57,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "typhoon_30d": {
+    "lowest_fill": 0.3,
+    "days_at_50": 342,
+    "days_at_20": 23,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "drought_after_typhoon": {
+    "lowest_fill": 0.299,
+    "days_at_50": 289,
+    "days_at_20": 76,
+    "days_at_15": 0,
+    "days_empty": 0
+   }
+  },
+  {
+   "id": "V03",
+   "residents": 7321,
+   "roof_m2": 113319,
+   "harvest_m3_yr": 340619,
+   "harvest_l_pp_day": 127.5,
+   "driest_month_l_pp_day": 47.9,
+   "cistern_m3": 10982,
+   "cistern_depth_m": 1.3,
+   "hub_lon": 126.09965,
+   "hub_lat": 9.90168,
+   "wetland_m2": 14530,
+   "wetland_cells": 3,
+   "wetland_elev_m": 3.3,
+   "village_median_elev_m": 19.0,
+   "hub_elev_m": 18.5,
+   "wetland_tree_share": 0.46,
+   "wastewater_m3_day": 292.8,
+   "normal": {
+    "lowest_fill": 0.957,
+    "days_at_50": 365,
+    "days_at_20": 0,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "drought": {
+    "lowest_fill": 0.483,
+    "days_at_50": 308,
+    "days_at_20": 57,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "typhoon_30d": {
+    "lowest_fill": 0.28,
+    "days_at_50": 343,
+    "days_at_20": 22,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "drought_after_typhoon": {
+    "lowest_fill": 0.279,
+    "days_at_50": 289,
+    "days_at_20": 76,
+    "days_at_15": 0,
+    "days_empty": 0
+   }
+  },
+  {
+   "id": "V04",
+   "residents": 6448,
+   "roof_m2": 99803,
+   "harvest_m3_yr": 299992,
+   "harvest_l_pp_day": 127.5,
+   "driest_month_l_pp_day": 47.9,
+   "cistern_m3": 9672,
+   "cistern_depth_m": 1.1,
+   "hub_lon": 126.11344,
+   "hub_lat": 9.87475,
+   "wetland_m2": 12673,
+   "wetland_cells": 2,
+   "wetland_elev_m": 4.5,
+   "village_median_elev_m": 19.5,
+   "hub_elev_m": 18.7,
+   "wetland_tree_share": 0.41,
+   "wastewater_m3_day": 257.9,
+   "normal": {
+    "lowest_fill": 0.957,
+    "days_at_50": 365,
+    "days_at_20": 0,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "drought": {
+    "lowest_fill": 0.483,
+    "days_at_50": 308,
+    "days_at_20": 57,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "typhoon_30d": {
+    "lowest_fill": 0.28,
+    "days_at_50": 343,
+    "days_at_20": 22,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "drought_after_typhoon": {
+    "lowest_fill": 0.279,
+    "days_at_50": 289,
+    "days_at_20": 76,
+    "days_at_15": 0,
+    "days_empty": 0
+   }
+  },
+  {
+   "id": "V05",
+   "residents": 5049,
+   "roof_m2": 78156,
+   "harvest_m3_yr": 234924,
+   "harvest_l_pp_day": 127.5,
+   "driest_month_l_pp_day": 47.9,
+   "cistern_m3": 7574,
+   "cistern_depth_m": 0.9,
+   "hub_lon": 126.0534,
+   "hub_lat": 9.99961,
+   "wetland_m2": 9808,
+   "wetland_cells": 2,
+   "wetland_elev_m": 17.9,
+   "village_median_elev_m": 36.7,
+   "hub_elev_m": 29.6,
+   "wetland_tree_share": 1.0,
+   "wastewater_m3_day": 202.0,
+   "normal": {
+    "lowest_fill": 0.957,
+    "days_at_50": 365,
+    "days_at_20": 0,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "drought": {
+    "lowest_fill": 0.483,
+    "days_at_50": 308,
+    "days_at_20": 57,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "typhoon_30d": {
+    "lowest_fill": 0.28,
+    "days_at_50": 343,
+    "days_at_20": 22,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "drought_after_typhoon": {
+    "lowest_fill": 0.279,
+    "days_at_50": 289,
+    "days_at_20": 76,
+    "days_at_15": 0,
+    "days_empty": 0
+   }
+  },
+  {
+   "id": "V06",
+   "residents": 3670,
+   "roof_m2": 56801,
+   "harvest_m3_yr": 170735,
+   "harvest_l_pp_day": 127.5,
+   "driest_month_l_pp_day": 47.9,
+   "cistern_m3": 5505,
+   "cistern_depth_m": 0.7,
+   "hub_lon": 126.01942,
+   "hub_lat": 9.88252,
+   "wetland_m2": 7106,
+   "wetland_cells": 2,
+   "wetland_elev_m": 4.4,
+   "village_median_elev_m": 13.3,
+   "hub_elev_m": 17.6,
+   "wetland_tree_share": 0.66,
+   "wastewater_m3_day": 146.8,
+   "normal": {
+    "lowest_fill": 0.957,
+    "days_at_50": 365,
+    "days_at_20": 0,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "drought": {
+    "lowest_fill": 0.483,
+    "days_at_50": 308,
+    "days_at_20": 57,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "typhoon_30d": {
+    "lowest_fill": 0.28,
+    "days_at_50": 343,
+    "days_at_20": 22,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "drought_after_typhoon": {
+    "lowest_fill": 0.279,
+    "days_at_50": 289,
+    "days_at_20": 76,
+    "days_at_15": 0,
+    "days_empty": 0
+   }
+  },
+  {
+   "id": "V07",
+   "residents": 4094,
+   "roof_m2": 63373,
+   "harvest_m3_yr": 190489,
+   "harvest_l_pp_day": 127.5,
+   "driest_month_l_pp_day": 47.9,
+   "cistern_m3": 6141,
+   "cistern_depth_m": 0.7,
+   "hub_lon": 126.11079,
+   "hub_lat": 9.91043,
+   "wetland_m2": 7936,
+   "wetland_cells": 2,
+   "wetland_elev_m": 19.3,
+   "village_median_elev_m": 22.1,
+   "hub_elev_m": 10.6,
+   "wetland_tree_share": 0.68,
+   "wastewater_m3_day": 163.8,
+   "normal": {
+    "lowest_fill": 0.957,
+    "days_at_50": 365,
+    "days_at_20": 0,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "drought": {
+    "lowest_fill": 0.483,
+    "days_at_50": 308,
+    "days_at_20": 57,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "typhoon_30d": {
+    "lowest_fill": 0.28,
+    "days_at_50": 343,
+    "days_at_20": 22,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "drought_after_typhoon": {
+    "lowest_fill": 0.279,
+    "days_at_50": 289,
+    "days_at_20": 76,
+    "days_at_15": 0,
+    "days_empty": 0
+   }
+  },
+  {
+   "id": "V08",
+   "residents": 3085,
+   "roof_m2": 47760,
+   "harvest_m3_yr": 143559,
+   "harvest_l_pp_day": 127.5,
+   "driest_month_l_pp_day": 47.9,
+   "cistern_m3": 4628,
+   "cistern_depth_m": 0.5,
+   "hub_lon": 126.07273,
+   "hub_lat": 9.94952,
+   "wetland_m2": 5869,
+   "wetland_cells": 1,
+   "wetland_elev_m": 5.2,
+   "village_median_elev_m": 10.4,
+   "hub_elev_m": 12.3,
+   "wetland_tree_share": 0.99,
+   "wastewater_m3_day": 123.4,
+   "normal": {
+    "lowest_fill": 0.957,
+    "days_at_50": 365,
+    "days_at_20": 0,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "drought": {
+    "lowest_fill": 0.483,
+    "days_at_50": 308,
+    "days_at_20": 57,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "typhoon_30d": {
+    "lowest_fill": 0.28,
+    "days_at_50": 343,
+    "days_at_20": 22,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "drought_after_typhoon": {
+    "lowest_fill": 0.279,
+    "days_at_50": 289,
+    "days_at_20": 76,
+    "days_at_15": 0,
+    "days_empty": 0
+   }
+  },
+  {
+   "id": "V09",
+   "residents": 2612,
+   "roof_m2": 40426,
+   "harvest_m3_yr": 121514,
+   "harvest_l_pp_day": 127.5,
+   "driest_month_l_pp_day": 47.9,
+   "cistern_m3": 3918,
+   "cistern_depth_m": 0.5,
+   "hub_lon": 126.09378,
+   "hub_lat": 9.87787,
+   "wetland_m2": 5174,
+   "wetland_cells": 1,
+   "wetland_elev_m": 8.3,
+   "village_median_elev_m": 14.9,
+   "hub_elev_m": 15.9,
+   "wetland_tree_share": 1.0,
+   "wastewater_m3_day": 104.5,
+   "normal": {
+    "lowest_fill": 0.957,
+    "days_at_50": 365,
+    "days_at_20": 0,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "drought": {
+    "lowest_fill": 0.483,
+    "days_at_50": 308,
+    "days_at_20": 57,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "typhoon_30d": {
+    "lowest_fill": 0.28,
+    "days_at_50": 343,
+    "days_at_20": 22,
+    "days_at_15": 0,
+    "days_empty": 0
+   },
+   "drought_after_typhoon": {
+    "lowest_fill": 0.279,
+    "days_at_50": 289,
+    "days_at_20": 76,
+    "days_at_15": 0,
+    "days_empty": 0
+   }
+  }
+ ],
+ "total": {
+  "residents": 108183,
+  "roof_m2": 1674311,
+  "harvest_m3_yr": 5032712,
+  "cistern_m3": 162276,
+  "wetland_m2": 214728,
+  "wastewater_m3_day": 4327.4,
+  "harvest_l_pp_day": 127.5
+ },
+ "sources": {
+  "rain": "PAGASA climatological normals 1991-2020, Surigao (pubfiles.pagasa.dost.gov.ph)",
+  "drought": "PAGASA climate advisories: definitions of dry spell and drought (pagasa.dost.gov.ph/climate/climate-advisories)",
+  "runoff": "Biswas & Mandal 2014, ISRN 751952, doi:10.1155/2014/751952, Table 1",
+  "demand": "WHO 2020, Domestic water quantity, service level and health (infographic)",
+  "sphere": "Sphere water supply standard 1, key indicator: at least 15 L/person/day",
+  "wetland": "UN-Habitat 2008, Constructed Wetlands Manual, section 5.3.2",
+  "grid": "PangeAI export_grid 57c7b1a4a9f46a7e (zones, elevation, slope)"
+ }
+}

@@ -38,6 +38,7 @@ All 108,183 residents of 2025 are placed on the 9 home shapes (`residents` sums 
 | Tsunami refuge towers (29 village, 4 day-use coast) | [data/siargao/refuge_towers_v1.md](data/siargao/refuge_towers_v1.md) |
 | Early warning system (sensors, triggers, sirens; own design with outside sources) | [data/siargao/warning_system_v1.md](data/siargao/warning_system_v1.md) |
 | Bike paths, free e-bikes and charging stations (own design, own measurements) | [data/siargao/mobility_v1.md](data/siargao/mobility_v1.md) |
+| Rain-to-tap water loop: hub cisterns and wetland parks (PAGASA rainfall, PangeAI site check) | [data/siargao/water_loop_v1.md](data/siargao/water_loop_v1.md) |
 | Shelter and tower hazard check (PangeAI receipts) | [data/siargao/shelter_hazard_check_v1.csv](data/siargao/shelter_hazard_check_v1.csv) |
 | Electric bancas, mainland e-ferry and four solar docks (own design, dock sites checked in PangeAI) | [data/siargao/electric_bancas_v1.md](data/siargao/electric_bancas_v1.md) |
 | Offshore solar check (rejected) | [data/siargao/offshore_solar_v1.md](data/siargao/offshore_solar_v1.md) |

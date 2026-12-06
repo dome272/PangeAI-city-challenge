@@ -1,11 +1,11 @@
-"""Step 11: pack the dark-sky, turtle-safe coast for the twin (twin/data/darksky.json).
+"""Step 12: pack the dark-sky, turtle-safe coast for the twin (twin/data/darksky.json).
 
 Reads only plan files written by analysis/turtle_coast.py and the plan note data/siargao/dark_sky_coast_v1.md:
   turtle_beaches_v1.geojson, dark_sky_in_sight_v1.geojson, dark_sky_coast_v1.json, turtle_beaches_read_sites_v1.json,
   the "Lighting rules" list and the "What is known" list of dark_sky_coast_v1.md, and the two call logs.
 It stops if the note's rule list changes shape or if a PangeAI call id it shows is missing from the call log.
 This step is separate from s07 so twin.json does not change; the page loads darksky.json on its own.
-Run from the repo root after s07:  python3 analysis/twin/s11_dark_sky.py
+Run from the repo root after s07:  python3 analysis/twin/s12_dark_sky.py
 """
 import csv, json, re, sys, os
 sys.path.insert(0, os.path.dirname(__file__))

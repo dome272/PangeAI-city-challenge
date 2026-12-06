@@ -10,6 +10,7 @@ import { buildWarning } from './warn.js';
 import { buildFarms } from './farm.js';
 import { buildMobility } from './mobility.js';
 import { buildBoats } from './boats.js';
+import { buildWaterLoop } from './waterloop.js';
 import { buildDarkSky } from './darksky.js';
 import { initUI } from './ui.js';
 import { initTour } from './tour.js';
@@ -85,6 +86,10 @@ export async function initWorld(app) {
   const boats = app.boats = await buildBoats(app);
   app.plan.add(boats.group);
   app.picks.push(...boats.picks); app.labels.push(...boats.labels);
+  // redesign: the rain-to-tap water loop (wetland parks always; cistern outlines and flow lines when its layer is on)
+  const waterloop = app.waterloop = buildWaterLoop(app);
+  app.plan.add(waterloop.group);
+  app.picks.push(...waterloop.picks); app.labels.push(...waterloop.labels);
 
   // today: the buildings that stand now
   const standing = { value: 1 };
