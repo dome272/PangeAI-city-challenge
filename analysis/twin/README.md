@@ -35,13 +35,23 @@ The fetched rasters and the caches stay outside the repo. Only the packed result
 | `s01_terrain.py` | elevation, land cover | `height.png`: 991 x 1369 height posts, 30 m |
 | `s02_basemap_today.py` | satellite scenes, land cover | `basemap_today.webp`: 3300 x 4560, 10 m |
 | `s03_roads.py` | Overture roads, the plan's road list, PangeAI landslide band | `roads.json`: every road sampled each 10 m, plan roles, lifted stretches |
-| `s04_villages.py` | village sites, shelters, towers, hubs from the plan | `villages.json`: lanes, 25,000 homes, hubs, shelters, towers |
+| `s04_villages.py` | village sites, shelters, towers and tower sizes, hubs from the plan | `villages.json`: lanes, 25,000 homes, hubs, shelters, towers with their decks |
 | `s05_plan_basemap.py` | land cover, coast belt, village layout, plan roads | `cover_today.png`, `cover_plan.png`, `zones.png`, `basemap_plan.webp` |
 | `s06_buildings_today.py` | Overture buildings | `buildings_today.json`: 36,636 boxes |
 | `s07_pack.py` | PangeAI grid, plan files, both call logs | `twin.json`: hazard grid, plan features, every number and receipt the twin shows |
 
 `s07_pack.py` copies table numbers out of the plan's own markdown and JSON files and stops with an error if a number
-it expects is no longer there, so the twin cannot drift from the plan documents without anyone noticing.
+it expects is no longer there, so the twin cannot drift from the plan documents without anyone noticing. It also stops
+if a PangeAI call id that the twin can show, in its data or written in its code, is missing from both call logs.
+
+What `s07_pack.py` takes from the plan for the newer parts of the twin:
+
+| Shown in the twin | Plan file | Receipt shown |
+|---|---|---|
+| People and deck area per refuge tower, refuge decks of raised shelters | `refuge_tower_sizes_v1.json`, `refuge_towers_v1.md` | own estimate; 1 m2 a person from Japan's FDMA guidance as quoted by NOAA/NWS |
+| Building footprint in each hazard zone, today and redesign | `exposure_today_vs_plan_v1.json`, `README.md` | `check_city a6a427881d498520`, `read_sites b46d36d41950ceda`, own arithmetic |
+| Early warning system: 96 points, rules, lead times, trigger levels, siren tones, alarm timeline | `warning_system_v1.json`, `warning_system_v1.md` | own design; outside sources row by row; sensor points `read_sites 5ae5236b36a8a0f1`, `1259033e4722ddee`, `7f4a28b8fda0b4d7`, `2b3b10a6c6119be9` |
+| Why a village without a refuge keeps steady walkway lights: its lowest cell, its nearest coast, and the plan's rule for a tsunami-exposed cell | `tsunami_check_v1.json`, `refuge_towers_v1.json` | own estimate, own rule |
 
 ## Sources
 
@@ -74,7 +84,8 @@ These are measured on the twin's detailed geometry. They are our numbers, not Pa
 - **Replanted land as drawn** (`s05_plan_basemap.py`): 205.5 ha back to forest inland and 282.0 ha to mangrove and
   beach forest in the coast belt, counted on the 10 m land cover. The coast figure includes the belt's grassland.
   The plan's 447 ha counts built-up and bare land only, from PangeAI's land-cover shares.
-- **Canopy kept in the villages as drawn** (`s04_villages.py`): 71% to 78% per village. The plan's rule is at least 70%.
+- **Canopy kept in the villages as drawn** (`s04_villages.py`): 72% to 78% per village. The plan's rule is at least 70%.
+  (It was 71% to 78% before the refuge towers were drawn at their planned sizes, which moved some homes.)
 
 ## What is illustration
 
@@ -82,3 +93,21 @@ The plan fixes the village sites, the residents per village, the positions of hu
 floor areas, tower deck heights, which roads stay, and the rule for lifting them. The rest is drawn by rule and
 labelled as illustration in the twin: the position of each home and lane, the look of every building, viaduct deck
 height and pier spacing, today's building heights (one storey, the data has none), tree shapes, and the sea floor.
+
+Two newer drawing rules:
+
+- **Refuge tower decks.** The plan gives each village tower a deck area (1 m2 a person). `s04_villages.py` draws it as
+  round decks of at most 650 m2 each, one above the other, so the largest tower (1,860 m2) gets three decks. The
+  clearing around a tower grows with its deck.
+- **Early warning system.** The plan fixes which devices exist, where they stand and what triggers them. The twin
+  draws their shapes, puts each siren on top of its host tower or shelter, and plays the plan's own alarm timeline
+  faster than real time. Siren rings spread at the speed of sound and fade at the 1 km reach the plan assumes; every
+  spot shows the rings of its nearest siren, so the rings of two neighbours meet halfway. The walkway lights pulse
+  along the drawn lanes towards the nearest refuge tower or raised shelter deck of the village; lanes that touch or
+  are a step apart (lane points within 6 m; lanes are 4.5 m wide) count as joined. Village 05 has neither kind of
+  refuge, so its lights stay steady: the plan's tsunami check puts its lowest cell at 22.7 m and its nearest coast at
+  1.5 km, so none of it is tsunami-exposed under the plan's rule. Each of the 32 free-standing devices (31 sensors and
+  the radio mast) stands on the plan's own coordinates; a device that would fall inside a drawn home moves a few
+  metres aside and its card says so (none does at present). The other devices sit on or beside the building the plan
+  names as their host.
+  None of this is a PangeAI output, and the twin says so wherever it shows it.
