@@ -1,5 +1,5 @@
 // Dark-sky, turtle-safe coast: open sand beaches treated as nesting zones, and the planned lights a beach can see.
-// Read from twin/data/darksky.json (packed by analysis/twin/s08_dark_sky.py from data/siargao/dark_sky_coast_v1.md and
+// Read from twin/data/darksky.json (packed by analysis/twin/s11_dark_sky.py from data/siargao/dark_sky_coast_v1.md and
 // the files of analysis/turtle_coast.py). Nothing here is a PangeAI output except the one beach check it names.
 // Illustration, made only for the drawing: ribbon widths, the glow of the amber lights and its size.
 import * as THREE from 'three';

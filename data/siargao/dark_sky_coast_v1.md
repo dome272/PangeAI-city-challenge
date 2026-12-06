@@ -75,7 +75,7 @@ coast.
 
 ## Lighting rules
 
-1. **Coast belt and beaches: no fixed outdoor lights.** Day-use places close at dusk, boardwalks are marked with unlit reflectors, and anyone on the beach at night uses a red or amber torch.
+1. **Coast belt and beaches: no fixed outdoor lights.** Day-use places close at dusk, boardwalks are marked with unlit reflectors, and anyone on the beach at night uses a red or amber torch. The only exception are the four solar docks for the electric bancas ([electric_bancas_v1.md](electric_bancas_v1.md)): their lights follow rule 2 and switch off when nobody is at the dock.
 2. **Anything a beach can see: amber only.** Long-wavelength amber LEDs above 560 nm with nothing below 560 nm, full cutoff so no light goes above the horizontal, mounted low, the lamp itself hidden from view, and the lowest output that does the job (FWC wildlife lighting criteria: keep it low, keep it long, keep it shielded). On roads this means knee-high bollards or parapet lights on the viaducts, not poles.
 3. **Everywhere else: warm, shielded, dimmed.** Light only what needs light, keep it low and shielded, use the lowest intensity, dark non-reflective surfaces, little or no blue, and motion sensors and night dimming (the six design principles of the 2019 guidelines, p. 8).
 4. **Windows facing the sea in V04, V07 and V09: tinted glass or blinds after dark**, because indoor light also reaches the beach.

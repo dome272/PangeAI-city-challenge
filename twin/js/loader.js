@@ -58,7 +58,7 @@ async function texture(bytes, type, maxSize) {
 
 const FILES = {           // name: approximate size in bytes, for the progress bar
   'twin.json': 1.9e6, 'villages.json': 6e5, 'roads.json': 1.06e6, 'height.png': 1e6, 'cover_today.png': 2.7e5,
-  'cover_plan.png': 2.9e5, 'zones.png': 4e4, 'basemap_today.webp': 1.7e6, 'basemap_plan.webp': 1.7e6, 'buildings_today.json': 1.17e6,
+  'cover_plan.png': 2.9e5, 'zones.png': 4e4, 'basemap_today.webp': 1.7e6, 'basemap_plan.webp': 1.7e6, 'buildings_today.json': 1.17e6, 'mobility.json': 1.6e5,
 };
 
 export async function loadAll(onProgress, maxTex) {
@@ -68,7 +68,7 @@ export async function loadAll(onProgress, maxTex) {
   const raw = {};
   await Promise.all(Object.keys(FILES).map(async (f) => { raw[f] = await fetchWithProgress(f, bump); }));
   const text = (f) => JSON.parse(new TextDecoder().decode(raw[f]));
-  const out = { twin: text('twin.json'), villages: text('villages.json'), roads: text('roads.json') };
+  const out = { twin: text('twin.json'), villages: text('villages.json'), roads: text('roads.json'), mobility: text('mobility.json') };
   out.height = await pixels(raw['height.png'], 'image/png');
   const ct = await pixels(raw['cover_today.png'], 'image/png');
   out.coverToday = channel(ct);

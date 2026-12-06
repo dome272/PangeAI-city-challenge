@@ -7,6 +7,9 @@ import { buildVillages, refugeTower } from './village.js';
 import { buildRoads } from './roads.js';
 import { buildToday } from './today.js';
 import { buildWarning } from './warn.js';
+import { buildFarms } from './farm.js';
+import { buildMobility } from './mobility.js';
+import { buildBoats } from './boats.js';
 import { buildDarkSky } from './darksky.js';
 import { initUI } from './ui.js';
 import { initTour } from './tour.js';
@@ -50,9 +53,19 @@ export async function initWorld(app) {
   app.plan.add(villages.group);
   app.picks.push(...villages.picks); app.labels.push(...villages.labels);
 
+  // redesign: farm land and one raised farm mound per village (data/siargao/farms_v1.md)
+  const farms = app.farms = await buildFarms(app, villages);
+  app.plan.add(farms.group);
+  app.picks.push(...farms.picks); app.labels.push(...farms.labels);
+
   const roads = app.roads = buildRoads(app, villages.grow);
   app.plan.add(roads.plan);
   app.scene.add(roads.today, roads.always);
+
+  // redesign: bike paths beside the plan roads, bike lanes in the villages, e-bike and charging stations
+  const mobility = app.mobility = buildMobility(app, villages);
+  app.plan.add(mobility.group);
+  app.picks.push(...mobility.picks); app.labels.push(...mobility.labels);
 
   const b = new Builder(), glow = new Builder();
   for (const t of T.day_use_towers) {
@@ -67,6 +80,11 @@ export async function initWorld(app) {
   const warn = app.warn = buildWarning(app, villages);
   app.plan.add(warn.group);
   app.picks.push(...warn.picks); app.labels.push(...warn.labels);
+
+  // redesign: electric bancas, the mainland e-ferry and the four solar docks (shown when its layer is on)
+  const boats = app.boats = await buildBoats(app);
+  app.plan.add(boats.group);
+  app.picks.push(...boats.picks); app.labels.push(...boats.labels);
 
   // today: the buildings that stand now
   const standing = { value: 1 };
@@ -118,5 +136,6 @@ export async function initWorld(app) {
     villages.update(app.camera);
     app.forest.update(app.camera);
     warn.update(dt);
+    boats.update(dt);
   });
 }
