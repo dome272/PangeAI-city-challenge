@@ -65,7 +65,7 @@ Real data:
 - **Hazards, residents, buildings per cell**: PangeAI `export_grid 57c7b1a4a9f46a7e`, 100 m.
 - **The plan**: village sites, residents, hubs, 25 shelters, 33 refuge towers and the deck area each village tower
   needs, roads to keep, the 300 m coast belt, and residents and building footprint in each hazard zone.
-- **Farms**: the farm land next to each village and one raised farm mound per village, from
+- **Farms**: the farm land next to each village and one raised farm mound per village (Village 02 has no room for a full-size one; its card says so), from
   [farms_v1.md](../data/siargao/farms_v1.md). Where they are, the mound heights and top sizes are the plan's; the mound
   points and farm land were checked with PangeAI `read_sites`. Click a mound for its card.
 - **Building yards**: one bamboo and coconut workshop yard inside every village and bamboo groves on old settlement
