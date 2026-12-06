@@ -25,3 +25,6 @@ both in a protected area.
 No. Rooftop solar on the planned buildings fits about 181 MWp against 132 MWp needed
 ([solar_microgrid_v1.md](solar_microgrid_v1.md)). Open-sea arrays on the east side would face typhoon waves and the
 tsunami path. Recommendation: drop offshore solar from the plan and say why.
+
+## Decision (2026-12-05)
+Offshore and floating solar are dropped from the plan for now. Rooftop solar and batteries cover the demand ([solar_microgrid_v1.md](solar_microgrid_v1.md)).
