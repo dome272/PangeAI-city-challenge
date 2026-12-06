@@ -39,6 +39,15 @@ def vid(t):
     for k, v in LABEL.items():
         t = t.replace(k, v)
     return t
+# Re-sited on 2026-12-06 (analysis/warning_resite.py); new position and its read_sites 2b3b10a6c6119be9 result.
+# name: (lon, lat, elev_m, slope_deg, landslide, wildfire, flood_coast, outside_boundary)
+R = "2b3b10a6c6119be9"
+RESITE = {
+ "TG-V07": (126.11314, 9.90348, 0, 4.9, 0, 0, 1, 1),
+ "TG-V04": (126.11673, 9.87114, 0, 0.0, 0, 0, 1, 1),
+ "TG-North": (126.07002, 10.02385, 12, 12.8, 1, 0, 0, 0),
+ "LS-V01-2": (126.07091, 9.91785, 97, 27.0, 1, 0, 0, 0),
+}
 src = json.load(open(sys.argv[1]))
 feats, rows = [], []
 for f in src["features"]:
@@ -51,6 +60,12 @@ for f in src["features"]:
     q = {"id": name, "kind": KIND[p["kind"]], "lon": lon, "lat": lat,
          "pangeai_elev_m": e, "pangeai_slope_deg": s, "landslide_zone": bool(ls), "wildfire_zone": bool(wf),
          "flood_coast_zone": bool(fc), "flood_river_zone": False, "outside_boundary": bool(out), "read_sites": cid}
+    if name in RESITE:
+        nx, ny, e, sl, ls, wf, fc, out = RESITE[name]
+        q.update({"lon": nx, "lat": ny, "pangeai_elev_m": e, "pangeai_slope_deg": sl, "landslide_zone": bool(ls), "wildfire_zone": bool(wf),
+                  "flood_coast_zone": bool(fc), "outside_boundary": bool(out), "read_sites": R,
+                  "moved_from": [lon, lat], "first_read_sites": cid})
+        f = {"geometry": {"type": "Point", "coordinates": [nx, ny]}}
     for k in ("village", "place", "instruments", "role"):
         if k in p:
             q[k] = vid(p[k])

@@ -52,13 +52,13 @@ a fallback.
 **Positions and PangeAI check.** The 31 sensor points and the radio mast are in
 [warning_sensors_v1.geojson](warning_sensors_v1.geojson) (positions by Dominic, read off the plan image, about 200 m
 error; the seven weather stations sit at hubs and old towns already in the plan). Each point was read with PangeAI
-read_sites (5ae5236b36a8a0f1, 1259033e4722ddee, 7f4a28b8fda0b4d7); the per-point result is in
+read_sites (5ae5236b36a8a0f1, 1259033e4722ddee, 7f4a28b8fda0b4d7, and 2b3b10a6c6119be9 for four re-sited points); the per-point result is in
 [warning_sensor_check_v1.csv](warning_sensor_check_v1.csv):
 
-- **Slope stations:** all 14 are inside PangeAI's landslide zone, which is where they should be, and 13 of 14 are 16 degrees or steeper on PangeAI's slope layer (LS-V01-2 reads 8.8 degrees and should be moved to steeper ground nearby). One, LS-V05-2, is also in the wildfire zone.
+- **Slope stations:** all 14 are inside PangeAI's landslide zone, which is where they should be, and all 14 are 16 degrees or steeper on PangeAI's slope layer. LS-V01-2 first read 8.8 degrees and was moved 0.57 km to the steepest nearby grid cell still within 1.5 km of V01; it now reads 27.0 degrees. One, LS-V05-2, is also in the wildfire zone.
 - **Seismic stations:** all 6 are outside the landslide, coastal flood and river flood zones. SE-5 is in the wildfire zone. Four of the east-side stations stand at 4 to 9 m, below the tsunami heights in [tsunami_v1.md](tsunami_v1.md); they only have to work for the first seconds, and the reference station at V01 stays dry.
 - **Smoke cameras:** all 5 are on ridge tops at 163 to 244 m, outside the wildfire zone but inside the landslide zone, so they need rock foundations.
-- **Tide gauges:** three are not at the water as drawn: TG-V07, TG-V04 and TG-North read 16, 25 and 88 m. They must move to the nearest shore; the points are placeholders. TG-DelCarmen is in the water, as a gauge should be. TG-Dapa and TG-GenLuna are on the shore in the wildfire zone (TG-Dapa's cell is also in the landslide zone).
+- **Tide gauges:** three were drawn inland (16, 25 and 88 m) and were moved to the nearest island-edge grid cell on the Pacific side ([analysis/warning_resite.py](../../analysis/warning_resite.py), [warning_resite_v1.json](warning_resite_v1.json)). TG-V07 (moved 0.75 km) and TG-V04 (0.25 km) now read 0 m with water present, as a gauge should. TG-North (1.69 km) sits on the edge cell at 12 m with no water in the pixel, so that shore is high or tree-covered and the exact mounting point needs a site visit. TG-DelCarmen is in the water. TG-Dapa and TG-GenLuna are on the shore in the wildfire zone (TG-Dapa's cell is also in the landslide zone).
 - **Radio mast:** outside the landslide, wildfire and flood zones at 32 m.
 
 ## Predict: one warning centre (own design)
@@ -141,12 +141,12 @@ Tones and colours are own design. The tsunami wail is drilled monthly.
 - Everything in one file: [warning_system_v1.json](warning_system_v1.json) (all 96 points with their host structure or PangeAI flags, the sensor rules, the tables above with a source per row), built by [analysis/warning_system_pack.py](../../analysis/warning_system_pack.py).
 - Sirens: `warning_sirens_v1.geojson` (`mount` says shelter, day-use coast tower or village refuge tower).
 - Warning centre at the V01 hub, mirror at shelter R1.
-- Sensors and radio mast: `warning_sensors_v1.geojson`. Draw the three inland tide gauges at the nearest shore. Suggested beat from his design: east-side sensors pulse, a red ring spreads from each siren, walkway lights stream towards the towers.
+- Sensors and radio mast: `warning_sensors_v1.geojson` (re-sited points carry `moved_from`). Suggested beat from his design: east-side sensors pulse, a red ring spreads from each siren, walkway lights stream towards the towers.
 
 ## Open
 
-- Move TG-V07, TG-V04 and TG-North to the waterline and LS-V01-2 to steeper ground, then re-check.
-- Dominic's document placed the slope stations on SRTM-based terrain. PangeAI's slope layer (Copernicus GLO-30) confirms 13 of 14. The 16 degree rule is a slope rule of its own; it is not PangeAI's landslide zone, which the twin shows.
+- TG-North needs a site visit to fix its mounting point on a high shore.
+- Dominic's document placed the slope stations on SRTM-based terrain. PangeAI's slope layer (Copernicus GLO-30) confirmed 13 of 14, and the fourteenth was moved. The 16 degree rule is a slope rule of its own; it is not PangeAI's landslide zone, which the twin shows.
 - Siren sound range, the quake-alert seconds and all own thresholds need an engineer's check.
 
 ## Sources and what was checked (automated page read, 2026-12-06)

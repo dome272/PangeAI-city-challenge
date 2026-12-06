@@ -1,6 +1,6 @@
 id,kind,lon,lat,pangeai_elev_m,pangeai_slope_deg,landslide_zone,wildfire_zone,flood_coast_zone,flood_river_zone,outside_boundary,read_sites
 LS-V01-1,slope_station,126.0206,9.93103,70,31.1,True,False,False,False,False,5ae5236b36a8a0f1
-LS-V01-2,slope_station,126.06587,9.91663,32,8.8,True,False,False,False,False,5ae5236b36a8a0f1
+LS-V01-2,slope_station,126.07091,9.91785,97,27.0,True,False,False,False,False,2b3b10a6c6119be9
 LS-V03-1,slope_station,126.07798,9.90577,75,31.5,True,False,False,False,False,5ae5236b36a8a0f1
 LS-V03-2,slope_station,126.08083,9.90321,55,21.2,True,False,False,False,False,5ae5236b36a8a0f1
 LS-V05-1,slope_station,126.04869,9.9755,96,17.4,True,False,False,False,False,5ae5236b36a8a0f1
@@ -27,7 +27,7 @@ SE-V01,seismic,126.02744,9.91061,16,1.0,False,False,False,False,False,7f4a28b8fd
 TG-Dapa,tide_gauge,126.0544,9.75841,9,3.5,True,True,False,False,False,7f4a28b8fda0b4d7
 TG-GenLuna,tide_gauge,126.15687,9.78499,5,1.0,False,True,False,False,False,7f4a28b8fda0b4d7
 TG-DelCarmen,tide_gauge,125.9661,9.86857,0,0.0,False,False,True,False,True,7f4a28b8fda0b4d7
-TG-V07,tide_gauge,126.1063,9.90418,16,9.6,False,False,False,False,False,7f4a28b8fda0b4d7
-TG-V04,tide_gauge,126.11444,9.87128,25,3.5,False,False,False,False,False,7f4a28b8fda0b4d7
-TG-North,tide_gauge,126.05689,10.01579,88,18.1,True,False,False,False,False,7f4a28b8fda0b4d7
+TG-V07,tide_gauge,126.11314,9.90348,0,4.9,False,False,True,False,True,2b3b10a6c6119be9
+TG-V04,tide_gauge,126.11673,9.87114,0,0.0,False,False,True,False,True,2b3b10a6c6119be9
+TG-North,tide_gauge,126.07002,10.02385,12,12.8,True,False,False,False,False,2b3b10a6c6119be9
 Community radio mast,radio_mast,126.01834,9.92175,32,1.0,False,False,False,False,False,7f4a28b8fda0b4d7

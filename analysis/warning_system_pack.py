@@ -39,14 +39,14 @@ out = {
  "points": pts,
  "sensor_rules": [
   {"kind": "seismic", "count": 6, "rule": "easternmost inland point outside the coast belt at five latitudes facing the trench, plus one reference at the V01 hub"},
-  {"kind": "tide_gauge", "count": 6, "rule": "shore at Dapa, General Luna, Del Carmen, and three Pacific-facing points off V07, V04 and the north tip. TG-V07, TG-V04 and TG-North are drawn inland (16, 25 and 88 m on PangeAI elevation) and must move to the waterline"},
-  {"kind": "slope_station", "count": 14, "rule": "nearest ground steeper than 16 degrees within 1.5 km of each village, up to 2 per village; none near V02 and V04. 13 of 14 points are 16 degrees or steeper on PangeAI's slope layer; all 14 are in PangeAI's landslide zone"},
+  {"kind": "tide_gauge", "count": 6, "rule": "shore at Dapa, General Luna, Del Carmen, and three Pacific-facing points off V07, V04 and the north tip. TG-V07, TG-V04 and TG-North were drawn inland and were moved to the nearest island-edge grid cell (warning_resite_v1.json); TG-North still reads 12 m and needs a site visit"},
+  {"kind": "slope_station", "count": 14, "rule": "nearest ground steeper than 16 degrees within 1.5 km of each village, up to 2 per village; none near V02 and V04. all 14 points are 16 degrees or steeper on PangeAI's slope layer after LS-V01-2 was moved; all 14 are in PangeAI's landslide zone"},
   {"kind": "smoke_camera", "count": 5, "rule": "five highest points at least 6 km apart"},
   {"kind": "radio_mast", "count": 1, "rule": "above the V01 hub"}],
  "pangeai_receipts": {
   "siren hosts, shelters and village towers: outside coastal flood, river flood, landslide and wildfire zones": "shelter_hazard_check_v1.csv (read_sites 4e41c9a0d0f8d6bf, 24ff3e29285eac03, 4926457496d7c83c, f62846deab503b73, bfbed2e446e06c34)",
   "day-use towers D01-D04: outside flood and landslide zones, inside wildfire zone": "read_sites b9cda6697c1ddf39",
-  "sensor sites (32 points, per-point flags in warning_sensor_check_v1.csv)": "read_sites 5ae5236b36a8a0f1, 1259033e4722ddee, 7f4a28b8fda0b4d7"},
+  "sensor sites (32 points, per-point flags in warning_sensor_check_v1.csv)": "read_sites 5ae5236b36a8a0f1, 1259033e4722ddee, 7f4a28b8fda0b4d7; re-sited points 2b3b10a6c6119be9"},
  "siren_reach": json.load(open(D + "warning_sirens_v1.json")),
  "lead_times": [
   {"hazard": "Trench earthquake", "first_warning": "own seismic stations", "lead_time": "0 to about 10 s", "go_to": "drop, cover, hold", "source": own},

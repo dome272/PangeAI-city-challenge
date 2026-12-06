@@ -22,16 +22,21 @@
   {
    "id": "LS-V01-2",
    "kind": "slope_station",
-   "lon": 126.06587,
-   "lat": 9.91663,
-   "pangeai_elev_m": 32,
-   "pangeai_slope_deg": 8.8,
+   "lon": 126.07091,
+   "lat": 9.91785,
+   "pangeai_elev_m": 97,
+   "pangeai_slope_deg": 27.0,
    "landslide_zone": true,
    "wildfire_zone": false,
    "flood_coast_zone": false,
    "flood_river_zone": false,
    "outside_boundary": false,
-   "read_sites": "5ae5236b36a8a0f1",
+   "read_sites": "2b3b10a6c6119be9",
+   "moved_from": [
+    126.06587,
+    9.91663
+   ],
+   "first_read_sites": "5ae5236b36a8a0f1",
    "village": "V01",
    "instruments": "tipping-bucket rain gauge, soil-moisture probes at 0.5 m and 1.5 m, tilt sensor",
    "host": null,
@@ -497,16 +502,21 @@
   {
    "id": "TG-V07",
    "kind": "tide_gauge",
-   "lon": 126.1063,
-   "lat": 9.90418,
-   "pangeai_elev_m": 16,
-   "pangeai_slope_deg": 9.6,
+   "lon": 126.11314,
+   "lat": 9.90348,
+   "pangeai_elev_m": 0,
+   "pangeai_slope_deg": 4.9,
    "landslide_zone": false,
    "wildfire_zone": false,
-   "flood_coast_zone": false,
+   "flood_coast_zone": true,
    "flood_river_zone": false,
-   "outside_boundary": false,
-   "read_sites": "7f4a28b8fda0b4d7",
+   "outside_boundary": true,
+   "read_sites": "2b3b10a6c6119be9",
+   "moved_from": [
+    126.1063,
+    9.90418
+   ],
+   "first_read_sites": "7f4a28b8fda0b4d7",
    "place": "V07 east coast",
    "instruments": "radar tide gauge, Pacific-facing, first gauge the trench tsunami reaches",
    "host": null,
@@ -515,16 +525,21 @@
   {
    "id": "TG-V04",
    "kind": "tide_gauge",
-   "lon": 126.11444,
-   "lat": 9.87128,
-   "pangeai_elev_m": 25,
-   "pangeai_slope_deg": 3.5,
+   "lon": 126.11673,
+   "lat": 9.87114,
+   "pangeai_elev_m": 0,
+   "pangeai_slope_deg": 0.0,
    "landslide_zone": false,
    "wildfire_zone": false,
-   "flood_coast_zone": false,
+   "flood_coast_zone": true,
    "flood_river_zone": false,
-   "outside_boundary": false,
-   "read_sites": "7f4a28b8fda0b4d7",
+   "outside_boundary": true,
+   "read_sites": "2b3b10a6c6119be9",
+   "moved_from": [
+    126.11444,
+    9.87128
+   ],
+   "first_read_sites": "7f4a28b8fda0b4d7",
    "place": "V04 east coast",
    "instruments": "radar tide gauge, Pacific-facing",
    "host": null,
@@ -533,16 +548,21 @@
   {
    "id": "TG-North",
    "kind": "tide_gauge",
-   "lon": 126.05689,
-   "lat": 10.01579,
-   "pangeai_elev_m": 88,
-   "pangeai_slope_deg": 18.1,
+   "lon": 126.07002,
+   "lat": 10.02385,
+   "pangeai_elev_m": 12,
+   "pangeai_slope_deg": 12.8,
    "landslide_zone": true,
    "wildfire_zone": false,
    "flood_coast_zone": false,
    "flood_river_zone": false,
    "outside_boundary": false,
-   "read_sites": "7f4a28b8fda0b4d7",
+   "read_sites": "2b3b10a6c6119be9",
+   "moved_from": [
+    126.05689,
+    10.01579
+   ],
+   "first_read_sites": "7f4a28b8fda0b4d7",
    "place": "North tip east",
    "instruments": "radar tide gauge, Pacific-facing",
    "host": null,
@@ -1197,12 +1217,12 @@
   {
    "kind": "tide_gauge",
    "count": 6,
-   "rule": "shore at Dapa, General Luna, Del Carmen, and three Pacific-facing points off V07, V04 and the north tip. TG-V07, TG-V04 and TG-North are drawn inland (16, 25 and 88 m on PangeAI elevation) and must move to the waterline"
+   "rule": "shore at Dapa, General Luna, Del Carmen, and three Pacific-facing points off V07, V04 and the north tip. TG-V07, TG-V04 and TG-North were drawn inland and were moved to the nearest island-edge grid cell (warning_resite_v1.json); TG-North still reads 12 m and needs a site visit"
   },
   {
    "kind": "slope_station",
    "count": 14,
-   "rule": "nearest ground steeper than 16 degrees within 1.5 km of each village, up to 2 per village; none near V02 and V04. 13 of 14 points are 16 degrees or steeper on PangeAI's slope layer; all 14 are in PangeAI's landslide zone"
+   "rule": "nearest ground steeper than 16 degrees within 1.5 km of each village, up to 2 per village; none near V02 and V04. all 14 points are 16 degrees or steeper on PangeAI's slope layer after LS-V01-2 was moved; all 14 are in PangeAI's landslide zone"
   },
   {
    "kind": "smoke_camera",
@@ -1218,7 +1238,7 @@
  "pangeai_receipts": {
   "siren hosts, shelters and village towers: outside coastal flood, river flood, landslide and wildfire zones": "shelter_hazard_check_v1.csv (read_sites 4e41c9a0d0f8d6bf, 24ff3e29285eac03, 4926457496d7c83c, f62846deab503b73, bfbed2e446e06c34)",
   "day-use towers D01-D04: outside flood and landslide zones, inside wildfire zone": "read_sites b9cda6697c1ddf39",
-  "sensor sites (32 points, per-point flags in warning_sensor_check_v1.csv)": "read_sites 5ae5236b36a8a0f1, 1259033e4722ddee, 7f4a28b8fda0b4d7"
+  "sensor sites (32 points, per-point flags in warning_sensor_check_v1.csv)": "read_sites 5ae5236b36a8a0f1, 1259033e4722ddee, 7f4a28b8fda0b4d7; re-sited points 2b3b10a6c6119be9"
  },
  "siren_reach": {
   "reach_km_assumed": 1.0,
