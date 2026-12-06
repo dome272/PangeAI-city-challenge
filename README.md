@@ -14,7 +14,7 @@ Nobody sleeps within 300 m of the coast any more. The coast becomes mangrove and
 ![Siargao before and after](docs/siargao_plan_v1.png)
 
 ## For judges
-Team: **miau**. PangeAI organization: **Dome's Organization**, id `ubdi2Bz3M7p3m8RbeDxPizAvW02422iV` (from PangeAI get_organization). GitHub: `dome272`. Data version 2026-12-02b.
+Team: **miau** (Annabell Sawyer and Dominic Rampas). PangeAI organization: **Dome's Organization**, id `ubdi2Bz3M7p3m8RbeDxPizAvW02422iV` (from PangeAI get_organization). GitHub: `dome272`. Data version 2026-12-02b.
 
 | What | PangeAI ref | GeoJSON in this repo |
 |---|---|---|
