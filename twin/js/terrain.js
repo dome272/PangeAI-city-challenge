@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { G } from './geo.js';
 import { b64bytes } from './loader.js';
+import { ALARM, ALARM_PARS } from './alarmfx.js';
 
 export const SUN = new THREE.Vector3(0.554, 0.819, -0.149).normalize();   // east-north-east, 55 degrees up (as in the image)
 export const FOG = new THREE.Color(0.74, 0.86, 0.95);
@@ -52,6 +53,7 @@ uniform float hQuake, hLiq, hSlide, hFire, hFlood, hHeat, uPop, uGeoMix, uBelt, 
 varying vec3 vW;
 varying vec3 vN;
 ${NOISE}
+${ALARM_PARS}
 vec3 heatRamp(float t) {
   vec3 a = vec3(1.0, 0.82, 0.25), b = vec3(1.0, 0.38, 0.05), c = vec3(0.72, 0.02, 0.02);
   return t < 0.5 ? mix(a, b, t * 2.0) : mix(b, c, t * 2.0 - 2.0 + 1.0);
@@ -144,6 +146,9 @@ void main() {
   col = mix(col, vec3(1.0), uBound * bl * 0.85 * inGrid);
   col = mix(col, vec3(1.0, 0.55, 0.2), uVill * villEdge * 0.9);
 
+  // alarm drill of the warning system: rings from sirens, seismic stations and tide gauges (land only)
+  col = mix(col, alarmRings(col, vW.xz), land);
+
   float fog = 1.0 - exp(-uFogD * dist);
   col = mix(col, uFog, fog);
   gl_FragColor = vec4(col, 1.0);
@@ -202,6 +207,7 @@ export function buildTerrain(data, gridTex) {
     uPlanMix: { value: 0 }, uCover: { value: 0 }, uTime: { value: 0 }, uFogD: { value: FOG_DENSITY }, uEx: { value: G.EX },
     hQuake: { value: 0 }, hLiq: { value: 0 }, hSlide: { value: 0 }, hFire: { value: 0 }, hFlood: { value: 0 }, hHeat: { value: 0 },
     uPop: { value: 0 }, uGeoMix: { value: 0 }, uBelt: { value: 0 }, uVill: { value: 0 }, uBound: { value: 0 }, uDim: { value: 0 },
+    ...ALARM,
   };
   const material = new THREE.ShaderMaterial({ uniforms, vertexShader: VERT, fragmentShader: FRAG });
 

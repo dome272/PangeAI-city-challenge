@@ -6,6 +6,7 @@ import { buildForest } from './forest.js';
 import { buildVillages, refugeTower } from './village.js';
 import { buildRoads } from './roads.js';
 import { buildToday } from './today.js';
+import { buildWarning } from './warn.js';
 import { initUI } from './ui.js';
 import { initTour } from './tour.js';
 
@@ -61,6 +62,11 @@ export async function initWorld(app) {
   }
   for (const m of [new THREE.Mesh(b.build(), villages.material), new THREE.Mesh(glow.build(), villages.materialGlow)]) { m.matrixAutoUpdate = false; app.plan.add(m); }
 
+  // redesign: the early warning system, on top of the shelters and towers above (shown when its layer is on)
+  const warn = app.warn = buildWarning(app, villages);
+  app.plan.add(warn.group);
+  app.picks.push(...warn.picks); app.labels.push(...warn.labels);
+
   // today: the buildings that stand now
   const standing = { value: 1 };
   const today = app.today = buildToday(app, standing);
@@ -106,5 +112,6 @@ export async function initWorld(app) {
     if (mix !== target) { mix += Math.sign(target - mix) * Math.min(Math.abs(target - mix), dt / 3.2); apply(); }
     villages.update(app.camera);
     app.forest.update(app.camera);
+    warn.update(dt);
   });
 }

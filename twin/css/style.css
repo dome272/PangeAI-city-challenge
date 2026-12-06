@@ -63,7 +63,12 @@ input:focus-visible + .sw { outline: 2px solid #fff; outline-offset: 2px; }
 .btn { border: 1px solid var(--line); background: rgba(255, 255, 255, .07); border-radius: 8px; padding: 5px 10px; cursor: pointer; }
 .btn:hover { background: rgba(255, 255, 255, .15); }
 .btn.primary { background: linear-gradient(180deg, #2dd4bf, #14b8a6); color: #05262a; border-color: transparent; font-weight: 700; }
-.colhead { display: grid; grid-template-columns: 1fr auto; color: var(--mute); font-size: 11px; padding: 0 26px 2px 54px; }
+.colhead { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 3px 6px; color: var(--mute); font-size: 11px; padding: 0 0 3px 0; }
+.unit { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.unit button { border: 0; background: transparent; color: var(--mute); padding: 1px 6px; font-size: 11px; cursor: pointer; }
+.unit button.on { background: rgba(94, 234, 212, .24); color: var(--ink); font-weight: 600; }
+.unit button:not(.on):hover { background: rgba(255, 255, 255, .1); color: var(--ink); }
+.fine i { font: italic 700 11px Georgia, serif; }
 
 #right { position: absolute; right: 14px; top: 12px; width: 372px; max-height: calc(100% - 96px); overflow: auto; }
 .card { padding: 12px 14px 12px; }
@@ -74,6 +79,7 @@ input:focus-visible + .sw { outline: 2px solid #fff; outline-offset: 2px; }
 .x { border: 0; background: rgba(255, 255, 255, .08); width: 26px; height: 26px; border-radius: 50%; cursor: pointer; font-size: 16px; line-height: 1; flex: none; }
 .x:hover { background: rgba(255, 255, 255, .2); }
 .rows h3 { margin: 10px 0 3px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.rows h3 .chip { text-transform: none; letter-spacing: 0; }
 .row { display: grid; grid-template-columns: 40% 1fr; gap: 2px 10px; padding: 4px 0; border-top: 1px solid rgba(255, 255, 255, .07); }
 .row .k { color: var(--mute); }
 .row .v { font-variant-numeric: tabular-nums; }
@@ -87,6 +93,27 @@ table.cmp td { padding: 4px; border-top: 1px solid rgba(255, 255, 255, .07); }
 .vlist { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 6px; }
 .vlist button { text-align: left; padding: 5px 8px; }
 .vlist button small { display: block; color: var(--mute); font-size: 11px; }
+.swap { font-size: 11px; text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: auto; }
+.card > .btns { margin: 4px 0 2px; }
+details.more { margin-top: 8px; border-top: 1px solid rgba(255, 255, 255, .12); padding-top: 6px; }
+details.more summary { cursor: pointer; font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); padding: 2px 0; }
+details.more summary:hover { color: var(--ink); }
+details.more summary .chip { text-transform: none; letter-spacing: 0; vertical-align: 1px; }
+.lvl { display: inline-block; min-width: 44px; margin: 1px 3px 1px 0; font-size: 10.5px; line-height: 15px; border-radius: 4px; padding: 0 4px; text-align: center; color: #1c1917; font-weight: 700; }
+.lvl-y { background: #fde047; } .lvl-o { background: #fb923c; } .lvl-r { background: #f87171; }
+
+/* early warning system: pin symbols, alarm drill */
+img.pin { width: 15px; height: 15px; vertical-align: -3px; margin-right: 4px; }
+.swatches.pins span { gap: 0; }
+.drill { margin: 6px 0 4px; padding: 7px 10px; border-radius: 8px; background: rgba(239, 68, 68, .13); border: 1px solid rgba(248, 113, 113, .45); }
+.drillhead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+#drillclock { font-variant-numeric: tabular-nums; font-weight: 700; color: #fecaca; font-size: 14px; }
+.drill ol { list-style: none; margin: 5px 0 4px; padding: 0; }
+.drill li { display: grid; grid-template-columns: 44px 1fr; gap: 8px; padding: 1px 0; color: #8fa3ad; }
+.drill li span { font-variant-numeric: tabular-nums; text-align: right; }
+.drill li.done { color: #d6e2e8; }
+.drill li.now { color: #fff; font-weight: 600; }
+.drill li.now span { color: #fca5a5; }
 
 /* receipt chips */
 .chip { display: inline-flex; align-items: center; gap: 4px; border-radius: 20px; padding: 0 7px; font-size: 10.5px; line-height: 17px; border: 1px solid; background: transparent; cursor: pointer; text-decoration: none; white-space: nowrap; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
@@ -147,6 +174,11 @@ table.log tr.hit td { background: rgba(125, 211, 252, .16); }
 .lab-place b { background: rgba(8, 20, 28, .55); font-weight: 500; }
 .lab-raised b { background: rgba(185, 28, 28, .9); } .lab-under b { background: rgba(11, 42, 91, .92); } .lab-tower b { background: rgba(217, 119, 6, .92); }
 .lab::after { content: ""; display: block; width: 1px; height: 14px; margin: 0 auto; background: rgba(255, 255, 255, .7); }
+.lab-warn { margin-top: -13px; }
+.lab-warn::after { display: none; }
+.lab-warn b { font-size: 11px; font-weight: 600; background: rgba(8, 20, 28, .82); }
+.w-seismic b { border-color: #a855f7; } .w-tide_gauge b { border-color: #3b82f6; } .w-slope_station b { border-color: #c2713a; } .w-smoke_camera b { border-color: #fb923c; }
+.w-weather_station b { border-color: #2dd4bf; } .w-control_centre b, .w-backup_centre b { border-color: #fff; } .w-radio_mast b { border-color: #fde68a; }
 
 @media (max-width: 1180px) { #right { width: 320px; } #left { width: 290px; } #legend { left: 14px; bottom: 70px; max-width: 420px; } #compass { right: 346px; } }
 @media (max-width: 860px) { .brand p { display: none; } #right { top: auto; bottom: 70px; max-height: 42%; left: 14px; width: auto; } #left { max-height: 38%; } #compass { display: none; } }

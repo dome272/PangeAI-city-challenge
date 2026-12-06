@@ -6,13 +6,15 @@ import * as THREE from 'three';
 import { G, Y, heightAt, s2ll, pixelAt } from './geo.js';
 import { COVER } from './terrain.js';
 import { Ribbons, nearer, rgb } from './geom.js';
+import { WKIND, pinIcon } from './warn.js';
 
 const REPO = 'https://github.com/dome272/pangeai-city-challenge/blob/main/';
 const num = (v, d = 0) => Number(v).toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d });
 const pg = (tool, id) => `<button class="chip pg" data-call="${id}" title="PangeAI tool call. Click to find it in the receipts.">${tool} ${id}</button>`;
-function chips(text) {          // "read_sites a..., b..." -> one chip per call_id
+let TOOL = {};                  // call_id -> tool, from the two call logs
+function chips(text) {          // "read_sites a..., b..." -> one chip per call_id; the tool name comes from the call logs
   let tool = '';
-  return [...String(text).matchAll(/(?:([a-z_]+)\s+)?([0-9a-f]{16})/g)].map((m) => { if (m[1]) tool = m[1]; return pg(tool, m[2]); }).join(' ');
+  return [...String(text).matchAll(/(?:([a-z_]+)\s+)?([0-9a-f]{16})/g)].map((m) => { tool = TOOL[m[2]] || m[1] || tool; return pg(tool, m[2]); }).join(' ');
 }
 const own = (doc, label = 'own estimate') => `<a class="chip own" href="${REPO}${doc}" target="_blank" rel="noopener" title="Own estimate, not a PangeAI number. Opens the method.">${label}</a>`;
 const outside = (label, href) => `<a class="chip out" href="${href}" target="_blank" rel="noopener" title="Outside source, cited">${label}</a>`;
@@ -20,14 +22,27 @@ const open = (label) => `<span class="chip open" title="Open data used directly 
 const DRAW = '<span class="chip draw" title="A choice made for the drawing. Not a plan number.">illustration</span>';
 const GRID = pg('export_grid', '57c7b1a4a9f46a7e');
 const short = (s) => String(s).replace(/^about /, '~').split(' (')[0];
+const cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
+const secs = (s) => (s < 60 ? `${s} s` : `${Math.round(s / 60)} min`);
 
 export function initUI(app) {
   const T = app.data.twin, F = T.facts, U = app.terrain.uniforms, VIL = app.data.villages.villages;
   const ui = document.getElementById('ui'), state = app.state;
+  TOOL = Object.fromEntries(T.call_log.map((c) => [c.call_id, c.tool]));
   const today = Object.fromEntries(T.today_rows.map((r) => [r.hazard.split(' (')[0], r.residents]));
   const planned = Object.fromEntries(T.exposure.map((r) => [r.hazard, r.plan]));
   const CHECK = pg('check_city', 'a6a427881d498520'), SITES = pg('read_sites', 'ec96b4cb49fe466a'), RULES = pg('list_layers', 'a453cb4bd9b84973');
   const flood = T.coast_levels, tide = Math.max(...Object.values(flood.storm_tide_rp1000_m)), floodLevel = tide + flood.sea_level_2100_m;
+  // tower sizes, buildings in the zones and the early warning system: all read from the plan files
+  const Z = T.tower_sizes, TSIZE = own('data/siargao/refuge_towers_v1.md', 'own estimate');
+  const FDMA = outside('Japan FDMA 2013, via NOAA/NWS', (Z.standard.match(/https?:\/\/\S+/) || [`${REPO}data/siargao/refuge_towers_v1.md`])[0]);
+  const BR = T.built_receipts, BTODAY = chips(BR.today), BPLAN = `${chips(BR.plan)} ${own(BR.method, 'own arithmetic')}`;
+  const BKEY = { quake: 'quake', liq: 'liquefaction', slide: 'landslide', fire: 'wildfire', flood: 'flood_coast', heat: 'heat' };
+  const W = T.warning, WQ = W.quotes, WR = W.siren_reach, WDOC = 'data/siargao/warning_system_v1.md';
+  const WOWN = own(WDOC, 'own design'), WEST = own(WDOC, 'own estimate'), WSENS = chips(W.receipt_ids.sensors);
+  const LT = W.lead_local_tsunami, PHIV = outside(LT.source, LT.url);
+  const wsrc = (r) => (r.url ? outside(r.source.split(';')[0], r.url) : own(WDOC, r.source)) + (r.url_curve ? outside(r.source.split(' from ')[1] || 'curve', r.url_curve) : '');
+  state.unit = app.params.get('u') === 'built' ? 'built' : 'res';        // what the hazard rows count: residents or buildings
 
   const HAZ = [
     { id: 'quake', u: 'hQuake', name: 'Earthquake', color: '#ff3d97', rule: 'quake_pga', today: today['Quake shaking'], plan: `${num(T.stats.residents_2025)} (whole island)`, planSrc: GRID,
@@ -47,6 +62,7 @@ export function initUI(app) {
       fact: `Up to ${Math.round(T.stats.hot_days_max)} days a year above 35 C in the grid.`, factSrc: GRID,
       answer: 'Island-wide by mid-century. The count goes up for the same data-gap reason as liquefaction. Answer: 70% canopy kept in every village, rooftop solar with batteries for cooling, shelters as cool rooms.' },
   ];
+  for (const h of HAZ) h.built = T.exposure_built[BKEY[h.id]];
   const LAYERS = [
     { id: 'labels', name: 'Labels', on: true },
     { id: 'vill', name: 'Village sites', u: 'uVill' },
@@ -55,6 +71,7 @@ export function initUI(app) {
     { id: 'pop', name: 'Residents 2025, 100 m grid', u: 'uPop' },
     { id: 'cover', name: 'Land cover, 10 m', u: 'uCover' },
     { id: 'reach', name: 'Tsunami refuge within a 400 m walk' },
+    { id: 'warn', name: 'Warning system: sensors, sirens, lights' },
     { id: 'geo', name: 'Rock type, for shelter siting only', u: 'uGeoMix' },
   ];
 
@@ -69,13 +86,14 @@ export function initUI(app) {
     <div class="panel" id="left">
       <section>
         <h2>Worst-case hazards <span>${RULES}</span></h2>
-        <div class="colhead"><span></span><span>residents in zone: today → redesign</span></div>
+        <div class="colhead"><span class="unit" role="group" aria-label="What the rows count"><button data-unit="res">residents</button><button data-unit="built">buildings, ha</button></span><span>in zone: today → redesign</span></div>
         ${HAZ.map((h) => { const r = T.layer_rules[h.rule]; return `<div class="hzrow"><label class="hz" data-h="${h.id}"><input type="checkbox"><span class="sw"></span><span class="dot" style="background:${h.color}"></span><span>${h.name}</span>
-          <span class="nums"><b>${short(h.today)}</b> → <b class="${/worse/.test(h.plan) ? 'bad' : short(h.plan) === '0' ? 'good' : ''}">${short(h.plan)}</b></span></label><button class="info" data-info="${h.id}" title="What this layer shows and how the design answers it" aria-expanded="false">i</button></div>
+          <span class="nums"></span></label><button class="info" data-info="${h.id}" title="What this layer shows and how the design answers it" aria-expanded="false">i</button></div>
           <div class="hzinfo" id="info-${h.id}"><p><em>${r.title}.</em> Worst case: ${r.worst_case}. In the zone if: ${r.in_zone_rule}. Data: ${r.licence}. ${RULES}</p>
-          ${h.fact ? `<p>${h.fact} ${h.factSrc}</p>` : ''}<p><em>Redesign:</em> ${h.plan} residents in the zone ${h.planSrc}. ${h.answer}</p></div>`; }).join('')}
+          ${h.fact ? `<p>${h.fact} ${h.factSrc}</p>` : ''}<p><em>Redesign:</em> ${h.plan} residents in the zone ${h.planSrc}. ${h.answer}</p>
+          <p><em>Buildings:</em> ${num(h.built.today_m2)} m² of building footprint in the zone today ${BTODAY}, ${num(h.built.plan_m2)} m² in the redesign ${BPLAN}.</p></div>`; }).join('')}
         <div class="btns"><button class="btn primary" id="all-on">All worst cases on</button><button class="btn" id="all-off">Clear</button></div>
-        <p class="fine">Today: ${CHECK}. Redesign: residents × zone share of each village site, residents spread evenly, ${SITES}.</p>
+        <p class="fine" id="unitnote"></p>
       </section>
       <section>
         <h2>Map layers</h2>
@@ -124,6 +142,7 @@ export function initUI(app) {
     targets.flood = state.hazards.has('flood') ? 1 : 0;
     if (state.layers.has('reach') && !reach) buildReach();
     if (reach) reach.visible = state.layers.has('reach') && state.scenario === 'plan';
+    app.warn.setOn(state.layers.has('warn') && state.scenario === 'plan');
     for (const b of $('scenario').children) b.classList.toggle('on', b.dataset.s === state.scenario);
     legend();
   }
@@ -132,7 +151,27 @@ export function initUI(app) {
   app.onState = () => { sync(); overview(); };
   state.layers.add('labels');
   ui.querySelectorAll('.hz input').forEach((el) => el.addEventListener('change', () => app.setHazard(el.closest('.hz').dataset.h, el.checked)));
-  ui.querySelectorAll('.ly input').forEach((el) => el.addEventListener('change', () => app.setLayer(el.closest('.ly').dataset.l, el.checked)));
+  ui.querySelectorAll('.ly input').forEach((el) => el.addEventListener('change', () => {
+    const id = el.closest('.ly').dataset.l;
+    if (id === 'warn' && el.checked) warnOn(); else app.setLayer(id, el.checked);        // the warning system belongs to the redesign
+  }));
+  function warnOn() { state.layers.add('warn'); if (state.scenario !== 'plan') app.setScenario('plan'); else sync(); }
+
+  // the hazard rows count residents or buildings in the zone
+  function renderNums() {
+    const built = state.unit === 'built';
+    for (const h of HAZ) {
+      const el = ui.querySelector(`.hz[data-h="${h.id}"] .nums`), b = h.built;
+      if (built) { el.title = `${num(b.today_m2)} m² → ${num(b.plan_m2)} m² of building footprint`; el.innerHTML = `<b>${num(b.today_m2 / 1e4, 1)}</b> → <b class="${b.plan_m2 === 0 ? 'good' : b.plan_m2 > b.today_m2 ? 'bad' : ''}">${b.plan_m2 === 0 ? '0' : num(b.plan_m2 / 1e4, 1)}</b>`; }
+      else { el.title = ''; el.innerHTML = `<b>${short(h.today)}</b> → <b class="${/worse/.test(h.plan) ? 'bad' : short(h.plan) === '0' ? 'good' : ''}">${short(h.plan)}</b>`; }
+    }
+    ui.querySelectorAll('.unit button').forEach((b) => b.classList.toggle('on', b.dataset.unit === state.unit));
+    $('unitnote').innerHTML = built
+      ? `Building footprint in hectares (1 ha = 10,000 m²); exact m² under each <i>i</i>. Today: ${BTODAY}. Redesign: the same footprint rebuilt in the villages, each village's share × its zone share, ${BPLAN}.`
+      : `Today: ${CHECK}. Redesign: residents × zone share of each village site, residents spread evenly, ${SITES}.`;
+  }
+  function setUnit(u) { state.unit = u === 'built' ? 'built' : 'res'; renderNums(); if (!selected) overview(); }
+  ui.querySelectorAll('.unit button').forEach((b) => b.addEventListener('click', () => setUnit(b.dataset.unit)));
   ui.querySelectorAll('.info').forEach((b) => b.addEventListener('click', () => {
     const el = $(`info-${b.dataset.info}`), on = !el.classList.contains('on');
     ui.querySelectorAll('.hzinfo.on').forEach((x) => x.classList.remove('on'));
@@ -143,8 +182,29 @@ export function initUI(app) {
   $('all-off').onclick = () => { state.hazards.clear(); sync(); };
   for (const b of $('scenario').children) b.onclick = () => app.setScenario(b.dataset.s);
 
+  // the warning system's legend holds its switch for the alarm drill; while the drill plays it lists the timeline
+  const WORDER = ['seismic', 'tide_gauge', 'slope_station', 'smoke_camera', 'weather_station', 'siren', 'control_centre', 'backup_centre', 'radio_mast'];
+  const pinImg = (k) => `<img class="pin" src="${pinIcon(k)}" alt="">`;
+  const clockText = (s) => `T + ${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  function warnLegend() {
+    const d = app.warn.drill, live = d.step >= 0;
+    const title = `<b>Early warning system</b> ${WOWN}`, head = `${title}<div class="swatches pins">${WORDER.map((k) => `<span>${pinImg(k)}${W.counts[k] > 1 ? `${W.counts[k]} ` : ''}${WKIND[k].many}</span>`).join('')}</div>`;
+    if (state.scenario !== 'plan') return `<div class="lg">${head}<p>It belongs to the redesign. Switch to <em>Redesign</em> at the top to see it.</p></div>`;
+    const stop = '<div class="btns"><button class="btn primary" data-act="drill">■ Stop the drill</button><button class="btn" data-act="warncard">How it works</button></div>';
+    // while the drill plays the legend shows only the timeline, so it stays small
+    const drill = live ? `<div class="drill"><div class="drillhead"><b>Tsunami alarm drill</b><span id="drillclock">${clockText(d.clock)}</span></div>
+      <ol>${d.timeline.map(([t, text], i) => `<li class="${i < d.step ? 'done' : i === d.step ? 'now' : ''}"><span>${secs(t)}</span>${cap(text)}</li>`).join('')}</ol>
+      <p>Timings after the rupture: the plan's ${WEST}. The ${LT.lead_time} window: ${PHIV}. Played faster than real time ${DRAW}</p></div>` : '';
+    if (live) return `<div class="lg">${title}${drill}${stop}</div>`;
+    return `<div class="lg">${head}
+      <p>The island's own design, not a PangeAI output. Every sensor point was checked with PangeAI ${WSENS}. Device shapes, rings and light pulses are drawn ${DRAW}</p>
+      <div class="btns"><button class="btn primary" data-act="drill">▶ Tsunami alarm drill</button><button class="btn" data-act="warncard">How it works</button></div></div>`;
+  }
+  app.onDrill = () => legend();
+
   function legend() {
     const parts = [];
+    if (state.layers.has('warn')) parts.push(warnLegend());
     if (state.hazards.has('flood')) parts.push(`<div class="lg"><b>Coastal flood</b><p>${HAZ[4].fact} ${HAZ[4].factSrc} The coloured zone is PangeAI's own ${GRID}.</p></div>`);
     if (state.layers.has('pop')) parts.push(`<div class="lg"><b>Residents 2025</b><div class="swatches"><span><i style="background:#ffd933"></i>few</span><span><i style="background:#ff1a80"></i>many per 100 m cell</span></div><p>PangeAI population grid ${GRID}</p></div>`);
     if (state.layers.has('cover')) parts.push(`<div class="lg"><b>Land cover${state.scenario === 'plan' ? ', redesign' : ' today'}</b><div class="swatches">${COVER.slice(1, state.scenario === 'plan' ? 13 : 9).map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('')}</div>
@@ -158,12 +218,18 @@ export function initUI(app) {
     $('legend').classList.toggle('on', parts.length > 0);
   }
   const fact = (name) => { const f = T.replant_facts.find((x) => x.fact === name); return f ? `${f.value} ${chips(f.receipt)}` : ''; };
+  $('legend').addEventListener('click', (e) => {
+    const t = e.target.closest('[data-act]');
+    if (!t) return;
+    if (t.dataset.act === 'drill') { const d = app.warn.drill; if (d.step >= 0) d.stop(); else d.start(); }
+    else if (t.dataset.act === 'warncard') showWarning();
+  });
 
   // ------------------------------------------------------------------------------------------------- info cards
   let selected = null;
   const cardEl = $('card');
-  function card({ kicker, title, sub, rows = [], notes = [], extra = '', closable = true }) {
-    cardEl.innerHTML = `<div class="card-head"><div><div class="kicker">${kicker}</div><h2>${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}</div>${closable ? '<button class="x" data-act="close" title="Back to the overview">×</button>' : ''}</div>
+  function card({ kicker, title, sub, lead = '', rows = [], notes = [], extra = '', closable = true }) {
+    cardEl.innerHTML = `<div class="card-head"><div><div class="kicker">${kicker}</div><h2>${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}</div>${closable ? '<button class="x" data-act="close" title="Back to the overview">×</button>' : ''}</div>${lead}
       <div class="rows">${rows.map((r) => r.head ? `<h3>${r.head} ${r.src || ''}</h3>` : `<div class="row"><div class="k">${r.k}</div><div class="v">${r.v}</div>${r.src ? `<div class="s">${r.src}</div>` : ''}</div>`).join('')}</div>
       ${notes.map((n) => `<p class="note${n.startsWith('!') ? ' honest' : ''}">${n.replace(/^!/, '')}</p>`).join('')}${extra}`;
     $('right').scrollTop = 0;
@@ -179,6 +245,23 @@ export function initUI(app) {
       { k: 'Surface elevation', v: `${h.surface_elevation_m} m, trees included` }];
   }
   const vbtn = () => `<div class="vlist">${VIL.map((v) => `<button class="btn" data-go="${v.id}">${v.id}<small>${num(v.residents)} residents</small></button>`).join('')}</div>`;
+  // residents or buildings in each hazard zone, for the overview cards
+  function zoneRows(planOn) {
+    const swap = (u, label) => `<a href="#" class="swap" data-unit="${u}">${label}</a>`;
+    if (state.unit === 'built') return [
+      { head: `Building footprint in each hazard zone${planOn ? '' : ' today'}, m²`, src: `${BTODAY}${planOn ? ` ${BPLAN}` : ''} ${swap('res', 'show residents')}` },
+      ...HAZ.map((h) => ({ k: h.name, v: planOn ? `${num(h.built.today_m2)} → <b class="${h.built.plan_m2 === 0 ? 'ok' : h.built.plan_m2 > h.built.today_m2 ? 'warn' : ''}">${num(h.built.plan_m2)}</b>` : num(h.built.today_m2) })),
+      ...(planOn ? [{ k: 'How it is counted', v: 'The same footprint as today is rebuilt in the villages, shared out by residents. In the zone: each village\'s footprint × its zone share', src: own(BR.doc, 'plan table') }] : []),
+    ];
+    return planOn ? [
+      { head: 'Residents in each hazard zone', src: `${CHECK} ${SITES} ${swap('built', 'show buildings')}` },
+      ...HAZ.map((h) => ({ k: h.name, v: `${short(h.today)} → <b class="${/worse/.test(h.plan) ? 'warn' : short(h.plan) === '0' ? 'ok' : ''}">${h.plan}</b>` })),
+    ] : [
+      { head: 'Residents in each hazard zone today', src: `${CHECK} ${swap('built', 'show buildings')}` },
+      ...T.today_rows.map((r) => ({ k: r.hazard, v: r.residents })),
+    ];
+  }
+  const sirenRow = (id) => { const sr = app.warn.byHost[id]; return sr ? [{ k: 'Siren', v: `${sr.id}: ${sr.rule.replace(' on an existing plan structure', '')}. <a href="#" data-act="warn">Warning system</a>`, src: WOWN }] : []; };
 
   function overview() {
     selected = null; marker.visible = false;
@@ -187,13 +270,13 @@ export function initUI(app) {
       card({ closable: false, kicker: 'Redesign', title: 'Nine villages on the safest ground there is',
         sub: 'Everyone moves inland, out of every hazard that siting can avoid. The ones it cannot avoid are built for and stated openly.',
         rows: [
-          { head: 'Residents in each hazard zone', src: `${CHECK} ${SITES}` },
-          ...HAZ.map((h) => ({ k: h.name, v: `${short(h.today)} → <b class="${/worse/.test(h.plan) ? 'warn' : short(h.plan) === '0' ? 'ok' : ''}">${h.plan}</b>` })),
+          ...zoneRows(true),
           { head: 'What is drawn' },
           { k: 'Villages', v: `${VIL.length} sites, ${num(T.summary.village_km2, 1)} km², ${num(T.stats.residents_2025)} residents`, src: pg('save_shapes', '201072734ffd30c2') + SITES },
           { k: 'Homes', v: `${num(T.homes.homes_total)} terraced homes, solar on every roof`, src: DRAW + own('data/siargao/quake_liquefaction_design_v1.md', 'house standard') },
           { k: 'Shelters', v: `${F.shelters_total}; ${F.shelters_within_1km_pct}% of residents within 1 km; ${F.shelters_floor_m2} m² of floor`, src: own('data/siargao/shelters_v3.md') + pg('save_shapes', 'fd650763e8ee2035') },
-          { k: 'Refuge towers', v: `${towers} in villages, ${day} at day-use places on the coast`, src: own('data/siargao/refuge_towers_v1.md') },
+          { k: 'Refuge towers', v: `${towers} in villages, sized for ${num(Z.towers_residents)} residents with ${num(Z.towers_total_deck_m2)} m² of deck; ${day} at day-use places on the coast`, src: own('data/siargao/refuge_towers_v1.md') + FDMA },
+          { k: 'Warning system', v: `${W.sensors_total} sensors, ${W.counts.siren} sirens, a warning centre with a mirror copy. <a href="#" data-act="warn">Show it</a>`, src: WOWN },
           { k: 'Plan roads', v: `${num(net.km, 1)} km, of which ${num(net.km_viaduct, 1)} km lifted over the landslide zone`, src: own('analysis/twin/s03_roads.py', 'own measurement') + pg('export_features', 'a3e37f561ab2d820') + GRID },
           { k: 'Power', v: `${T.microgrid_total.solar_mwp} MWp rooftop solar, ${T.microgrid_total.battery_mwh} MWh batteries, one microgrid per village`, src: own('data/siargao/solar_microgrid_v1.md') },
           { k: 'Replanting', v: `${F.replant_ha} ha of vacated land; green land ${F.green_net}`, src: own('data/siargao/replanting_plan.md') },
@@ -206,8 +289,7 @@ export function initUI(app) {
       card({ closable: false, kicker: 'Today, 2025', title: 'Siargao Island',
         sub: `${num(T.stats.residents_2025)} residents. City boundary: ${T.call_log.find((c) => c.call_id === 'fadf453fe5ba136b').result}.`,
         rows: [
-          { head: 'Residents in each hazard zone today', src: CHECK },
-          ...T.today_rows.map((r) => ({ k: r.hazard, v: r.residents })),
+          ...zoneRows(false),
           { head: 'What is drawn' },
           { k: 'Terrain', v: `Copernicus DEM GLO-30, 30 m posts, true scale. Matches PangeAI's elevation layer (r = ${T.checks.elevation.correlation.toFixed(3)} on ${num(T.checks.elevation.cells)} cells)`, src: open('Copernicus DEM') + pg('list_layers', 'e247144ad1074cb9') + GRID },
           { k: 'Image', v: 'Sentinel-2, 10 August 2019, 10 m', src: chips('find_scenes 9ff371b1202970ca, 0d8993bc7c2ebf17') },
@@ -258,7 +340,9 @@ export function initUI(app) {
         ] : [
           { k: 'Building', v: `${T.homes.shelter_storeys} storeys on piles, ${num(s.footprint_m2)} m² footprint, open underneath`, src: DRAW },
           { k: 'Tsunami', v: 'The roof is a refuge deck above 20 m elevation', src: own('data/siargao/tsunami_v1.md', 'design rule') },
+          ...(s.refuge_people ? [{ k: 'Refuge deck', v: `Sized for ${num(s.refuge_people)} people, the exposed residents with no nearer refuge: ${num(s.refuge_deck_m2)} m² at 1 m² a person. The roof as drawn has ${num(s.footprint_m2)} m²`, src: TSIZE + FDMA + DRAW }] : []),
         ]),
+        ...sirenRow(s.id),
         ...pointCheck(s.id),
       ],
       notes: ['The point is inside the liquefaction zone like the rest of the island, so the shelter stands on deep piles or in rock.'] });
@@ -268,10 +352,17 @@ export function initUI(app) {
     const t = p.data, day = p.kind === 'daytower', D = own('data/siargao/refuge_towers_v1.md');
     card({ kicker: day ? 'Day-use refuge tower on the coast' : 'Tsunami refuge tower', title: day ? `${t.id}, ${t.place}` : t.id, sub: day ? 'For visitors and workers. Nobody sleeps here.' : `In ${p.village}`,
       rows: [
-        { k: 'Deck above ground', v: `${t.deck_above_ground_m} m`, src: D },
+        ...(day ? [{ k: 'Capacity', v: 'Not sized: there is no visitor count in the data', src: D }] : t.people ? [
+          { k: 'Sized for', v: `${num(t.people)} people: the exposed residents with no nearer refuge`, src: TSIZE },
+          { k: 'Deck area', v: `${num(t.deck_m2)} m², at least 1 m² a person`, src: TSIZE + FDMA },
+          { k: 'Farthest resident', v: `${t.farthest_km} km`, src: TSIZE },
+          { k: 'As drawn', v: t.decks > 1 ? `${t.decks} round decks, one above the other, each ${Math.round(t.deck_r * 2)} m across` : `One round deck, ${Math.round(t.deck_r * 2)} m across`, src: DRAW },
+        ] : []),
+        { k: !day && t.decks > 1 ? 'Lowest deck above ground' : 'Deck above ground', v: `${t.deck_above_ground_m} m`, src: D },
         { k: 'Deck rule', v: F.tower_deck_rule, src: own('data/siargao/refuge_towers_v1.md', 'own design assumption') },
-        ...(day ? [] : [{ k: 'Exposed residents within 400 m', v: num(t.exposed_residents_within_400m), src: D }]),
+        ...(day ? [] : [{ k: 'Exposed residents within 400 m', v: `${num(t.exposed_residents_within_400m)}, counting also those with a nearer refuge`, src: D }]),
         { k: 'Distance to the coast', v: `${t.coast_km} km`, src: D },
+        ...sirenRow(t.id),
         ...pointCheck(t.id),
       ],
       notes: day ? ['!This tower is inside the wildfire zone (built-up land next to vegetation). Ground outside every zone is 0.4 to 1.4 km away, too far for a 10 minute warning, so the tower stays where visitors are and is built non-combustible with a cleared ring.'] :
@@ -338,6 +429,77 @@ export function initUI(app) {
     card({ kicker: 'This spot', title: inside ? 'Ground data' : 'Outside the city boundary', rows, notes: inside ? [] : ['No PangeAI grid cell here: the hazard grid was exported for the city boundary only.'] });
   }
 
+  // ---- the early warning system: one card for the whole system, one for each sensor
+  const det = (title, src, rows) => `<details class="more"><summary>${title} ${src}</summary>${rows.map((r) => `<div class="row"><div class="k">${r.k}</div><div class="v">${r.v}</div>${r.src ? `<div class="s">${r.src}</div>` : ''}</div>`).join('')}</details>`;
+  const levels = (r) => ['yellow', 'orange', 'red'].filter((c) => r[c]).map((c) => `<span class="lvl lvl-${c[0]}">${c}</span> ${r[c]}`).join('<br>');
+  function showWarning() {
+    selected = { kind: 'warning' }; marker.visible = false;
+    const n = W.counts, tb = W.sensor_table, mast = W.points.find((q) => q.kind === 'radio_mast');
+    // villages with no tower and no raised shelter deck for the lights to run to, and what the plan's tsunami check says about them
+    const XR = T.tsunami.exposed_rule;
+    const steady = VIL.filter((v) => !v.towers.length && !v.shelters.some((x) => !x.underground)).map((v) => {
+      const c = T.tsunami.villages[v.id], clear = c && !XR.east_coast.includes(v.id) && c.elev_min_m >= XR.below_m && c.coast_km_min >= XR.coast_km;
+      return clear ? `${v.name} has no tower and no raised shelter deck. Its lowest 100 m cell is at ${c.elev_min_m} m in the surface model and its nearest coast is ${c.coast_km_min} km away, so none of it counts as tsunami-exposed under the plan's rule (below ${XR.below_m} m, or within ${XR.coast_km} km of the coast, or an east-coast village)`
+        : `${v.name} has no tower and no raised shelter deck`;
+    });
+    card({ kicker: 'Redesign', title: 'The island sounds its own alarm', sub: `${WQ.why} ${PHIV}`,
+      lead: `<div class="btns"><button class="btn primary" data-act="drill">▶ Tsunami alarm drill</button><button class="btn" data-act="warnmap">Show it on the map</button></div>`,
+      rows: [
+        { head: `Sense: ${WQ.sensors_heading}`, src: WOWN },
+        ...['seismic', 'tide_gauge', 'slope_station', 'weather_station', 'smoke_camera'].map((k) => ({ k: `${pinImg(k)}${n[k]} ${WKIND[k].many}`, v: `${tb[k].measures}. ${tb[k].placement}` })),
+        { k: 'Power and links', v: WQ.station_power },
+        { k: 'PangeAI check', v: `Every sensor point was read with read_sites. Sensor points were ${WQ.position_note}`, src: WSENS },
+        { head: 'Predict: one warning centre', src: WOWN },
+        { k: `${pinImg('control_centre')}Centre and mirror`, v: `${WQ.centre}.` },
+        { head: `Warn: ${n.siren} sirens, radio, walkway lights`, src: WOWN },
+        { k: `${pinImg('siren')}Sirens`, v: `${WR.sirens_on_shelters} on shelters, ${WR.sirens_on_village_towers} on village refuge towers, ${WR.sirens_on_day_use_towers} on day-use towers. ${WQ.siren_power}`, src: chips(`${W.receipt_ids.hosts} ${W.receipt_ids.day_towers}`) },
+        { k: 'Reach', v: `${WQ.reach_assumption}, the ${WR.sirens_total} sirens reach ${WR.all.village_land_within_reach_pct}% of village land. The farthest village point is ${WR.all.farthest_village_point_km} km from a siren`, src: own('analysis/warning_sirens.py', 'own estimate') },
+        ...(mast ? [{ k: `${pinImg('radio_mast')}Radio`, v: cap(mast.role), src: pg('read_sites', mast.read_sites) }] : []),
+        { k: 'Walkway lights', v: `They ${WQ.walkway} In the twin they run along the drawn lanes to the nearest refuge tower or raised shelter deck of the same village`, src: DRAW },
+        ...(steady.length ? [{ k: 'Lights that stay steady', v: steady.join('. '), src: own('data/siargao/tsunami_check_v1.json', 'own estimate') + own('data/siargao/refuge_towers_v1.md', 'own rule') }] : []),
+      ],
+      notes: [`!${WQ.not_pangeai} It is the island's own design, with its outside sources linked row by row below. ${WQ.open_check}`],
+      extra: det('A local tsunami, second by second', WEST, W.timeline.map(([t, text]) => ({ k: secs(t), v: cap(text) })))
+        + det('Lead times and where people go', '', W.lead_times.map((r) => ({ k: r.hazard, v: `${cap(r.lead_time)}. First warning: ${r.first_warning}. Go to: ${r.go_to}`, src: wsrc(r) })))
+        + det('Trigger levels', '', W.thresholds.map((r) => ({ k: r.hazard, v: levels(r), src: wsrc(r) })))
+        + det('Siren tones, lights and voice', WOWN, W.siren_tones.map((r) => ({ k: r.hazard, v: `${cap(r.tone)}. Light: ${r.light}. Voice: “${r.voice}”` }))) });
+  }
+  const inout = (v) => (v ? '<b>inside</b>' : 'outside');
+  function showSensor(p) {
+    const d = p.data, kind = WKIND[d.kind], centre = d.kind === 'control_centre' || d.kind === 'backup_centre', tb = W.sensor_table[d.kind];
+    const vil = d.village && VIL.find((v) => v.id === d.village), hostHub = d.host && VIL.find((v) => `hub ${v.id}` === d.host), hostPick = d.host && !hostHub && byId(d.host);
+    const where = hostHub ? `At the hub of <a href="#" data-pick="${hostHub.id}">${hostHub.name}</a>` : hostPick ? `At <a href="#" data-pick="${d.host}">${d.host}</a>` : '';
+    const rows = [];
+    if (centre) rows.push({ k: 'Where', v: where, src: WOWN }, { k: 'As drawn', v: 'A flag and a dish on the building it sits in', src: DRAW });
+    else {
+      if (d.instruments || d.role) rows.push({ k: d.role ? 'Role' : 'Instruments', v: cap(d.instruments || d.role), src: WOWN });
+      if (tb) rows.push({ k: 'Measures', v: tb.measures, src: WOWN });
+      rows.push({ k: 'Placement rule', v: cap(tb ? tb.placement : W.sensor_rules[d.kind] || d.rule), src: WOWN });
+      if (where) rows.push({ k: 'Where', v: hostHub ? where : `${where}. ${cap(d.rule)}`, src: DRAW });
+    }
+    if (d.read_sites) {
+      rows.push({ k: 'Position', v: `${d.lat.toFixed(5)} N, ${d.lon.toFixed(5)} E${d.moved_from ? '' : `, ${WQ.position_note}`}`, src: own('data/siargao/warning_sensors_v1.geojson', 'plan file') });
+      if (p.aside > 0.5) rows.push({ k: 'As drawn', v: `${num(p.aside)} m beside this point, to keep clear of a drawn home`, src: DRAW });
+      if (d.moved_from) rows.push({ k: 'Re-sited', v: `Moved ${(d.moved_m / 1000).toFixed(2)} km from where it was first drawn`, src: own('data/siargao/warning_resite_v1.json', 'own re-siting') + pg('read_sites', d.first_read_sites) });
+      rows.push({ head: 'PangeAI check at this point', src: pg('read_sites', d.read_sites) },
+        { k: 'Surface elevation', v: `${d.pangeai_elev_m} m, trees included` }, { k: 'Slope', v: `${d.pangeai_slope_deg} degrees` },
+        { k: 'Landslide zone', v: inout(d.landslide_zone) }, { k: 'Wildfire zone', v: inout(d.wildfire_zone) },
+        { k: 'Coastal flood zone', v: inout(d.flood_coast_zone) }, { k: 'River flood zone', v: inout(d.flood_river_zone) });
+      if (d.outside_boundary) rows.push({ k: 'City boundary', v: 'Just outside it, at the water' });
+    }
+    // what the plan's check says: first the sentence about this very point, then the check of the whole group
+    const check = WQ[`check_${d.kind}`], notes = [];
+    if (check) {
+      const own1 = check.split(/\.\s+(?=[A-Z])/).find((x) => x.includes(d.id));
+      if (own1) notes.push(`!${own1.replace(/\.$/, '')}.`);
+      notes.push(`Plan check of this group: ${check}`);
+    }
+    if (centre) notes.push(`${WQ.centre}.`);
+    notes.push(`Part of the island's own warning system, not a PangeAI output${d.read_sites ? '; only the check of its site is PangeAI\'s' : ''}. ${centre || d.host ? 'Where exactly it stands at its host is an illustration.' : 'The shape of the device is an illustration.'}`);
+    card({ kicker: centre ? 'Early warning system' : kind.name, title: centre ? kind.name : d.id, sub: centre ? `${cap(d.rule)}.` : vil ? `For ${vil.name}` : d.place || '',
+      lead: `<div class="btns"><button class="btn" data-act="warn">${pinImg(d.kind)}The whole warning system</button></div>`, rows, notes });
+  }
+
   // selection marker
   const marker = new THREE.Mesh(new THREE.RingGeometry(0.9, 1, 72).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.95, depthTest: false, side: THREE.DoubleSide }));
   marker.renderOrder = 20; marker.visible = false;
@@ -345,8 +507,10 @@ export function initUI(app) {
   function mark(x, y, z, r) { marker.position.set(x, y + 1.5, z); marker.scale.setScalar(r); marker.visible = true; }
 
   function select(p, fly) {
+    if (p.kind === 'sirenpin') p = byId(p.host) || p;                  // a siren pin opens the tower or shelter it stands on
     selected = p;
     if (p.kind === 'shelter') { showShelter(p); mark(p.x, p.y, p.z, p.r + 8); }
+    else if (p.kind === 'sensor') { showSensor(p); mark(p.x, p.y, p.z, Math.max(p.r, 5) + 5); }
     else if (p.kind === 'tower' || p.kind === 'daytower') { showTower(p); mark(p.x, p.y, p.z, 14); }
     else if (p.kind === 'hub' || p.kind === 'village') { showVillage(p.id); const v = VIL.find((q) => q.id === p.id); mark(v.hub.x, Y(v.hub.x, v.hub.z), v.hub.z, v.hub.r + 6); p = { ...p, x: v.hub.x, z: v.hub.z, y: Y(v.hub.x, v.hub.z), r: 260 }; }
     else if (p.kind === 'road') { showRoad(p.hit); mark(p.x, Y(p.x, p.z), p.z, 22); }
@@ -360,10 +524,14 @@ export function initUI(app) {
   const byId = (id) => app.picks.find((p) => p.id === id && p.kind !== 'hub') || (VIL.find((v) => v.id === id) && { kind: 'village', id });
 
   cardEl.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-act],[data-go],[data-pick]');
+    const t = e.target.closest('[data-act],[data-go],[data-pick],[data-unit]');
     if (!t) return;
     e.preventDefault();
-    if (t.dataset.act === 'close') overview();
+    if (t.dataset.unit) setUnit(t.dataset.unit);
+    else if (t.dataset.act === 'close') overview();
+    else if (t.dataset.act === 'warn') { warnOn(); showWarning(); }
+    else if (t.dataset.act === 'warnmap') { warnOn(); showWarning(); app.home(); }
+    else if (t.dataset.act === 'drill') { warnOn(); showWarning(); app.warn.drill.start(); }
     else if (t.dataset.go) { if (state.scenario !== 'plan') app.setScenario('plan'); select({ kind: 'village', id: t.dataset.go }, true); }
     else if (t.dataset.pick) select(byId(t.dataset.pick), true);
   });
@@ -376,7 +544,7 @@ export function initUI(app) {
     const o = (r * zones.width + c) * 4;
     return [Math.round(zones.data[o] / 25), zones.data[o + 1], zones.data[o + 2]];
   };
-  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), pinV = new THREE.Vector3();
   function groundHit(o, d) {
     let t = 0, prev = 0;
     for (let i = 0; i < 3000 && t < 250000; i++) {
@@ -394,11 +562,21 @@ export function initUI(app) {
     const rect = app.renderer.domElement.getBoundingClientRect();
     ndc.set(((cx - rect.left) / rect.width) * 2 - 1, -((cy - rect.top) / rect.height) * 2 + 1);
     ray.setFromCamera(ndc, app.camera);
-    const o = ray.ray.origin, d = ray.ray.direction, g = groundHit(o, d), planOn = state.scenario === 'plan';
+    const o = ray.ray.origin, d = ray.ray.direction, g = groundHit(o, d), planOn = state.scenario === 'plan', pinsOn = planOn && app.warn.on;
+    if (pinsOn) {                                                    // the pins of the warning system: the nearest one within a few pixels
+      let best = null, bd = 13;
+      for (const p of app.warn.picks) {
+        pinV.set(p.x, p.pinY, p.z).project(app.camera);
+        if (pinV.z > 1) continue;
+        const dd = Math.hypot((pinV.x * 0.5 + 0.5) * rect.width + rect.left - cx, (-pinV.y * 0.5 + 0.5) * rect.height + rect.top - cy);
+        if (dd < bd) { bd = dd; best = p; }
+      }
+      if (best) return best;
+    }
     if (planOn) {
       let best = null, bt = g ? g.t + 30 : 1e9;
       for (const p of app.picks) {
-        if (p.kind === 'hub') continue;
+        if (p.kind === 'hub' || p.kind === 'sirenpin' || (p.kind === 'sensor' && !pinsOn)) continue;
         const R = Math.max(p.r * 0.8, p.h / 2), ox = o.x - p.x, oy = o.y - (p.y + p.h / 2), oz = o.z - p.z;
         const b = ox * d.x + oy * d.y + oz * d.z, disc = b * b - (ox * ox + oy * oy + oz * oz - R * R);
         if (disc < 0) continue;
@@ -482,8 +660,11 @@ export function initUI(app) {
     <h3>Roads and buildings</h3><p>Overture Maps Foundation, release 2026-11-18.0 (the release PangeAI export_features a3e37f561ab2d820 serves): ${num(app.data.buildings.length / 6)} building footprints and the road lines. Includes data © OpenStreetMap contributors, ODbL. The data has no building heights, so today's buildings are drawn one storey high.</p>
     <h3>Hazards, residents, buildings per cell</h3><p>PangeAI export_grid 57c7b1a4a9f46a7e, 100 m. Zone rules and data licences as returned by list_layers a453cb4bd9b84973; they are quoted in the legend when a hazard layer is on.</p>
     <h3>The plan</h3><p>Village sites, shelters, towers, roads to keep, coast belt and all counts come from the plan files in <a href="${REPO}data/siargao/README.md" target="_blank" rel="noopener">data/siargao</a>. The twin reads them; it does not change them.</p>
+    <h3>Early warning system</h3><p>The island's own design, written up in <a href="${REPO}${WDOC}" target="_blank" rel="noopener">warning_system_v1.md</a>. ${WQ.not_pangeai} Which devices exist, where they stand, the placement rules, lead times, trigger levels, siren tones and the alarm timeline are read from that note and its data file; its outside sources (PAGASA, PHIVOLCS and others) are linked row by row on the warning system card. The sensor points were ${WQ.position_note}, and each was checked with PangeAI ${WSENS}. The ${num(WR.reach_km_assumed)} km siren reach is a planning assumption, not a measured sound range.</p>
     <h3>What is illustration</h3><ul>
-      <li>Where each home and lane stands inside a village, and the look of homes, hubs, shelters and towers. The plan fixes sites, residents, shelter and tower positions, shelter floor areas and tower deck heights.</li>
+      <li>Where each home and lane stands inside a village, and the look of homes, hubs, shelters and towers. The plan fixes sites, residents, shelter and tower positions, shelter floor areas, tower deck heights and tower deck areas.</li>
+      <li>How a refuge tower's deck area is drawn: round decks of at most ${num(T.homes.tower_deck_max_m2)} m² each, one above the other. The area and the people it is sized for are the plan's.</li>
+      <li>The warning system's device shapes, the exact spot of a device on its host building, the rings of the alarm drill (siren rings travel at the speed of sound and fade at the assumed reach), the walkway lights and the way along the drawn lanes that their pulses run, and the speed of the drill.</li>
       <li>${num(T.homes.homes_total)} homes is the count in the plan's house standard (a design proposal), shared between the villages by residents. It is not a PangeAI number.</li>
       <li>Viaduct deck height, pier spacing and ramps. Which stretches are lifted follows the landslide rule.</li>
       <li>Tree shapes and sizes, roof colours, the sea floor.</li></ul>
@@ -503,7 +684,7 @@ export function initUI(app) {
   const box = document.getElementById('labels');
   const labs = app.labels.map((l) => {
     const el = document.createElement('div');
-    el.className = `lab lab-${l.kind}`;
+    el.className = `lab lab-${l.kind}${l.cls ? ` ${l.cls}` : ''}`;
     el.innerHTML = `<b>${l.text}</b>${l.sub ? `<i>${l.sub}</i>` : ''}`;
     el.style.display = 'none';
     el.addEventListener('click', () => {
@@ -514,7 +695,7 @@ export function initUI(app) {
     box.appendChild(el);
     return { ...l, el, shown: false, w: Math.max(l.text.length * 7.6 + 18, (l.sub || '').length * 5.6) };
   });
-  const rank = { village: 0, place: 1, raised: 2, under: 2, tower: 3 };
+  const rank = { village: 0, place: 1, warn: 2, raised: 3, under: 3, tower: 4 };
   labs.sort((a, b) => rank[a.kind] - rank[b.kind]);
   const v3 = new THREE.Vector3();
 
@@ -543,6 +724,7 @@ export function initUI(app) {
     const c = app.controls, a = Math.atan2(app.camera.position.x - c.target.x, app.camera.position.z - c.target.z);
     $('compass').lastElementChild.style.transform = `rotate(${a}rad)`;
     if (marker.visible) marker.material.opacity = 0.65 + 0.3 * Math.sin(performance.now() / 260);
+    if (app.warn.drill.step >= 0) { const el = $('drillclock'); if (el) el.textContent = clockText(app.warn.drill.clock); }
     // labels
     const W = box.clientWidth, H = box.clientHeight, planOn = state.scenario === 'plan', on = state.layers.has('labels'), cam = app.camera.position;
     const taken = [];
@@ -552,6 +734,7 @@ export function initUI(app) {
         const d = Math.hypot(l.x - cam.x, l.y - cam.y, l.z - cam.z);
         if (l.kind === 'village') show = (planOn || state.layers.has('vill')) && d < 90000;
         else if (l.kind === 'place') show = d < 60000 && d > 700;
+        else if (l.kind === 'warn') show = planOn && app.warn.on && d < 14000;
         else show = planOn && d < 2400;
         if (show) { v3.set(l.x, l.y, l.z).project(app.camera); show = v3.z < 1 && Math.abs(v3.x) < 1.02 && Math.abs(v3.y) < 1.02; }
       }
@@ -568,6 +751,7 @@ export function initUI(app) {
   for (const h of (app.params.get('h') || '').split(',')) if (HAZ.some((x) => x.id === h)) state.hazards.add(h);
   if (app.params.get('h') === 'all') HAZ.forEach((h) => state.hazards.add(h.id));
   for (const l of (app.params.get('l') || '').split(',')) if (LAYERS.some((x) => x.id === l)) state.layers.add(l);
-  sync(); overview();
-  return { HAZ, LAYERS, sync, overview, select, flyTo, fact, chips, own, pg, CHECK, SITES, GRID, short, num, F, floodLevel };
+  renderNums(); sync(); overview();
+  if (app.params.has('drill')) { warnOn(); setTimeout(() => app.warn.drill.start(), 900); }        // ?drill=1 opens on the alarm drill
+  return { HAZ, LAYERS, sync, overview, select, flyTo, fact, chips, own, pg, outside, CHECK, SITES, GRID, DRAW, short, num, F, floodLevel, W, WOWN, PHIV, LT, showWarning };
 }

@@ -14,6 +14,15 @@ from shapely.ops import unary_union
 from common import *
 
 D = PLAN
+
+
+def grab_id(path, pattern):
+    """A call_id quoted in a plan document. Fails loudly if the document's wording changes."""
+    m = re.search(pattern, open(D + path).read(), re.S)
+    assert m, f'{path}: pattern not found: {pattern}'
+    return m.group(1)
+
+
 B, valid, r = pangeai_grid()
 z = lambda k: np.nan_to_num(B[k], nan=0.0)
 H, Wd = valid.shape
@@ -84,6 +93,29 @@ redundancy = json.load(open(D + 'road_redundancy_v1.json'))
 hazcheck = {row['id']: row for row in csv.DictReader(open(D + 'shelter_hazard_check_v1.csv'))}
 tsu = json.load(open(D + 'tsunami_check_v1.json'))
 tow = json.load(open(D + 'refuge_towers_v1.json'))
+# which village cells the plan counts as tsunami-exposed (the rule's own wording), and each village's lowest cell and nearest coast
+rule_text = ' '.join(tow['rule'].split())
+m_east, m_low, m_coast = (re.search(p, rule_text) for p in (r'east-coast village \(([^)]*)\)', r'below (\d+) m surface elevation', r'within (\d+) km of the coast'))
+assert m_east and m_low and m_coast, 'refuge_towers_v1.json: the wording of the exposure rule changed'
+exposed_rule = dict(east_coast=[q.strip() for q in m_east.group(1).split(',')], below_m=int(m_low.group(1)), coast_km=int(m_coast.group(1)))
+tsu_villages = {k: dict(elev_min_m=q['elev_min_m'], coast_km_min=q['coast_km_min'], share_below_10m=q['share_below_10m'], share_below_20m=q['share_below_20m'])
+                for k, q in tsu['villages'].items()}
+# tower and refuge deck sizes (own estimate in the plan: 1 m2 per evacuee, each exposed resident to the nearest refuge)
+sizes = json.load(open(D + 'refuge_tower_sizes_v1.json'))
+tower_sizes = {k: v for k, v in sizes.items() if k != 'refuges'}
+tower_sizes['towers'] = sum(1 for q in sizes['refuges'] if q['kind'] == 'tower')
+tower_sizes['shelter_decks'] = sum(1 for q in sizes['refuges'] if q['kind'] != 'tower')
+tower_sizes['shelter_decks_residents'] = sum(q['exposed_residents'] for q in sizes['refuges'] if q['kind'] != 'tower')
+assert tower_sizes['towers_residents'] + tower_sizes['shelter_decks_residents'] == sizes['exposed_residents'], 'refuge sizes do not add up'
+# buildings and residents in each hazard zone, today against the plan (plan README, "Buildings in the zone: today vs plan")
+xp = json.load(open(D + 'exposure_today_vs_plan_v1.json'))
+xp_key = {'quake': 'quake_pga', 'liquefaction': 'liquefaction', 'landslide': 'landslide', 'wildfire': 'wildfire', 'flood_coast': 'flood_coast',
+          'heat': 'hot_days', 'flood_river': 'flood_river'}
+exposure_built = {k: dict(today_m2=xp[b]['built_m2_today'], plan_m2=xp[b]['built_m2_plan'], residents_today=xp[b]['residents_today'],
+                          residents_plan=xp[b]['residents_plan']) for k, b in xp_key.items()}
+built_receipts = dict(today='check_city ' + grab_id('README.md', r'Today is check_city ([0-9a-f]{16}) \(`built_m2_in_zone`'),
+                      plan='read_sites ' + grab_id('README.md', r'zone_share from read_sites ([0-9a-f]{16}), summed over the 9 villages'),
+                      method='analysis/exposure_today_vs_plan.py', doc='data/siargao/README.md')
 
 
 
@@ -120,6 +152,69 @@ facts = {
     'tsunami_below_10m': grab('tsunami_v1.md', r'\| Residents below 10 m \| ([^|]*\|[^|]*) \|'),
 }
 plan = json.load(open(D + 'master_plan_v4.geojson'))['features']
+
+# early warning system (own design in the plan, not a PangeAI output): points with scene positions, tables, quoted lines
+ws = json.load(open(D + 'warning_system_v1.json'))
+unlink = lambda t: re.sub(r'\s+', ' ', re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', t)).strip()      # markdown links -> their text
+wnote = lambda pattern: unlink(grab('warning_system_v1.md', pattern))
+wpoints = []
+for q in ws['points']:
+    x, zz = to_scene(q['lon'], q['lat'])
+    q = dict({k: v for k, v in q.items() if k not in ('source', 'status')}, x=round(float(x), 1), z=round(float(zz), 1))
+    if q.get('moved_from'):
+        mx, mz = to_scene(*q['moved_from'])
+        q['moved_m'] = round(float(np.hypot(mx - x, mz - zz)))
+    wpoints.append(q)
+kinds = {}
+for q in wpoints:
+    kinds[q['kind']] = kinds.get(q['kind'], 0) + 1
+for rule in ws['sensor_rules']:
+    assert kinds.get(rule['kind']) == rule['count'], f"warning points do not match the rule count for {rule['kind']}"
+assert kinds['siren'] == ws['siren_reach']['sirens_total'], 'siren points do not match siren_reach'
+# what each kind of sensor measures and where it goes, from the table in the note; the counts must match the points
+SENSOR_KIND = {'Seismic + GNSS station': 'seismic', 'Tide gauge': 'tide_gauge', 'Slope station': 'slope_station',
+               'Weather station': 'weather_station', 'Smoke camera': 'smoke_camera'}
+sensor_table = {}
+for name, count, rule, measures in md_table(D + 'warning_system_v1.md', 'Sensor'):
+    assert kinds[SENSOR_KIND[name]] == int(count), f'{name}: the note says {count}, the points file has {kinds[SENSOR_KIND[name]]}'
+    sensor_table[SENSOR_KIND[name]] = dict(placement=unlink(rule), measures=measures)
+assert set(sensor_table) == set(SENSOR_KIND.values()), 'sensor table in the note has changed'
+
+
+def wreceipt(word):
+    """The call ids of one line of the plan's receipts for the warning system."""
+    hit = [v for k, v in ws['pangeai_receipts'].items() if word in k]
+    assert len(hit) == 1, f'warning receipts: no single entry about {word}'
+    return ' '.join(re.findall(r'[0-9a-f]{16}', hit[0]))
+
+
+local_tsunami = [q for q in ws['lead_times'] if q['hazard'].lower().startswith('local tsunami')]
+assert len(local_tsunami) == 1 and local_tsunami[0].get('url'), 'lead time for a local tsunami: row or source link missing'
+warning = dict(
+    points=wpoints, counts=kinds, sensors_total=sum(kinds[k] for k in ('seismic', 'tide_gauge', 'slope_station', 'weather_station', 'smoke_camera')),
+    sensor_rules={q['kind']: q['rule'] for q in ws['sensor_rules']}, sensor_table=sensor_table, receipts=ws['pangeai_receipts'],
+    receipt_ids=dict(sensors=wreceipt('sensor sites'), hosts=wreceipt('siren hosts'), day_towers=wreceipt('day-use towers')),
+    siren_reach=dict(ws['siren_reach'], all=ws['siren_reach'][f"all_{ws['siren_reach']['sirens_total']}_sirens"]),
+    lead_times=ws['lead_times'], lead_local_tsunami=local_tsunami[0], thresholds=ws['thresholds'], siren_tones=ws['siren_tones'],
+    timeline=ws['local_tsunami_timeline_s'], timeline_source=ws['timeline_source'],
+    quotes=dict(
+        sensors_heading=wnote(r'## Sense: (\d+ sensors) \(own design\)'),
+        station_power=wnote(r'(Each station has its own solar panel and a 72 h battery[^.]*\.)'),
+        siren_power=wnote(r'(Each siren runs 48 h on its own battery[^.]*\.)'),
+        position_note=wnote(r'\(positions by [^,]+, (read off the plan image, about 200 m\s+error)'),
+        check_slope_station=wnote(r'- \*\*Slope stations:\*\* (.*?)\n- \*\*'),
+        check_seismic=wnote(r'- \*\*Seismic stations:\*\* (.*?)\n- \*\*'),
+        check_smoke_camera=wnote(r'- \*\*Smoke cameras:\*\* (.*?)\n- \*\*'),
+        check_tide_gauge=wnote(r'- \*\*Tide gauges:\*\* (.*?)\n- \*\*'),
+        check_radio_mast=wnote(r'- \*\*Radio mast:\*\* (.*?)\n'),
+        centre=wnote(r'## Predict: one warning centre \(own design\)\s+(.*?combines PHIVOLCS, PAGASA and MGB advisories)'),
+        walkway=wnote(r'- \*\*Walkway lights\*\* (switch to the hazard colour[^\n]*)'),
+        why=wnote(r'## Why the island needs its own alarm\s+(The fastest threat sets the design\..*?\(GMA News, 30 Jul 2025\)\.)'),
+        reach_assumption=wnote(r'(Assuming a 1 km audible reach, which is a planning assumption and not a measured sound range)'),
+        open_check=wnote(r"- (Siren sound range, the quake-alert seconds and all own thresholds need an engineer's check\.)"),
+        not_pangeai=wnote(r'\*\*(Nothing in this note is a PangeAI output\.)\*\*'),
+    ))
+assert warning['quotes']['sensors_heading'] == f"{warning['sensors_total']} sensors", 'sensor count in the note differs from the points'
 tower_rows = {c[0]: c for c in md_table(D + 'refuge_towers_v1.md', 'Tower')}     # coast distance and deck height per tower
 day_towers = []
 for t in tow['towers']:
@@ -158,7 +253,11 @@ out = {
     'replant_facts': replant_facts,
     'hazard_check': hazcheck,
     'tsunami': dict(today_residents_below_m=tsu.get('today_residents_below_m'), exposed_residents=tow['exposed_residents_even_spread'],
-                    exposed_within_400m_after=tow['exposed_within_400m_after'], day_use_note=tow.get('day_use_towers', '')),
+                    exposed_within_400m_after=tow['exposed_within_400m_after'], day_use_note=tow.get('day_use_towers', ''),
+                    villages=tsu_villages, exposed_rule=exposed_rule),
+    'tower_sizes': tower_sizes,
+    'warning': warning,
+    'exposure_built': exposure_built, 'built_receipts': built_receipts,
     'links': [dict(f['properties'], a=sc(*f['geometry']['coordinates'][0]), b=sc(*f['geometry']['coordinates'][-1])) for f in plan if f['properties']['kind'] == 'new_link_road'],
     'airport': [dict(f['properties'], ring=[c for pt in f['geometry']['coordinates'][0] for c in sc(*pt)]) for f in plan if f['properties']['kind'] == 'airport'][0],
     'day_use': [dict(f['properties'], xz=sc(*f['geometry']['coordinates'])) for f in plan if f['properties']['kind'] == 'day_use_coast'],
@@ -174,10 +273,32 @@ out = {
     'homes': {k: v for k, v in json.load(open(f'{OUT}/villages.json')).items() if k != 'villages'},
     'call_log': list(csv.DictReader(open(D + 'call_log.csv'))) + list(csv.DictReader(open(D + 'twin_call_log.csv'))),
 }
+
+# guard: every PangeAI call id that the twin can show, in its data or written in its code, is in one of the two call logs
+def strings(o):
+    if isinstance(o, str):
+        yield o
+    elif isinstance(o, dict):
+        for k, v in o.items():
+            yield k
+            yield from strings(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from strings(v)
+
+
+import glob, os
+logged = {c['call_id'] for c in out['call_log']}
+shown = set(re.findall(r'\b[0-9a-f]{16}\b', ' '.join(strings({k: v for k, v in out.items() if k not in ('call_log', 'grid')}))))
+for f in glob.glob(os.path.join(os.path.dirname(OUT.rstrip('/')), 'js', '*.js')):
+    shown |= set(re.findall(r'\b[0-9a-f]{16}\b', open(f).read()))
+assert shown <= logged, f'call ids shown by the twin but missing from the call logs: {sorted(shown - logged)}'
 json.dump(out, open(f'{OUT}/twin.json', 'w'), separators=(',', ':'))
-import os
-print('twin.json', os.path.getsize(f'{OUT}/twin.json') // 1024, 'KB')
+print('twin.json', os.path.getsize(f'{OUT}/twin.json') // 1024, 'KB;', len(shown), 'call ids shown, all in the call logs')
 print('exposure', exposure)
+print('built in zone', {k: (v['today_m2'], v['plan_m2']) for k, v in exposure_built.items()}, built_receipts)
+print('tower sizes', tower_sizes)
+print('warning', kinds, warning['sensors_total'], 'sensors;', {k: (v[:90] + '...' if len(v) > 90 else v) for k, v in warning['quotes'].items()})
 print('today', today_rows)
 print('replant', replant_facts[:3], '...')
 print('boundary rings', len(rings), [len(x) // 2 for x in rings][:8], 'belt rings', len(belt_rings))

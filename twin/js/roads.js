@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { G, Y } from './geo.js';
 import { Builder, Ribbons, rgb, nearer, buildingMaterial } from './geom.js';
+import { withAlarm } from './alarmfx.js';
 
 const WIDTH = { primary: 7.5, secondary: 7, tertiary: 6, residential: 4.4, unclassified: 4.4, service: 3.4, track: 2.6, path: 1.6, footway: 1.6, steps: 1.6, unknown: 3.4 };
 const PLAN_W = { primary: 7.5, secondary: 7, cross_island: 6.5, local_upgrade: 6.5, new_link: 6.5 };
@@ -26,8 +27,8 @@ function calm(x, z) {
 export function buildRoads(app, grow) {
   const data = app.data.roads;
   const today = new THREE.Group(), plan = new THREE.Group(), always = new THREE.Group();
-  const matGround = nearer(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
-  const mat = buildingMaterial(grow);
+  const matGround = withAlarm(nearer(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide })));
+  const mat = withAlarm(buildingMaterial(grow));
 
   // ---- today, and roads outside the city (unchanged by the plan)
   const T = new Ribbons(), O = new Ribbons();

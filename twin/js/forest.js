@@ -3,6 +3,7 @@
 // Only the surroundings of the camera get 3D trees; further away the image and the surface model carry the canopy.
 import * as THREE from 'three';
 import { G, Y, heightAt } from './geo.js';
+import { withAlarm } from './alarmfx.js';
 
 const TILE = 480;
 const hash = (n) => { n = Math.imul(n ^ (n >>> 15), 0x2c1b3c6d); n = Math.imul(n ^ (n >>> 12), 0x297a2d39); return ((n ^ (n >>> 15)) >>> 0) / 4294967296; };
@@ -84,8 +85,8 @@ export function buildForest(app) {
     const c = Math.floor((x + G.SX / 2) / G.SX * zones.width), r = Math.floor((z + G.SZ / 2) / G.SZ * zones.height);
     return c >= 0 && r >= 0 && c < zones.width && r < zones.height && zones.data[(r * zones.width + c) * 4] > 12;
   };
-  const mat = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
-  const matPalm = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, side: THREE.DoubleSide });
+  const mat = withAlarm(new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
+  const matPalm = withAlarm(new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, side: THREE.DoubleSide }));
   const nx = Math.ceil(G.SX / TILE), nz = Math.ceil(G.SZ / TILE);
   const cache = new Map();
   const covers = { today: app.data.coverToday, plan: app.data.coverPlan };
