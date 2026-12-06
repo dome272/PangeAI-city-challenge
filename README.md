@@ -22,6 +22,7 @@ Nobody sleeps within 300 m of the coast any more. The coast becomes mangrove and
 | Solar and battery microgrid sizing | [data/siargao/solar_microgrid_v1.md](data/siargao/solar_microgrid_v1.md) |
 | Master plan: streets, hubs, airport, coast | [data/siargao/master_plan_v1.md](data/siargao/master_plan_v1.md) |
 | Emergency shelters: 25 sites, sized (master plan v3 map) | [data/siargao/shelters_v3.md](data/siargao/shelters_v3.md), first pass in [shelters_v2.md](data/siargao/shelters_v2.md) |
+| Tsunami check (outside sources, design response) | [data/siargao/tsunami_v1.md](data/siargao/tsunami_v1.md) |
 | Rock under villages and shelters (outside geology data) | [data/siargao/geology_v1.md](data/siargao/geology_v1.md) |
 | Building for quakes and liquefaction | [data/siargao/quake_liquefaction_design_v1.md](data/siargao/quake_liquefaction_design_v1.md) |
 | Replanting plan and green/carbon balance | [data/siargao/replanting_plan.md](data/siargao/replanting_plan.md) |
