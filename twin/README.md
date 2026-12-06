@@ -68,6 +68,10 @@ Real data:
 - **Farms**: the farm land next to each village and one raised farm mound per village, from
   [farms_v1.md](../data/siargao/farms_v1.md). Where they are, the mound heights and top sizes are the plan's; the mound
   points and farm land were checked with PangeAI `read_sites`. Click a mound for its card.
+- **Building yards**: one bamboo and coconut workshop yard inside every village and bamboo groves on old settlement
+  land nearby, from [building_yards_v1.md](../data/siargao/building_yards_v1.md). Yards and grove outlines were checked
+  with PangeAI `read_sites`; click a yard for its card. Groves on grassland are an option, not decided: switch on
+  "Bamboo groves on grassland (option)" to see them.
 - **The early warning system**: the island's own design from
   [warning_system_v1.md](../data/siargao/warning_system_v1.md), not a PangeAI output. The twin reads its 96 points,
   placement rules, lead times, trigger levels and alarm timeline from the plan's files. The sensor points carry the
@@ -85,6 +89,7 @@ Illustration (also listed under **Sources** in the twin):
 - The side of the road the bike path runs on, its width, and the shape of the mobility stations with the bikes and
   chargers drawn at them. Where paths run and stations stand follows the rules in
   [mobility_v1.md](../data/siargao/mobility_v1.md).
+- In the building yards: sheds, tanks, beds and logs; in the bamboo groves, one drawn clump per 20 m square.
 - Deck height, pier spacing and ramps of the canopy viaducts. Which stretches are lifted is not illustration: a road
   is lifted wherever its 100 m cell has any landslide share in the PangeAI grid.
 - On the farm mounds: barn, solar roof, water tank, seed beds, ramp and animals, and the crop rows on the farm land.
@@ -144,6 +149,7 @@ Stills from the fly-through:
 | `js/roads.js` | Today's roads, the plan network and the canopy viaducts |
 | `js/farm.js` | Farm land and the raised farm mounds (animal refuges with a solar roof), with their cards |
 | `js/boats.js` | Electric bancas, the mainland e-ferry and the four solar docks (reads `data/bancas.json`) |
+| `js/yards.js` | Building yards and bamboo groves, with their cards |
 | `js/warn.js`, `alarmfx.js` | The early warning system: sensors, sirens, pins, walkway lights, the alarm drill and its rings |
 | `js/waterloop.js` | The water loop: wetland parks, cistern outlines, pump houses, flow lines (from `data/water.json`) |
 | `js/world.js` | Puts it together, and the today / redesign switch |

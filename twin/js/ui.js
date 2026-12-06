@@ -76,6 +76,7 @@ export function initUI(app) {
     { id: 'boat', name: 'Electric bancas and solar docks' },
     { id: 'water', name: 'Water loop: cisterns and wetland parks' },
     { id: 'geo', name: 'Rock type, for shelter siting only', u: 'uGeoMix' },
+    { id: 'yard', name: 'Bamboo groves on grassland (option)' },
     { id: 'dark', name: 'Dark-sky coast: turtle beaches, amber lights' },
   ];
   const HELP = { pg, own, outside, open, DRAW, num, chips };        // chips for the dark-sky layer's legend and cards (darksky.js)
@@ -153,6 +154,7 @@ export function initUI(app) {
     app.mobility.setOn(state.layers.has('move') && state.scenario === 'plan');
     app.boats.setOn(state.layers.has('boat') && state.scenario === 'plan');
     app.waterloop.setOn(state.layers.has('water') && state.scenario === 'plan');
+    app.yards.setOption(state.layers.has('yard') && state.scenario === 'plan');
     if (app.dark) app.dark.setOn(state.layers.has('dark'), state.scenario === 'plan');
     for (const b of $('scenario').children) b.classList.toggle('on', b.dataset.s === state.scenario);
     legend();
@@ -168,6 +170,7 @@ export function initUI(app) {
     else if (id === 'move' && el.checked) { state.layers.add('move'); if (state.scenario !== 'plan') app.setScenario('plan'); else sync(); }
     else if (id === 'boat' && el.checked) boatOn();
     else if (id === 'water' && el.checked) waterOn();
+    else if (id === 'yard' && el.checked) { state.layers.add('yard'); if (state.scenario !== 'plan') app.setScenario('plan'); else sync(); }   // an option of the redesign
     else app.setLayer(id, el.checked);
   }));
   function boatOn() { state.layers.add('boat'); if (state.scenario !== 'plan') app.setScenario('plan'); else sync(); }        // boats belong to the redesign too
@@ -234,6 +237,7 @@ export function initUI(app) {
       <p>Traced by hand from Fig. 1 of Pacle et al. 2026 ${outside('doi:10.5194/isprs-annals-X-5-W4-2025-353-2026', 'https://doi.org/10.5194/isprs-annals-X-5-W4-2025-353-2026')} ${own('data/siargao/geology_v1.md', 'method')}</p></div>`);
     if (state.layers.has('reach')) parts.push(`<div class="lg"><b>Tsunami refuge within a 400 m walk</b><div class="swatches"><span><i style="background:#fbbf24"></i>refuge tower</span><span><i style="background:#f87171"></i>raised shelter</span></div>
       <p>${F.tower_walk_rule} ${own('data/siargao/refuge_towers_v1.md', 'own rule')} PangeAI has no tsunami layer ${RULES}; the wave heights behind the rule (Mw 8.5: ${F.tsunami_mw85_m}, Mw 9.0: ${F.tsunami_mw90_m} on the modelled coast) are from Heidarzadeh et al. 2025 ${outside('doi:10.1016/j.oceaneng.2025.120985', 'https://doi.org/10.1016/j.oceaneng.2025.120985')}, read through a summary.</p></div>`);
+    if (state.layers.has('yard')) parts.push(`<div class="lg"><b>Bamboo groves</b><div class="swatches"><span><i style="background:#8fb85a"></i>on old settlement land (plan)</span><span><i style="background:#d6d08a"></i>on grassland (option, not in the plan)</span></div><p>${own('data/siargao/building_yards_v1.md', 'own rule')} ${chips(app.yards.D.checks.groves)} One clump per 20 m square is drawn ${DRAW}</p></div>`);
     if (state.layers.has('belt')) parts.push(`<div class="lg"><b>Coast belt, 300 m</b><p>${fact('Coastal belt (300 m)')}</p></div>`);
     if (state.layers.has('move')) { const m = MOB.summary, k = m.stations_by_kind; parts.push(`<div class="lg"><b>Bike paths, free e-bikes, charging</b><div class="swatches"><span><i style="background:#34d399"></i>bike path beside the plan roads</span><span><i style="background:#a7f3d0"></i>bike lane in a village</span></div>
       <p>${num(m.bike_path_km, 1)} km of bike path, ${num(m.bike_path_lifted_km, 1)} km of it lifted with the road onto the viaducts ${MOWN}. ${num(m.village_spine_km, 1)} km of bike lanes in the villages, from each hub to every shelter and tower ${DRAW}. ${m.stations} stations: ${k.hub} at the village hubs, ${k.gate} where a village spine meets the road, ${k.airport} at the airport, ${k.coast} at the day-use coast ${MDES}. Click a station.</p></div>`); }
@@ -618,6 +622,7 @@ export function initUI(app) {
     else if (p.kind === 'farm') { app.farms.show(p, { card, chips, own, outside, DRAW, num }); mark(p.x, p.top, p.z, p.r); }
     else if (p.kind === 'dock' || p.kind === 'ferry') { selected = p; card(app.boats.card(p, BH)); mark(p.x, Math.max(Y(p.x, p.z), 0), p.z, p.r); }
     else if (p.kind === 'wetland' || p.kind === 'cistern') { showWater(p.village); mark(p.x, p.y, p.z, p.kind === 'wetland' ? p.r : 12); }
+    else if (p.kind === 'yard') { app.yards.show(p, { card, chips, own, outside, DRAW, num }); mark(p.x, p.y, p.z, p.r + 10); }
     else if (p.kind === 'hub' || p.kind === 'village') { showVillage(p.id); const v = VIL.find((q) => q.id === p.id); mark(v.hub.x, Y(v.hub.x, v.hub.z), v.hub.z, v.hub.r + 6); p = { ...p, x: v.hub.x, z: v.hub.z, y: Y(v.hub.x, v.hub.z), r: 260 }; }
     else if (p.kind === 'station') { showStation(p); mark(p.x, p.y, p.z, p.r + 6); }
     else if (p.kind === 'road') { showRoad(p.hit); mark(p.x, Y(p.x, p.z), p.z, 22); }
@@ -781,11 +786,13 @@ export function initUI(app) {
       <li>Viaduct deck height, pier spacing and ramps. Which stretches are lifted follows the landslide rule.</li>
       <li>The side of the road the bike path runs on and its width, the bike lanes' place on the drawn village lanes, and the shape of the mobility stations with the bikes and chargers drawn at them. Where the paths run and the stations stand follows the rules in <a href="${REPO}data/siargao/mobility_v1.md" target="_blank" rel="noopener">mobility_v1.md</a>.</li>
       <li>On the farm mounds: barn, solar roof, water tank, seed beds, ramp and animals, and the crop rows on the farm land. Where the farm land and the mounds are, the mound heights and top sizes are the plan's (farms_v1.md).</li>
+      <li>In the building yards: sheds, tanks, beds, logs and their layout; in the bamboo groves, the clumps (one per 20 m square). Where yards and groves are and every number on their cards are the plan's (building_yards_v1.md).</li>
       <li>Tree shapes and sizes, roof colours, the sea floor.</li></ul>
     <h3>Outside sources</h3><ul>
       <li>Rock types: Pacle, Arizala, Salisid, Cauba Jr. 2026, ISPRS Annals X-5/W4-2025, 353-359, doi:10.5194/isprs-annals-X-5-W4-2025-353-2026, CC BY 4.0, Fig. 1 traced by hand. Used for shelter siting only.</li>
       <li>Tsunami heights: Heidarzadeh et al. 2025, Ocean Engineering 329, 120985. Read through a summary; not a PangeAI layer and not a scored number.</li>
       <li>Farms: Banglapedia "Killa" and Dialogue Earth (raised earth mounds for livestock), DA SAAD Surigao del Norte (crops and livestock in the province), CGIAR 2021 (root crops after typhoon Ompong), Faria et al. 2023, Animals 13(3):329 (solar panel shade for cattle). Read through summaries; see farms_v1.md.</li></ul>
+      <li>Building yards: Bundi et al. 2024, Sustainability 16(2):498 (bamboo per CBF building, land per building a year); Malab et al. 2009, ACIAR PR129 (Bambusa blumeana clumps and harvest); FAO W7731E (coconut lumber per palm, saw kit); Rappler 2021 (palms felled by Odette in Caraga). Read through summaries; see building_yards_v1.md.</li></ul>
     <h3>Software</h3><p>three.js r170, MIT licence. Build scripts: <a href="${REPO}analysis/twin/README.md" target="_blank" rel="noopener">analysis/twin</a>.</p>`;
   $('src').onclick = () => { $('sources').classList.add('on'); $('drawer').classList.remove('on'); };
   window.addEventListener('keydown', (e) => {
@@ -815,7 +822,7 @@ export function initUI(app) {
     box.appendChild(el);
     return { ...l, el, shown: false, w: Math.max(l.text.length * 7.6 + 18, (l.sub || '').length * 5.6) };
   });
-  const rank = { village: 0, place: 1, warn: 2, move: 2, boat: 2, water: 2, raised: 3, under: 3, tower: 4, farm: 4 };
+  const rank = { village: 0, place: 1, warn: 2, move: 2, boat: 2, water: 2, raised: 3, under: 3, tower: 4, farm: 4, yard: 4 };
   labs.sort((a, b) => rank[a.kind] - rank[b.kind]);
   const v3 = new THREE.Vector3();
 

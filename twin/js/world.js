@@ -11,6 +11,7 @@ import { buildFarms } from './farm.js';
 import { buildMobility } from './mobility.js';
 import { buildBoats } from './boats.js';
 import { buildWaterLoop } from './waterloop.js';
+import { buildYards } from './yards.js';
 import { buildDarkSky } from './darksky.js';
 import { initUI } from './ui.js';
 import { initTour } from './tour.js';
@@ -58,6 +59,10 @@ export async function initWorld(app) {
   const farms = app.farms = await buildFarms(app, villages);
   app.plan.add(farms.group);
   app.picks.push(...farms.picks); app.labels.push(...farms.labels);
+  // redesign: a bamboo and coconut building yard in every village, bamboo groves nearby (data/siargao/building_yards_v1.md)
+  const yards = app.yards = await buildYards(app, villages);
+  app.plan.add(yards.group);
+  app.picks.push(...yards.picks); app.labels.push(...yards.labels);
 
   const roads = app.roads = buildRoads(app, villages.grow);
   app.plan.add(roads.plan);
